@@ -1,0 +1,102 @@
+// Owner view API — password-gated, never public.
+// POST /api/owner { action: "login", password }            -> { token }
+// POST /api/owner { action: "issue-code", name, email }     (x-owner-token header)
+// POST /api/owner { action: "dashboard" }                   (x-owner-token header)
+// The dashboard returns every code with status, every attempt, and
+// every certificate issued — the school's permanent records.
+
+import { readCollection, writeCollection } from "./_lib/store.mjs";
+import {
+  checkOwnerPassword,
+  isOwnerRequest,
+  ownerToken,
+  generateCode,
+  normalizeEmail,
+  normalizeName,
+  json,
+  readJsonBody,
+} from "./_lib/util.mjs";
+
+export default async (req) => {
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  const body = await readJsonBody(req);
+
+  if (body.action === "login") {
+    if (!process.env.OWNER_PASSWORD) {
+      return json({ error: "Owner access is not configured (OWNER_PASSWORD is not set)." }, 503);
+    }
+    if (!checkOwnerPassword(body.password)) {
+      return json({ error: "Incorrect password." }, 401);
+    }
+    return json({ ok: true, token: ownerToken() });
+  }
+
+  if (!isOwnerRequest(req)) return json({ error: "Owner sign-in required." }, 401);
+
+  if (body.action === "issue-code") {
+    const name = normalizeName(body.name);
+    const email = normalizeEmail(body.email);
+    if (!name || !email || !email.includes("@")) {
+      return json({ error: "A student name and a valid email are required." }, 400);
+    }
+    const codes = await readCollection("codes");
+    let code = generateCode();
+    while (codes.some((c) => c.code === code)) code = generateCode();
+    const record = {
+      code,
+      name,
+      email,
+      status: "active",
+      source: body.source === "stripe" ? "stripe" : "owner",
+      retakeCredits: 0,
+      createdAt: new Date().toISOString(),
+      certificateNumber: null,
+      passedAttemptId: null,
+    };
+    codes.push(record);
+    await writeCollection("codes", codes);
+    return json({ ok: true, record });
+  }
+
+  if (body.action === "grant-retake") {
+    // Owner manually grants one paid retake attempt (e.g. a retake fee
+    // paid by phone). Adds exactly ONE attempt credit to the code.
+    const codes = await readCollection("codes");
+    const record = codes.find((c) => c.code === String(body.code || "").trim().toUpperCase());
+    if (!record) return json({ error: "No such access code." }, 404);
+    if (record.status === "completed") {
+      return json({ error: "That code is already completed with a passing score." }, 400);
+    }
+    record.retakeCredits = (record.retakeCredits || 0) + 1;
+    await writeCollection("codes", codes);
+    const used = (await readCollection("attempts")).filter((a) => a.code === record.code).length;
+    return json({
+      ok: true,
+      record,
+      attemptsUsed: used,
+      attemptsAllowed: 3 + record.retakeCredits,
+    });
+  }
+
+  if (body.action === "dashboard") {
+    const [codes, attempts, certificates, enrollments] = await Promise.all([
+      readCollection("codes"),
+      readCollection("attempts"),
+      readCollection("certificates"),
+      readCollection("enrollments"),
+    ]);
+    const withCounts = codes.map((c) => {
+      const used = attempts.filter((a) => a.code === c.code).length;
+      return {
+        ...c,
+        retakeCredits: c.retakeCredits || 0,
+        attemptsUsed: used,
+        attemptsAllowed: 3 + (c.retakeCredits || 0),
+        attemptsRemaining: Math.max(0, 3 + (c.retakeCredits || 0) - used),
+      };
+    });
+    return json({ ok: true, codes: withCounts, attempts, certificates, enrollments });
+  }
+
+  return json({ error: "Unknown action." }, 400);
+};
