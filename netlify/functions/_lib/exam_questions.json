@@ -1,0 +1,327 @@
+[
+ {
+  "question": "A sealed specimen container arrives at your vehicle visibly leaking. Your first actions are to:",
+  "options": [
+   "Open it to identify the contents",
+   "Don gloves, contain it from the outside, and call the shipper/dispatch before moving it",
+   "Wipe it off and place it in the cooler",
+   "Refuse all other pickups that day"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Don gloves, contain it from the outside, and call the shipper/dispatch before moving it",
+  "explanation": "Scope limits and spill discipline \u2014 Modules 1 & 7; PPE duties at 29 CFR 1910.1030(d)(3)."
+ },
+ {
+  "question": "Under universal precautions (1910.1030(d)(1)), which specimens require protective handling?",
+  "options": [
+   "Only specimens from patients known to have HIV",
+   "Only blood specimens",
+   "All human blood and specified body fluids, treated as if known to be infectious",
+   "Only specimens with a biohazard label"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "All human blood and specified body fluids, treated as if known to be infectious",
+  "explanation": "Universal precautions \u2014 29 CFR 1910.1030(d)(1)."
+ },
+ {
+  "question": "The hepatitis B vaccination must be offered to an exposed employee:",
+  "options": [
+   "At no cost, within 10 working days of initial assignment, after required training",
+   "Only after an exposure incident",
+   "At the employee's expense",
+   "Within one year of assignment"
+  ],
+  "answer": "A",
+  "correct_letter": "A",
+  "correct_text": "At no cost, within 10 working days of initial assignment, after required training",
+  "explanation": "Hepatitis B vaccine offer \u2014 29 CFR 1910.1030(f)(2)(i): no cost, within 10 working days, after training."
+ },
+ {
+  "question": "An employee who declines the hepatitis B vaccine must:",
+  "options": [
+   "Leave specimen duties permanently",
+   "Pay for the vaccine later if he changes his mind",
+   "Sign the declination statement \u2014 and may still elect free vaccination later",
+   "Provide a doctor's note"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "Sign the declination statement \u2014 and may still elect free vaccination later",
+  "explanation": "Declination and later election \u2014 29 CFR 1910.1030(f)(2) and Appendix A."
+ },
+ {
+  "question": "OSHA bloodborne pathogens training is required at initial assignment and:",
+  "options": [
+   "Every 3 years",
+   "At least annually",
+   "Only after an incident",
+   "Every 5 years"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "At least annually",
+  "explanation": "Training frequency \u2014 29 CFR 1910.1030(g)(2)(ii): initial assignment and at least annually."
+ },
+ {
+  "question": "Which item is PHI when carried by a courier?",
+  "options": [
+   "An empty specimen kit",
+   "A requisition showing a patient name and the tests ordered",
+   "A blank manifest form",
+   "A cooler with no labels"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "A requisition showing a patient name and the tests ordered",
+  "explanation": "Definition of PHI \u2014 45 CFR 160.103."
+ },
+ {
+  "question": "A courier company transporting PHI for a hospital must have which document in place before work begins?",
+  "options": [
+   "A press release",
+   "A business associate agreement (BAA)",
+   "A state courier license",
+   "A placard permit"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "A business associate agreement (BAA)",
+  "explanation": "Business associate contracts \u2014 45 CFR 164.502(e), 164.504(e)."
+ },
+ {
+  "question": "The minimum necessary standard (45 CFR 164.502(b)) means a courier should:",
+  "options": [
+   "Read every document carried to check for errors",
+   "Use and view only the PHI needed to complete the delivery",
+   "Share PHI freely with other couriers",
+   "Keep copies of manifests at home"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Use and view only the PHI needed to complete the delivery",
+  "explanation": "Minimum necessary \u2014 45 CFR 164.502(b)."
+ },
+ {
+  "question": "Recurrent DOT hazmat training under 172.704(c)(2) is required at least every:",
+  "options": [
+   "Year",
+   "2 years",
+   "3 years",
+   "10 years"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "3 years",
+  "explanation": "Recurrent training every 3 years \u2014 49 CFR 172.704(c)(2)."
+ },
+ {
+  "question": "Which is NOT one of the five training types in 172.704(a)?",
+  "options": [
+   "General awareness",
+   "Function-specific",
+   "In-depth security",
+   "Defensive driving"
+  ],
+  "answer": "D",
+  "correct_letter": "D",
+  "correct_text": "Defensive driving",
+  "explanation": "The five training types \u2014 49 CFR 172.704(a)(1)\u2013(5); defensive driving is not among them."
+ },
+ {
+  "question": "Category B biological substances are shipped under which UN number and proper shipping name?",
+  "options": [
+   "UN2814, Infectious substance, affecting humans",
+   "UN3373, Biological substance, Category B",
+   "UN1845, Dry ice",
+   "UN1263, Paint"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "UN3373, Biological substance, Category B",
+  "explanation": "Category B identification \u2014 49 CFR 173.199 / Hazardous Materials Table, 172.101."
+ },
+ {
+  "question": "The secondary packaging in a 173.199 triple-packaging system must:",
+  "options": [
+   "Be cardboard",
+   "Be leak-proof and contain absorbent sufficient for the entire contents of the primary receptacles",
+   "Carry the patient's name",
+   "Be reusable indefinitely"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Be leak-proof and contain absorbent sufficient for the entire contents of the primary receptacles",
+  "explanation": "Secondary packaging and absorbent \u2014 49 CFR 173.199(a)."
+ },
+ {
+  "question": "Dry ice packages must be designed to:",
+  "options": [
+   "Be completely airtight",
+   "Vent carbon dioxide gas to prevent pressure buildup",
+   "Keep the CO2 sealed for reuse",
+   "Be carried only in the trunk"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Vent carbon dioxide gas to prevent pressure buildup",
+  "explanation": "Dry ice venting \u2014 49 CFR 173.217."
+ },
+ {
+  "question": "At pickup you find a Category B package with no UN3373 mark. You should:",
+  "options": [
+   "Accept it \u2014 the laboratory will mark it",
+   "Add the mark yourself with a pen",
+   "Not accept it as offered; contact the shipper/dispatch so it can be properly packaged and marked",
+   "Open it to verify the category"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "Not accept it as offered; contact the shipper/dispatch so it can be properly packaged and marked",
+  "explanation": "Marking duties and shipper responsibility \u2014 49 CFR 172.301, 173.199; acceptance discipline, Module 6."
+ },
+ {
+  "question": "Chain of custody is broken when:",
+  "options": [
+   "A delivery is documented with a signature and time",
+   "A package is transferred to another driver with no documentation",
+   "A cooler is pre-conditioned",
+   "A manifest is verified at pickup"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "A package is transferred to another driver with no documentation",
+  "explanation": "Chain-of-custody integrity \u2014 Module 6."
+ },
+ {
+  "question": "A blood spill in the field is disinfected with:",
+  "options": [
+   "Water and a towel",
+   "A fresh 1:10 bleach solution or an EPA-registered tuberculocidal disinfectant, with full contact time",
+   "Alcohol hand rub",
+   "Window cleaner"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "A fresh 1:10 bleach solution or an EPA-registered tuberculocidal disinfectant, with full contact time",
+  "explanation": "Blood-spill disinfection \u2014 Module 5; housekeeping duties at 29 CFR 1910.1030(d)(4)."
+ },
+ {
+  "question": "Broken glass from a specimen tube is picked up:",
+  "options": [
+   "With gloved hands",
+   "With a paper towel",
+   "With tongs or a scoop into a sharps container",
+   "By the patient"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "With tongs or a scoop into a sharps container",
+  "explanation": "Sharps handling \u2014 29 CFR 1910.1030(d)(2)(viii) principles; Module 7 procedure."
+ },
+ {
+  "question": "An exposure incident includes:",
+  "options": [
+   "Touching a sealed container",
+   "Blood contact with the eyes, mouth, non-intact skin, or a needlestick/cut during work",
+   "Driving past a hospital",
+   "Reading a patient label"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Blood contact with the eyes, mouth, non-intact skin, or a needlestick/cut during work",
+  "explanation": "Exposure incident definition \u2014 29 CFR 1910.1030(b)."
+ },
+ {
+  "question": "After an exposure incident, the medical evaluation and follow-up must be:",
+  "options": [
+   "Offered within 30 days",
+   "Made available immediately, at no cost, and kept confidential",
+   "Paid for by the employee",
+   "Handled by dispatch"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Made available immediately, at no cost, and kept confidential",
+  "explanation": "Post-exposure evaluation and follow-up \u2014 29 CFR 1910.1030(f)(3); confidentiality at (h)(1)."
+ },
+ {
+  "question": "Immediate telephone notice of a serious transportation incident goes to the National Response Center under:",
+  "options": [
+   "49 CFR 171.15 \u2014 as soon as practical, no later than 12 hours",
+   "45 CFR 164.404",
+   "29 CFR 1910.132(f)",
+   "No notice is ever required"
+  ],
+  "answer": "A",
+  "correct_letter": "A",
+  "correct_text": "49 CFR 171.15 \u2014 as soon as practical, no later than 12 hours",
+  "explanation": "Immediate incident notification \u2014 49 CFR 171.15."
+ },
+ {
+  "question": "Hand hygiene after removing gloves is required:",
+  "options": [
+   "Only if the gloves tore",
+   "Immediately or as soon as feasible \u2014 soap and water, with antiseptic cleanser as the interim route measure",
+   "At the end of the route only",
+   "Only in hospitals"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Immediately or as soon as feasible \u2014 soap and water, with antiseptic cleanser as the interim route measure",
+  "explanation": "Handwashing \u2014 29 CFR 1910.1030(d)(2)(v)."
+ },
+ {
+  "question": "Specimens in a vehicle during a stop must be:",
+  "options": [
+   "On the front seat for quick access",
+   "Out of sight in a locked vehicle, never left overnight",
+   "In the trunk regardless of temperature",
+   "With the windows down for ventilation"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "Out of sight in a locked vehicle, never left overnight",
+  "explanation": "Cargo security and safeguards \u2014 Module 8; PHI safeguards at 45 CFR 164.530(c)."
+ },
+ {
+  "question": "A delivery left with an unauthorized person is:",
+  "options": [
+   "Acceptable if the person seems trustworthy",
+   "A chain-of-custody break and, where PHI is involved, a potential HIPAA breach",
+   "Standard practice for residential stops",
+   "Only a problem on STAT runs"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "A chain-of-custody break and, where PHI is involved, a potential HIPAA breach",
+  "explanation": "Custody and breach principles \u2014 Modules 3, 6 and 8; breach definition at 45 CFR 164.402."
+ },
+ {
+  "question": "Bloodborne pathogens training records must be kept for:",
+  "options": [
+   "1 year",
+   "3 years from the date of training",
+   "30 days",
+   "They are optional"
+  ],
+  "answer": "B",
+  "correct_letter": "B",
+  "correct_text": "3 years from the date of training",
+  "explanation": "Training records \u2014 29 CFR 1910.1030(h)(2): 3 years."
+ },
+ {
+  "question": "Regarding government certification of couriers, the correct statement is:",
+  "options": [
+   "OSHA certifies individual medical couriers",
+   "DOT licenses every specimen driver",
+   "Neither OSHA nor DOT certifies individual couriers \u2014 this course issues a certificate of completion",
+   "HIPAA issues courier credentials"
+  ],
+  "answer": "C",
+  "correct_letter": "C",
+  "correct_text": "Neither OSHA nor DOT certifies individual couriers \u2014 this course issues a certificate of completion",
+  "explanation": "No OSHA/DOT individual certification exists \u2014 course front matter; certificate is one of completion."
+ }
+]
