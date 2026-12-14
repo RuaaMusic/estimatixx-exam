@@ -1,0 +1,1 @@
+{"dependencies":{"@netlify/blobs":"^8.1.0"},"description":"Estimatixx Claims Solutions Training — hosted final examination app (Netlify Functions + Blobs).","name":"estimatixx-exam-app","private":true,"scripts":{"test":"node tests/run-tests.mjs"},"type":"module","version":"1.0.0"}
