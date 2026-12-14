@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Examination — Independent Medical Courier Training | Estimatixx Claims Solutions Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">Estimatixx Claims Solutions <span>Training</span></div>
+    <div class="header-phone">Enroll by phone: <a href="tel:+18006410027">1-800-641-0027</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LANDING / CODE ENTRY -->
+  <section id="view-landing" class="card">
+    <h1>Independent Medical Courier Training<br><small>Final Examination</small></h1>
+    <p>The final examination is 25 multiple-choice questions covering all eight modules of the
+       Independent Medical Courier Training course. A score of <strong>80% (20 of 25)</strong> or
+       higher earns your Certificate of Completion, released the moment you submit.</p>
+    <p>Enter the <strong>full name, email and personal access code</strong> from your enrollment.
+       Your code was issued when you enrolled — by phone or online — and is tied to your name and email.</p>
+    <p class="attempts-rule"><strong>Your enrollment includes 3 attempts at the final examination.
+       Additional attempts are $15.00 each.</strong></p>
+
+    <form id="start-form" class="stack">
+      <label>Full name
+        <input id="f-name" type="text" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input id="f-email" type="email" autocomplete="email" required>
+      </label>
+      <label>Access code
+        <input id="f-code" type="text" autocomplete="off" placeholder="EMC-XXXXXX" required>
+      </label>
+      <button type="submit" class="btn-primary">Start the examination</button>
+      <p id="start-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <div id="enroll-box" class="enroll-box">
+      <h2>Not enrolled yet?</h2>
+      <p id="enroll-text">Online enrollment is not active yet — call
+         <a href="tel:+18006410027"><strong>1-800-641-0027</strong></a> to enroll by phone for $75.
+         You will receive the course downloads and your personal exam access code.</p>
+      <a id="enroll-btn" class="btn-secondary" href="#" hidden>Enroll online — $75</a>
+    </div>
+
+    <div id="enrolled-box" class="enroll-box" hidden>
+      <h2>Payment verified — you are enrolled</h2>
+      <p>Your personal exam access code is <strong id="issued-code"></strong>
+         (also keep the email from Stripe as your receipt). Download your course materials:</p>
+      <p>
+        <a id="dl-manual" class="btn-secondary" href="#">Training Manual (PDF)</a>
+        <a id="dl-workbook" class="btn-secondary" href="#">Student Workbook (PDF)</a>
+      </p>
+      <p>Then enter your name, email and code above to start the examination whenever you are ready.</p>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="view-exam" class="card" hidden>
+    <h1>Final Examination</h1>
+    <p class="muted" id="exam-student"></p>
+    <p class="muted">Choose the single best answer for each question. Your answers are graded and
+       locked into the training records when you submit.</p>
+    <form id="exam-form" class="stack"></form>
+    <button id="submit-exam" class="btn-primary" type="button">Submit examination</button>
+    <p id="submit-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="view-results" class="card" hidden>
+    <h1 id="result-title">Your result</h1>
+    <p id="result-summary"></p>
+    <div id="certificate-slot"></div>
+    <h2>Answer key</h2>
+    <p class="muted">The full key, with the regulation or module behind each answer. Your misses are marked.</p>
+    <div id="answer-key"></div>
+    <p id="retake-note" class="muted" hidden></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Estimatixx Claims Solutions Training — a division of Estimatixx Claims Solutions, LLC.
+       Estimatixx Claims Solutions LLC is not an employer. We offer training online or in person.
+       Each person is responsible for their individual business.</p>
+    <p>OSHA and the DOT do not certify individual couriers; this course issues a Certificate of Completion.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

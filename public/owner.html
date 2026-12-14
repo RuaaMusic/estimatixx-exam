@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Records — Estimatixx Claims Solutions Training</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: 26px; }
+  th, td { border: 1px solid #d7e0e8; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; }
+  .row-actions button { padding: 5px 10px; font-size: .82rem; }
+  .scroll-x { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">Estimatixx Claims Solutions <span>Training</span> — Owner Records</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="owner-login" class="card">
+    <h1>Owner sign-in</h1>
+    <p class="muted">This page is for Estimatixx only. Students: use the
+       <a href="/">examination start page</a>.</p>
+    <form id="login-form" class="stack">
+      <label>Owner password
+        <input id="o-password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn-primary">Sign in</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section id="owner-dash" class="card" hidden>
+    <h1>School records</h1>
+
+    <h2>Issue an access code (phone enrollment)</h2>
+    <form id="issue-form" class="stack">
+      <label>Student full name <input id="i-name" type="text" required></label>
+      <label>Student email <input id="i-email" type="email" required></label>
+      <button type="submit" class="btn-primary">Issue code</button>
+      <p id="issue-result" role="status"></p>
+    </form>
+
+    <h2>Access codes</h2>
+    <div class="scroll-x"><table id="codes-table"></table></div>
+
+    <h2>Attempts</h2>
+    <div class="scroll-x"><table id="attempts-table"></table></div>
+
+    <h2>Certificates issued</h2>
+    <div class="scroll-x"><table id="certs-table"></table></div>
+
+    <h2>Online enrollments &amp; payments (Stripe)</h2>
+    <div class="scroll-x"><table id="enrollments-table"></table></div>
+  </section>
+</main>
+
+<script src="/owner.js"></script>
+</body>
+</html>
