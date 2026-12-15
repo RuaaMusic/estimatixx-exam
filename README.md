@@ -141,3 +141,4 @@ downloads, the **attempt cap** (4th attempt blocked without a retake credit,
 allowed exactly once with an owner-granted credit), passing on attempt 3,
 Stripe fail-safe without configuration, and the owner dashboard records.
 All 13 test groups pass (Dec 14, 2026).
+<!-- redeploy 2026-12-15: Stripe environment variables set in Netlify -->
