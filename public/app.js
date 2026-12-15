@@ -174,7 +174,14 @@ function renderResults(data) {
           <div class="sig-line">Robert Rodriguez, Owner — Estimatixx Claims Solutions, LLC</div>
         </div>
       </div>
-      <button class="btn-primary" onclick="window.print()">Print your certificate</button>`;
+      <button class="btn-primary" onclick="window.print()">Print your certificate</button>
+      <div class="enroll-box" style="margin-top:18px">
+        <h3>Course complete — your Business Guide is unlocked</h3>
+        <p><strong>Starting Your Independent Medical Courier Business</strong> — the requirements,
+           how to approach clients, and a sample Independent Medical Courier Services Agreement.
+           This guide is released only to students who complete the course.</p>
+        <p><a class="btn-secondary" href="/api/download?file=guide&code=${encodeURIComponent(state.code)}&email=${encodeURIComponent(state.email)}&name=${encodeURIComponent(state.name)}">Download the Business Guide (PDF)</a></p>
+      </div>`;
   }
 
   const key = $("answer-key");
