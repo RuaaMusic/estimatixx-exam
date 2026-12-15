@@ -40,6 +40,11 @@ layer (`_lib/store.mjs`) falls back to a local JSON file when the Blobs
 environment is absent, which is how the local tests run the exact production
 code paths.
 
+**Business Guide (completion release):** `assets/guide.pdf` ("Starting Your
+Independent Medical Courier Business") is served by `download.mjs` only to a
+code whose record carries a certificate number — i.e., it unlocks when the
+student passes. The results page shows its download button on a pass.
+
 **Downloads choice:** the manual and workbook PDFs are *bundled with the app*
 (in `assets/`, streamed by `download.mjs` after code validation) rather than
 linked from the training site — the GitHub Pages site has no way to gate a
