@@ -10,6 +10,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { json, normalizeEmail, normalizeName } from "./_lib/util.mjs";
+import { logEvent } from "./_lib/events.mjs";
 
 function verifySignature(payload, header, secret) {
   if (!header) return false;
@@ -53,6 +54,12 @@ export default async (req) => {
           recordedAt: new Date().toISOString(),
         });
         await writeCollection("enrollments", enrollments);
+        // No code yet (issued on the student's return); the owner
+        // view matches this to the student by email.
+        await logEvent({
+          type: "enrollment_paid",
+          email: normalizeEmail(session.customer_details?.email || session.customer_email || ""),
+        });
       }
     }
   }

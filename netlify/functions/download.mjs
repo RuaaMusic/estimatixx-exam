@@ -9,6 +9,7 @@
 import { readFile } from "node:fs/promises";
 import { readCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE } from "./_lib/util.mjs";
+import { logEvent } from "./_lib/events.mjs";
 
 const FILES = {
   manual: { path: new URL("../../assets/manual.pdf", import.meta.url), name: "Estimatixx_Medical_Courier_Training_Manual.pdf" },
@@ -18,22 +19,29 @@ const FILES = {
 
 export default async (req) => {
   const url = new URL(req.url);
-  const file = FILES[url.searchParams.get("file") || ""];
+  const doc = url.searchParams.get("file") || "";
+  const file = FILES[doc];
   if (!file) return new Response("Unknown file.", { status: 400 });
   const codes = await readCollection("codes");
-  const { record, error } = findMatchingCode(codes, {
+  const { record, error, reason } = findMatchingCode(codes, {
     code: url.searchParams.get("code"),
     name: url.searchParams.get("name"),
     email: url.searchParams.get("email"),
   });
-  if (error) return new Response(CODE_ERROR_MESSAGE, { status: 403 });
+  if (error) {
+    // Owner's log only, and only when the code itself exists.
+    if (record) await logEvent({ type: "download_failed", code: record.code, doc, reason });
+    return new Response(CODE_ERROR_MESSAGE, { status: 403 });
+  }
   if (file.requiresPass && !(record && record.certificateNumber)) {
+    await logEvent({ type: "download_failed", code: record.code, doc, reason: "not_unlocked_yet" });
     return new Response(
       "The Business Guide unlocks when you complete the course — pass the final examination at 80% or higher and it is yours from your results page. Questions? Call 1-800-641-0027.",
       { status: 403 }
     );
   }
   const data = await readFile(file.path);
+  await logEvent({ type: "download_succeeded", code: record.code, doc });
   return new Response(data, {
     headers: {
       "content-type": "application/pdf",

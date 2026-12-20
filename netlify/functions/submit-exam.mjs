@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { readCollection, writeCollection, nextCertificateNumber } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
 import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE } from "./_lib/exam.mjs";
+import { logEvents } from "./_lib/events.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -81,6 +82,16 @@ export default async (req) => {
   const attempts = await readCollection("attempts");
   attempts.push(attempt);
   await writeCollection("attempts", attempts);
+
+  await logEvents([
+    { type: "attempt_submitted", code: record.code, score, total: TOTAL_QUESTIONS, passed },
+    { type: "answer_key_shown", code: record.code },
+    passed ? { type: "course_passed", code: record.code, unlocks: ["guide", "certificate"] } : null,
+    passed
+      ? { type: "certificate_issued", code: record.code, certificateNumber: attempt.certificateNumber }
+      : null,
+    passed ? { type: "certificate_shown", code: record.code, via: "results" } : null,
+  ]);
 
   return json({
     ok: true,

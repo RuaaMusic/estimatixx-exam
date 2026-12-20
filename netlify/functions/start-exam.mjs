@@ -12,6 +12,7 @@
 import { readCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
 import { publicQuestions, TOTAL_QUESTIONS, PASS_SCORE } from "./_lib/exam.mjs";
+import { logEvent } from "./_lib/events.mjs";
 
 export function retakeMessage() {
   const link = process.env.STRIPE_RETAKE_LINK_URL || "";
@@ -30,9 +31,13 @@ export default async (req) => {
     return json({ error: "Full name, email and access code are all required." }, 400);
   }
   const codes = await readCollection("codes");
-  const { record, error } = findMatchingCode(codes, { code, name, email });
-  if (error) return json({ error: CODE_ERROR_MESSAGE }, 403);
+  const { record, error, reason } = findMatchingCode(codes, { code, name, email });
+  if (error) {
+    if (record) await logEvent({ type: "exam_start_blocked", code: record.code, reason });
+    return json({ error: CODE_ERROR_MESSAGE }, 403);
+  }
   if (record.status === "completed") {
+    await logEvent({ type: "exam_start_blocked", code: record.code, reason: "already_completed" });
     return json(
       {
         error:
@@ -44,8 +49,10 @@ export default async (req) => {
   const attempts = (await readCollection("attempts")).filter((a) => a.code === record.code);
   const allowed = attemptsAllowed(record);
   if (attempts.length >= allowed) {
+    await logEvent({ type: "exam_start_blocked", code: record.code, reason: "attempts_exhausted" });
     return json({ error: retakeMessage(), retakeRequired: true, attemptsUsed: attempts.length, attemptsAllowed: allowed }, 403);
   }
+  await logEvent({ type: "exam_started", code: record.code, attemptNumber: attempts.length + 1 });
   return json({
     ok: true,
     student: { name: record.name, email: record.email },

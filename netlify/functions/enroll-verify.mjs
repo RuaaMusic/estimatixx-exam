@@ -12,6 +12,7 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { generateCode, normalizeEmail, normalizeName, json, readJsonBody } from "./_lib/util.mjs";
+import { logEvent } from "./_lib/events.mjs";
 
 const INACTIVE = {
   error:
@@ -40,6 +41,12 @@ export default async (req) => {
   const session = await res.json();
   if (session.payment_status !== "paid") {
     return json({ error: "That checkout session has not been paid yet." }, 402);
+  }
+  // Amount check: only the $75.00 course payment issues an
+  // enrollment. A $15 retake session (or any other amount) must
+  // never be accepted here.
+  if (session.amount_total !== 7500 || session.currency !== "usd") {
+    return json({ error: "That payment is not the $75.00 course enrollment, so no access code was issued. If you paid for the course, call 1-800-641-0027 and we will sort it out." }, 422);
   }
 
   const name = normalizeName(session.customer_details?.name || session.metadata?.student_name || "");
@@ -80,6 +87,7 @@ export default async (req) => {
     await writeCollection("enrollments", enrollments);
   }
 
+  await logEvent({ type: "code_issued", code: record.code, source: "stripe" });
   return success(record);
 };
 

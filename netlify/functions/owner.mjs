@@ -3,7 +3,12 @@
 // POST /api/owner { action: "issue-code", name, email }     (x-owner-token header)
 // POST /api/owner { action: "dashboard" }                   (x-owner-token header)
 // The dashboard returns every code with status, every attempt, and
-// every certificate issued — the school's permanent records.
+// every certificate issued — the school's permanent records — plus
+// "students": the owner visibility window (Dec 20, 2026), one
+// plain-language picture per student showing their stage, which
+// documents have been released to them, when each unlocked and when
+// they actually downloaded/saw it, their scores, and their recent
+// activity. See _lib/student-view.mjs.
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import {
@@ -16,6 +21,8 @@ import {
   json,
   readJsonBody,
 } from "./_lib/util.mjs";
+import { logEvent } from "./_lib/events.mjs";
+import { buildStudentView } from "./_lib/student-view.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -55,6 +62,7 @@ export default async (req) => {
     };
     codes.push(record);
     await writeCollection("codes", codes);
+    await logEvent({ type: "code_issued", code: record.code, source: record.source });
     return json({ ok: true, record });
   }
 
@@ -69,6 +77,7 @@ export default async (req) => {
     }
     record.retakeCredits = (record.retakeCredits || 0) + 1;
     await writeCollection("codes", codes);
+    await logEvent({ type: "retake_granted", code: record.code });
     const used = (await readCollection("attempts")).filter((a) => a.code === record.code).length;
     return json({
       ok: true,
@@ -79,11 +88,12 @@ export default async (req) => {
   }
 
   if (body.action === "dashboard") {
-    const [codes, attempts, certificates, enrollments] = await Promise.all([
+    const [codes, attempts, certificates, enrollments, events] = await Promise.all([
       readCollection("codes"),
       readCollection("attempts"),
       readCollection("certificates"),
       readCollection("enrollments"),
+      readCollection("events"),
     ]);
     const withCounts = codes.map((c) => {
       const used = attempts.filter((a) => a.code === c.code).length;
@@ -95,7 +105,13 @@ export default async (req) => {
         attemptsRemaining: Math.max(0, 3 + (c.retakeCredits || 0) - used),
       };
     });
-    return json({ ok: true, codes: withCounts, attempts, certificates, enrollments });
+    // Newest enrollment first, so the student who just called is
+    // easy to spot; the page can also search and filter.
+    const students = codes
+      .slice()
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+      .map((c) => buildStudentView(c, { attempts, certificates, enrollments, events }));
+    return json({ ok: true, codes: withCounts, attempts, certificates, enrollments, students });
   }
 
   return json({ error: "Unknown action." }, 400);

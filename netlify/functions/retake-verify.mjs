@@ -11,6 +11,7 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { json, readJsonBody } from "./_lib/util.mjs";
+import { logEvent } from "./_lib/events.mjs";
 
 export default async (req) => {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -38,6 +39,12 @@ export default async (req) => {
   if (session.payment_status !== "paid") {
     return json({ error: "That checkout session has not been paid yet." }, 402);
   }
+  // Amount check: only the $15.00 retake payment credits an
+  // attempt. A $75 enrollment session (or any other amount) must
+  // never be accepted here.
+  if (session.amount_total !== 1500 || session.currency !== "usd") {
+    return json({ error: "That payment is not the $15.00 retake fee, so no attempt was credited. Call 1-800-641-0027 and we will sort it out." }, 422);
+  }
 
   const codeValue = String(session.client_reference_id || session.metadata?.access_code || "").trim().toUpperCase();
   const codes = await readCollection("codes");
@@ -62,6 +69,7 @@ export default async (req) => {
     recordedAt: new Date().toISOString(),
   });
   await writeCollection("enrollments", enrollments);
+  await logEvent({ type: "retake_paid", code: record.code });
 
   return json({ ok: true, code: record.code, retakeCredits: record.retakeCredits, attemptsAllowed: 3 + record.retakeCredits });
 };
