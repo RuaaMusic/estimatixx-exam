@@ -28,6 +28,32 @@
     <p class="attempts-rule"><strong>Your enrollment includes 3 attempts at the final examination.
        Additional attempts are $15.00 each.</strong></p>
 
+    <div id="materials-box" class="enroll-box">
+      <h2>Already enrolled? Get your course materials</h2>
+      <p>Come back here <strong>any time</strong> — you do not need the page you landed on after
+         paying. Enter the name, email and access code from your enrollment and your
+         <strong>Training Manual</strong> and <strong>Student Workbook</strong> are yours again,
+         as many times as you need them. If you have already passed, your
+         <strong>Business Guide</strong> and <strong>certificate</strong> are here too.</p>
+      <form id="materials-form" class="stack">
+        <label>Full name
+          <input id="m-name" type="text" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input id="m-email" type="email" autocomplete="email" required>
+        </label>
+        <label>Access code
+          <input id="m-code" type="text" autocomplete="off" placeholder="EMC-XXXXXX" required>
+        </label>
+        <button type="submit" class="btn-primary">Get my course materials</button>
+        <p id="materials-error" class="error" role="alert" hidden></p>
+      </form>
+      <div id="materials-result" hidden></div>
+      <p class="muted">Lost your access code, or something still will not open?
+         Call <a href="tel:+18006410027"><strong>1-800-641-0027</strong></a> and we will get you in.</p>
+    </div>
+
+    <h2 style="margin-top:30px">Ready? Take the final examination</h2>
     <form id="start-form" class="stack">
       <label>Full name
         <input id="f-name" type="text" autocomplete="name" required>

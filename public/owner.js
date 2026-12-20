@@ -68,6 +68,8 @@ async function loadDashboard() {
   const d = await ownerApi({ action: "dashboard" });
   $("owner-login").hidden = true;
   $("owner-dash").hidden = false;
+  STUDENTS = d.students || [];
+  renderStudents();
 
   table($("codes-table"),
     ["Code", "Student", "Status", "Attempts used", "Retakes credited", "Attempts allowed", "Certificate", "Source", ""],
@@ -121,5 +123,170 @@ function escapeHtml(s) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[ch]));
 }
+
+
+// --- Owner visibility window -------------------------------------------
+// One plain-language card per student: stage, documents released vs
+// actually downloaded/seen, scores, recent activity, and a copy-ready
+// re-issue message. All judgement (stage, unlocks, "before tracking"
+// honesty) is done server-side in _lib/student-view.mjs; this only
+// lays it out big and readable.
+
+let STUDENTS = [];
+
+function fmtWhen(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return isNaN(d) ? String(iso) : d.toLocaleString("en-US", {
+    month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
+  });
+}
+
+function docSeenText(doc) {
+  if (!doc.released) return `<span class="locked">${escapeHtml(doc.lockedNote || "Locked")}</span>`;
+  const verb = doc.kind === "download" ? "Downloaded" : "Shown to them";
+  let text;
+  if (doc.count > 0) {
+    text = `<span class="yes">${verb} ${doc.count} time${doc.count === 1 ? "" : "s"}</span>` +
+      (doc.historyKnown ? "" : " since tracking started (earlier unknown)") +
+      `<br>First: ${fmtWhen(doc.firstAt)}` +
+      (doc.count > 1 ? `<br>Most recent: ${fmtWhen(doc.lastAt)}` : "");
+  } else if (doc.historyKnown) {
+    text = `<strong>Not yet</strong>`;
+  } else {
+    text = `<strong>Unknown</strong> — enrolled before tracking started`;
+  }
+  if (doc.failedCount) {
+    text += `<br><span class="error">Refused ${doc.failedCount} ${doc.failedCount === 1 ? "try" : "tries"} — see activity below</span>`;
+  }
+  return text;
+}
+
+function reissueText(st) {
+  const site = location.origin;
+  const q = `code=${encodeURIComponent(st.code)}&email=${encodeURIComponent(st.email)}&name=${encodeURIComponent(st.name)}`;
+  const lines = [
+    `Hello ${st.name},`,
+    ``,
+    `Here is everything you need to get back into your Independent Medical Courier Training course — any time, as many times as you need it.`,
+    ``,
+    `1. Go to ${site}`,
+    `2. Under "Already enrolled? Get your course materials", enter exactly this:`,
+    `   Full name: ${st.name}`,
+    `   Email: ${st.email}`,
+    `   Access code: ${st.code}`,
+    `3. Your Training Manual and Student Workbook will be there to download` +
+      (st.passed ? `, along with your Business Guide and your certificate (${st.certificateNumber || "on record"}).` : `.`),
+    ``,
+    `Direct download links, if you prefer:`,
+    `Training Manual: ${site}/api/download?file=manual&${q}`,
+    `Student Workbook: ${site}/api/download?file=workbook&${q}`,
+  ];
+  if (st.passed) lines.push(`Business Guide: ${site}/api/download?file=guide&${q}`);
+  if (!st.passed) {
+    lines.push(
+      ``,
+      `When you are ready, the final examination is on that same page, right below your materials. ` +
+        `Your enrollment includes 3 attempts (you have used ${st.attemptsUsed} of ${st.attemptsAllowed}); ` +
+        `a score of 80% or higher earns your Certificate of Completion and unlocks the Business Guide. ` +
+        `Additional attempts beyond those included are $15.00 each.`,
+    );
+  }
+  lines.push(``, `If anything will not open, call us at 1-800-641-0027 and we will get you in.`, ``, `Estimatixx Claims Solutions Training`);
+  return lines.join("\n");
+}
+
+function studentCard(st) {
+  const attempts = st.attempts.length
+    ? `<ul>${st.attempts.map((a, i) =>
+        `<li>Attempt ${i + 1}: <strong>${a.score} of ${a.total}</strong> — ${a.passed ? "PASS" : "not a pass"} (${fmtWhen(a.at)})${a.certificateNumber ? ` · Certificate ${escapeHtml(a.certificateNumber)}` : ""}</li>`).join("")}</ul>`
+    : `<p>No exam attempts yet.</p>`;
+  const timeline = st.timeline.length
+    ? `<ul>${st.timeline.map((e) => `<li>${fmtWhen(e.at)} — ${escapeHtml(e.text)}</li>`).join("")}</ul>`
+    : `<p>Nothing recorded yet${st.historyKnown ? "" : " — this student enrolled before tracking started, so earlier activity was never written down. Anything they do from now on will appear here"}.</p>`;
+  return `
+  <article class="student-card stage-${escapeHtml(st.stage)}">
+    <h3>${escapeHtml(st.name)}</h3>
+    <div>${escapeHtml(st.email)} · Access code <strong>${escapeHtml(st.code)}</strong></div>
+    <p class="stage">${escapeHtml(st.stageLabel)}</p>
+    ${st.flags.map((f) => `<p class="flag">${escapeHtml(f)}</p>`).join("")}
+    <p>${escapeHtml(st.sourceLabel)}${st.enrolledAt ? ` · Enrolled ${fmtWhen(st.enrolledAt)}` : ""}` +
+      `${st.amountTotal != null ? ` · Paid $${(st.amountTotal / 100).toFixed(2)}` : ""}` +
+      `<br>Exam attempts: <strong>${st.attemptsUsed} used of ${st.attemptsAllowed}</strong>` +
+      ` (${st.attemptsRemaining} remaining${st.retakeCredits ? `, including ${st.retakeCredits} paid retake${st.retakeCredits === 1 ? "" : "s"}` : ""})` +
+      `${st.certificateNumber ? `<br>Certificate <strong>${escapeHtml(st.certificateNumber)}</strong>${st.passedAt ? ` · passed ${fmtWhen(st.passedAt)}` : ""}` : ""}` +
+      `${st.lastActivityAt ? `<br>Last activity we can see: ${fmtWhen(st.lastActivityAt)}` : ""}</p>
+    <div class="scroll-x"><table>
+      <tr><th>Document</th><th>Released to them?</th><th>Unlocked</th><th>Did they get it?</th></tr>
+      ${st.documents.map((d) => `<tr>
+        <td><strong>${escapeHtml(d.label)}</strong>${d.number ? `<br>${escapeHtml(d.number)}` : ""}</td>
+        <td>${d.released ? `<span class="yes">Yes</span>` : `<span class="locked">Not yet</span>`}</td>
+        <td>${d.released ? fmtWhen(d.unlockedAt) : "—"}</td>
+        <td>${docSeenText(d)}</td>
+      </tr>`).join("")}
+    </table></div>
+    <details><summary>Exam attempts and scores</summary>${attempts}</details>
+    <details><summary>Recent activity (newest first)</summary>${timeline}</details>
+    <p>
+      <button type="button" class="btn-primary" data-reissue="${escapeHtml(st.code)}">Re-send their access — show me the message</button>
+      ${st.status === "active" ? `<button type="button" class="btn-secondary" data-card-retake="${escapeHtml(st.code)}">Grant paid retake (+1)</button>` : ""}
+    </p>
+    <div id="reissue-${escapeHtml(st.code)}" hidden>
+      <p class="muted">Copy this into an email or text to ${escapeHtml(st.email)}. Nothing is sent for you — you review it and send it yourself.</p>
+      <textarea readonly id="reissue-text-${escapeHtml(st.code)}"></textarea>
+      <p><button type="button" class="btn-secondary" data-copy="${escapeHtml(st.code)}">Copy the message</button>
+      <span id="copied-${escapeHtml(st.code)}" role="status"></span></p>
+    </div>
+  </article>`;
+}
+
+function renderStudents() {
+  const q = ($("student-search").value || "").trim().toLowerCase();
+  const stage = $("student-filter").value;
+  const shown = STUDENTS.filter((st) =>
+    (!stage || st.stage === stage) &&
+    (!q || `${st.name} ${st.email} ${st.code}`.toLowerCase().includes(q)));
+  const counts = {};
+  for (const st of STUDENTS) counts[st.stage] = (counts[st.stage] || 0) + 1;
+  $("students-summary").textContent = STUDENTS.length
+    ? `${STUDENTS.length} student${STUDENTS.length === 1 ? "" : "s"} in all — ` +
+      `${counts.passed || 0} passed, ${counts.in_progress || 0} in progress, ` +
+      `${counts.downloaded || 0} downloaded but not tested, ` +
+      `${counts.enrolled || 0} enrolled with no download we can see, ` +
+      `${counts.exhausted || 0} out of attempts.` +
+      (shown.length !== STUDENTS.length ? ` Showing ${shown.length}.` : "")
+    : "No students yet.";
+  $("students").innerHTML = shown.length
+    ? shown.map(studentCard).join("")
+    : `<p class="muted">No student matches that search.</p>`;
+}
+
+$("student-search").addEventListener("input", renderStudents);
+$("student-filter").addEventListener("change", renderStudents);
+$("students").addEventListener("click", async (ev) => {
+  const reissue = ev.target.closest("[data-reissue]");
+  const copy = ev.target.closest("[data-copy]");
+  const retake = ev.target.closest("[data-card-retake]");
+  if (reissue) {
+    const st = STUDENTS.find((x) => x.code === reissue.getAttribute("data-reissue"));
+    if (!st) return;
+    const box = $(`reissue-${st.code}`);
+    $(`reissue-text-${st.code}`).value = reissueText(st);
+    box.hidden = !box.hidden;
+    if (!box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else if (copy) {
+    const code = copy.getAttribute("data-copy");
+    const area = $(`reissue-text-${code}`);
+    try {
+      await navigator.clipboard.writeText(area.value);
+      $(`copied-${code}`).textContent = "Copied — paste it into your email or text.";
+    } catch {
+      area.select();
+      $(`copied-${code}`).textContent = "Selected — press Copy on your keyboard or phone.";
+    }
+  } else if (retake) {
+    await grantRetake(retake.getAttribute("data-card-retake"));
+  }
+});
 
 if (token) loadDashboard().catch(() => { sessionStorage.removeItem("ownerToken"); });

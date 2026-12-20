@@ -12,6 +12,26 @@
   th { background: var(--navy); color: #fff; }
   .row-actions button { padding: 5px 10px; font-size: .82rem; }
   .scroll-x { overflow-x: auto; }
+  /* Owner visibility window: big type, plain words, one student per card. */
+  .student-tools { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 20px; }
+  .student-tools input, .student-tools select {
+    padding: 12px; border: 1.5px solid #b9c6d2; border-radius: 6px; font-size: 1.05rem;
+  }
+  .student-tools input { flex: 2 1 260px; }
+  .student-tools select { flex: 1 1 200px; }
+  .student-card { border: 2px solid #d7e0e8; border-left: 8px solid var(--teal); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; font-size: 1.05rem; line-height: 1.5; }
+  .student-card.stage-passed { border-left-color: #1e7d32; }
+  .student-card.stage-exhausted { border-left-color: var(--error); }
+  .student-card.stage-enrolled { border-left-color: var(--gold); }
+  .student-card h3 { margin: 0 0 2px; font-size: 1.35rem; color: var(--navy); }
+  .student-card .stage { font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 6px 0; }
+  .student-card .flag { background: #fdf6e3; border: 1px solid var(--gold); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+  .student-card table { font-size: 1rem; margin: 10px 0 14px; }
+  .student-card summary { cursor: pointer; font-weight: 700; color: var(--teal); padding: 6px 0; }
+  .student-card ul { margin: 6px 0 12px; padding-left: 22px; }
+  .student-card textarea { width: 100%; min-height: 230px; font-size: 1rem; line-height: 1.45; padding: 12px; border: 1.5px solid #b9c6d2; border-radius: 6px; }
+  .yes { color: #1e7d32; font-weight: 700; }
+  .locked { color: var(--muted); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -45,6 +65,25 @@
       <button type="submit" class="btn-primary">Issue code</button>
       <p id="issue-result" role="status"></p>
     </form>
+
+    <h2>Your students — where each one stands</h2>
+    <p class="muted">One card per student: what was released to them, what they actually
+       downloaded, their scores, and what happened most recently. Students who enrolled
+       before tracking started say so plainly — their early downloads are unknown, not zero.
+       Search by name, email or code, or filter by where they stand.</p>
+    <p id="students-summary" role="status"></p>
+    <div class="student-tools">
+      <input id="student-search" type="search" placeholder="Search name, email or access code…" aria-label="Search students">
+      <select id="student-filter" aria-label="Filter by stage">
+        <option value="">Everyone</option>
+        <option value="enrolled">Enrolled — not downloaded / unknown</option>
+        <option value="downloaded">Downloaded materials</option>
+        <option value="in_progress">In progress</option>
+        <option value="exhausted">Attempts used up</option>
+        <option value="passed">Passed</option>
+      </select>
+    </div>
+    <div id="students"></div>
 
     <h2>Access codes</h2>
     <div class="scroll-x"><table id="codes-table"></table></div>

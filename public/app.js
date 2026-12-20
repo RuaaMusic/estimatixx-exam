@@ -146,6 +146,29 @@ $("submit-exam").addEventListener("click", async () => {
 
 // --- Results + certificate ---------------------------------------------
 
+function certificateHtml(c) {
+  const date = new Date(c.date + "T12:00:00").toLocaleDateString("en-US", {
+    year: "numeric", month: "long", day: "numeric",
+  });
+  return `
+      <div class="certificate">
+        <div class="cert-org">Estimatixx Claims Solutions Training</div>
+        <h2 class="cert-title">Certificate of Completion</h2>
+        <div class="cert-sub">Independent Medical Courier Training</div>
+        <p class="cert-meta" style="margin-top:20px">This is to certify that</p>
+        <div class="cert-name">${escapeHtml(c.name)}</div>
+        <p class="cert-meta">has completed the Independent Medical Courier Training course and passed the
+           final examination with a score of ${c.score} of ${c.total}.</p>
+        <p class="cert-meta">Date: ${date} &nbsp;&middot;&nbsp; Certificate No. ${c.number}</p>
+        <div class="sig-block">
+          <div class="sig-img">Robert Rodriguez</div>
+          <div class="sig-line">Robert Rodriguez, Owner — Estimatixx Claims Solutions, LLC</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="window.print()">Print your certificate</button>`;
+}
+
+
 function renderResults(data) {
   $("result-title").textContent = data.passed ? "You passed" : "Not yet — keep going";
   $("result-summary").innerHTML =
@@ -155,26 +178,7 @@ function renderResults(data) {
   const slot = $("certificate-slot");
   slot.innerHTML = "";
   if (data.passed && data.certificate) {
-    const c = data.certificate;
-    const date = new Date(c.date + "T12:00:00").toLocaleDateString("en-US", {
-      year: "numeric", month: "long", day: "numeric",
-    });
-    slot.innerHTML = `
-      <div class="certificate">
-        <div class="cert-org">Estimatixx Claims Solutions Training</div>
-        <h2 class="cert-title">Certificate of Completion</h2>
-        <div class="cert-sub">Independent Medical Courier Training</div>
-        <p class="cert-meta" style="margin-top:20px">This is to certify that</p>
-        <div class="cert-name">${escapeHtml(c.name)}</div>
-        <p class="cert-meta">has completed the Independent Medical Courier Training course and passed the
-           final examination with a score of ${c.score} of ${c.total}.</p>
-        <p class="cert-meta">Date: ${date} &nbsp;·&nbsp; Certificate No. ${c.number}</p>
-        <div class="sig-block">
-          <div class="sig-img">Robert Rodriguez</div>
-          <div class="sig-line">Robert Rodriguez, Owner — Estimatixx Claims Solutions, LLC</div>
-        </div>
-      </div>
-      <button class="btn-primary" onclick="window.print()">Print your certificate</button>
+    slot.innerHTML = certificateHtml(data.certificate) + `
       <div class="enroll-box" style="margin-top:18px">
         <h3>Course complete — your Business Guide is unlocked</h3>
         <p><strong>Starting Your Independent Medical Courier Business</strong> — the requirements,
@@ -220,5 +224,54 @@ function escapeHtml(s) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[ch]));
 }
+
+
+// --- Already enrolled? Get your course materials -----------------------
+// The way back in, any time: same name + email + code, and the
+// Manual / Workbook (plus Business Guide + certificate after a
+// pass) are handed back. Links come from the server built on the
+// name/email on record.
+
+$("materials-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const err = $("materials-error");
+  const out = $("materials-result");
+  err.hidden = true;
+  out.hidden = true;
+  try {
+    const d = await api("/api/materials", {
+      name: $("m-name").value.trim(),
+      email: $("m-email").value.trim(),
+      code: $("m-code").value.trim(),
+    });
+    // Save them retyping it for the exam below.
+    $("f-name").value = d.student.name;
+    $("f-email").value = d.student.email;
+    $("f-code").value = d.student.code;
+    const standing = d.passed
+      ? "You have <strong>passed the course</strong> — everything below is unlocked."
+      : d.attemptsUsed > 0
+        ? `You have taken ${d.attemptsUsed} of ${d.attemptsAllowed} exam attempts` +
+          (d.attemptsRemaining > 0
+            ? ` — ${d.attemptsRemaining} remaining. When you are ready, the examination is right below.`
+            : `. Each additional attempt is a $15.00 retake fee — call <a href="tel:+18006410027">1-800-641-0027</a>.`)
+        : "Study the Manual, work through the Workbook, and when you are ready the examination is right below — your name, email and code are already filled in.";
+    out.innerHTML = `
+      <h3>Welcome back, ${escapeHtml(d.student.name)}</h3>
+      <p>${standing}</p>
+      <p>
+        <a class="btn-secondary" href="${d.downloads.manual}">Training Manual (PDF)</a>
+        <a class="btn-secondary" href="${d.downloads.workbook}">Student Workbook (PDF)</a>
+        ${d.downloads.guide ? `<a class="btn-secondary" href="${d.downloads.guide}">Business Guide (PDF)</a>` : ""}
+      </p>
+      ${d.passed ? "" : `<p class="muted">The Business Guide and your certificate unlock the moment you pass the final examination at 80% or higher.</p>`}
+      ${d.certificate ? certificateHtml(d.certificate) : ""}`;
+    out.hidden = false;
+    out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (e) {
+    err.textContent = e.message;
+    err.hidden = false;
+  }
+});
 
 init();
