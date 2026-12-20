@@ -1,6 +1,6 @@
 // Estimatixx hosted exam — student front-end.
 // Flow: config/enroll state -> start exam (questions only, no key) ->
-// submit -> results with full answer key + printable certificate on pass.
+// submit -> pass: full answer key + certificate; fail: score only, no answers sent by server.
 
 const $ = (id) => document.getElementById(id);
 const state = { name: "", email: "", code: "", config: null };
@@ -190,7 +190,13 @@ function renderResults(data) {
 
   const key = $("answer-key");
   key.innerHTML = "";
-  data.key.forEach((k) => {
+  // Server sends data.key ONLY on a pass; on a fail there are no
+  // answers in the payload to show.
+  $("answer-key-section").hidden = !(data.passed && Array.isArray(data.key));
+  const guidance = $("study-guidance");
+  guidance.hidden = data.passed || !data.studyGuidance;
+  guidance.textContent = data.studyGuidance || "";
+  (data.passed && Array.isArray(data.key) ? data.key : []).forEach((k) => {
     const div = document.createElement("div");
     div.className = "key-item" + (k.correct ? "" : " missed");
     div.innerHTML = `
