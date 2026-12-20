@@ -1,8 +1,13 @@
 // POST /api/submit-exam  { name, email, code, answers: ["A","C",...] }
-// Grades server-side, locks the attempt into the permanent records, and
-// returns the score plus the full answer key (with citations, misses
-// marked). At 80%+ a sequential certificate number is issued and the
-// code is marked completed; below 80% there is no certificate. Attempt
+// Grades server-side and locks the attempt into the permanent records.
+// PASS-ONLY ANSWER KEY (Robbie, Dec 20, 2026): at 80%+ the response
+// releases the full answer key, a sequential certificate and the
+// Business Guide unlock. Below 80% the server sends NO key at all —
+// no correct letters/text, explanations, questions, options, selected
+// answers or per-question correct/missed marks (those would leak the
+// key by elimination across attempts). A fail returns only the score,
+// attempts standing and generic study guidance. This is enforced here
+// in the payload, not merely hidden in the UI. Attempt
 // cap: a code includes 3 attempts plus one per paid retake credit —
 // submissions beyond the allowance are refused (see start-exam).
 
@@ -85,8 +90,8 @@ export default async (req) => {
 
   await logEvents([
     { type: "attempt_submitted", code: record.code, score, total: TOTAL_QUESTIONS, passed },
-    { type: "answer_key_shown", code: record.code },
-    passed ? { type: "course_passed", code: record.code, unlocks: ["guide", "certificate"] } : null,
+    passed ? { type: "answer_key_shown", code: record.code } : null,
+    passed ? { type: "course_passed", code: record.code, unlocks: ["guide", "certificate", "answerKey"] } : null,
     passed
       ? { type: "certificate_issued", code: record.code, certificateNumber: attempt.certificateNumber }
       : null,
@@ -101,6 +106,11 @@ export default async (req) => {
     passed,
     attemptsUsed: attempts.filter((a) => a.code === record.code).length,
     attemptsAllowed: allowed,
+    attemptsRemaining: Math.max(0, allowed - attempts.filter((a) => a.code === record.code).length),
+    answerKeyReleased: passed,
+    studyGuidance: passed
+      ? null
+      : "Answers are released only when you pass. Please review all eight modules in your Training Manual and Student Workbook, then try again when you are ready.",
     certificate: passed
       ? {
           number: attempt.certificateNumber,
@@ -110,6 +120,7 @@ export default async (req) => {
           total: TOTAL_QUESTIONS,
         }
       : null,
-    key,
+    // The key exists in this response ONLY on a pass.
+    key: passed ? key : null,
   });
 };
