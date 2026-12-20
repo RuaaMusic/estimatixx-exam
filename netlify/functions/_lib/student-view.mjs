@@ -14,7 +14,7 @@
 //
 // Gating shown here mirrors the app exactly and changes nothing:
 //  - Manual (Student Edition) + Workbook: released at enrollment.
-//  - Answer Key: shown after each graded submit (any score).
+//  - Answer Key: only on an 80%+ pass (never on a fail).
 //  - Business Guide + Certificate: only on an 80%+ pass.
 
 import { attemptsAllowed } from "./util.mjs";
@@ -103,18 +103,24 @@ export function buildStudentView(record, { attempts = [], certificates = [], enr
         number: record.certificateNumber || (cert && cert.number) || null,
       };
     })(),
-    answerKey: {
-      // Shown after every graded submit, so the attempt records
-      // themselves are the history — exact even before tracking.
-      released: mine.length > 0,
-      unlockedAt: mine.length ? mine[0].timestamp : null,
-      lockedNote: mine.length ? null : "Shown after they submit the exam the first time",
-      count: mine.length,
-      firstAt: mine.length ? mine[0].timestamp : null,
-      lastAt: mine.length ? mine[mine.length - 1].timestamp : null,
-      failedCount: 0,
-      historyKnown: true,
-    },
+    answerKey: (() => {
+      // Pass-only. Count actual showings from events; a pass with no
+      // event (pre-tracking) still proves one showing at the pass.
+      // Any pre-Dec-20 answer_key_shown event stays honestly counted.
+      const shown = myEvents.filter((e) => e.type === "answer_key_shown").sort(byTime);
+      const times = shown.map((e) => e.at);
+      if (passed && passedAt && !times.length) times.push(passedAt);
+      return {
+        released: passed || times.length > 0,
+        unlockedAt: passed ? passedAt : (times[0] || null),
+        lockedNote: passed || times.length ? null : "Unlocks only when they pass at 80% or higher",
+        count: times.length,
+        firstAt: times.length ? times[0] : null,
+        lastAt: times.length ? times[times.length - 1] : null,
+        failedCount: 0,
+        historyKnown: true,
+      };
+    })(),
   };
 
   const downloaded = docs.manual.count + docs.workbook.count + docs.guide.count > 0;
@@ -236,9 +242,9 @@ export function describeEvent(e) {
     case "attempt_submitted":
       return `Submitted the exam — scored ${e.score} of ${e.total} (${e.passed ? "PASS" : "not a pass"})`;
     case "answer_key_shown":
-      return "Shown the answer key (after a graded submit)";
+      return "Shown the answer key (released on passing)";
     case "course_passed":
-      return "Passed the course — Business Guide and Certificate unlocked";
+      return "Passed the course — Answer Key, Business Guide and Certificate unlocked";
     case "certificate_issued":
       return `Certificate issued${e.certificateNumber ? ` (${e.certificateNumber})` : ""}`;
     case "certificate_shown":
