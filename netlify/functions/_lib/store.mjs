@@ -12,7 +12,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 
-const COLLECTIONS = ["codes", "attempts", "certificates", "enrollments", "meta"];
+const COLLECTIONS = ["codes", "attempts", "certificates", "enrollments", "events", "meta"];
 
 let blobsStorePromise = null;
 

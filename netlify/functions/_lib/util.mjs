@@ -20,17 +20,69 @@ export function normalizeName(name) {
   return String(name || "").trim().replace(/\s+/g, " ");
 }
 
+// Access codes as students actually type them: lower case, stray
+// spaces, a missing hyphen ("EMCJHCFBW"), or just the six characters
+// after the hyphen. This changes formatting only — the six secret
+// characters still have to be exactly right.
+export function normalizeCode(code) {
+  const raw = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (raw.startsWith("EMC") && raw.length > 3) return `EMC-${raw.slice(3)}`;
+  if (raw.length === 6) return `EMC-${raw}`;
+  return String(code || "").trim().toUpperCase();
+}
+
+// Forgiving name comparison (Dec 20, 2026 — a paid student was locked
+// out of his own coursework). Case, extra spaces, accents and
+// punctuation do not matter, name suffixes (Jr, Sr, II...) are
+// ignored, and a middle name or initial may be present on one side
+// and missing on the other: "samuel  JONES" matches an enrollment
+// recorded as "Samuel L. Jones". The access code and the email must
+// still match exactly — those are the real keys; the name is only a
+// third check, and Stripe does not always record it the way the
+// student writes it.
+const NAME_SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv", "v", "md", "phd", "esq"]);
+
+export function nameTokens(name) {
+  const tokens = String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  while (tokens.length > 1 && NAME_SUFFIXES.has(tokens[tokens.length - 1])) tokens.pop();
+  return tokens;
+}
+
+export function namesMatch(a, b) {
+  const x = nameTokens(a);
+  const y = nameTokens(b);
+  if (!x.length || !y.length) return false;
+  if (x.join(" ") === y.join(" ")) return true;
+  // Same first and last name; anything in the middle may differ or
+  // be missing on either side.
+  return x.length >= 2 && y.length >= 2 && x[0] === y[0] && x[x.length - 1] === y[y.length - 1];
+}
+
 // A code record matches when the code exists AND the name/email the
 // student types match the name/email the code was issued to.
+// On a mismatch the record and a reason category come back too, for
+// the OWNER's activity log only — callers must never put either in a
+// student-facing response (the student message never says which
+// field was wrong).
 export function findMatchingCode(codes, { code, name, email }) {
-  const wanted = String(code || "").trim().toUpperCase();
+  const wanted = normalizeCode(code);
   const record = codes.find((c) => c.code === wanted);
   if (!record) return { error: "not_found" };
-  if (
-    normalizeEmail(record.email) !== normalizeEmail(email) ||
-    normalizeName(record.name).toLowerCase() !== normalizeName(name).toLowerCase()
-  ) {
-    return { error: "mismatch" };
+  const emailOk = normalizeEmail(record.email) === normalizeEmail(email);
+  const nameOk = namesMatch(record.name, name);
+  if (!emailOk || !nameOk) {
+    return {
+      error: "mismatch",
+      record,
+      reason: !emailOk && !nameOk ? "name_and_email_mismatch" : !emailOk ? "email_mismatch" : "name_mismatch",
+    };
   }
   return { record };
 }
