@@ -130,6 +130,17 @@ async function loadDashboard() {
       <td>${e.amountTotal != null ? `$${(e.amountTotal / 100).toFixed(2)} ${e.currency || ""}` : "—"}</td>
       <td>${e.via}</td>
     </tr>`));
+
+  table($("affiliates-table"),
+    ["Code", "Affiliate", "Status", "Issued", "Source", "Flagged sales"],
+    (d.affiliates || []).map((a) => `<tr>
+      <td><strong>${escapeHtml(a.code)}</strong></td>
+      <td>${escapeHtml(a.name)}<br><span class="muted">${escapeHtml(a.email)}</span></td>
+      <td>${escapeHtml(a.status)}</td>
+      <td>${escapeHtml(a.issuedAt || "—")}</td>
+      <td>${escapeHtml(a.source || "—")}</td>
+      <td>${a.flaggedSales}</td>
+    </tr>`));
 }
 
 function escapeHtml(s) {
