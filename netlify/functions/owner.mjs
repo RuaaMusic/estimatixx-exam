@@ -24,7 +24,7 @@ import {
 import { logEvent } from "./_lib/events.mjs";
 import { buildStudentView } from "./_lib/student-view.mjs";
 import { COURSES } from "./_lib/courses.mjs";
-import { resolveReferral } from "./_lib/affiliates.mjs";
+import { resolveReferralAny, loadAffiliateRegistry, AFFILIATES } from "./_lib/affiliates.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -56,7 +56,7 @@ export default async (req) => {
     // enrollment can carry the flag too. Unknown or self-referral
     // codes are ignored — issuing the student's code never waits on
     // the affiliate program.
-    const { affiliateCode } = resolveReferral(body.affiliateCode, { name, email });
+    const { affiliateCode } = await resolveReferralAny(body.affiliateCode, { name, email });
     const codes = await readCollection("codes");
     let code = generateCode(course.codePrefix);
     while (codes.some((c) => c.code === code)) code = generateCode(course.codePrefix);
@@ -127,7 +127,21 @@ export default async (req) => {
       .slice()
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
       .map((c) => buildStudentView(c, { attempts, certificates, enrollments, events }));
-    return json({ ok: true, codes: withCounts, attempts, certificates, enrollments, students });
+    // The affiliate register (Dec 26, 2026): owner-issued codes and
+    // website registrations in one list, in the same shape, each with
+    // the number of sales flagged to it so far — the window's mirror
+    // of the paper Affiliate Register.
+    const ownerIssued = new Set(AFFILIATES.map((a) => a.code));
+    const affiliates = (await loadAffiliateRegistry()).map((a) => ({
+      code: a.code,
+      name: a.name,
+      email: a.email,
+      status: a.status,
+      issuedAt: a.issuedAt || null,
+      source: a.source || (ownerIssued.has(a.code) ? "Owner issued" : null),
+      flaggedSales: codes.filter((c) => c.affiliateCode === a.code).length,
+    }));
+    return json({ ok: true, codes: withCounts, attempts, certificates, enrollments, students, affiliates });
   }
 
   return json({ error: "Unknown action." }, 400);

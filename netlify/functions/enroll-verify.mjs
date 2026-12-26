@@ -13,7 +13,7 @@
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { generateCode, normalizeEmail, normalizeName, json, readJsonBody } from "./_lib/util.mjs";
 import { COURSES } from "./_lib/courses.mjs";
-import { resolveReferral } from "./_lib/affiliates.mjs";
+import { resolveReferralAny } from "./_lib/affiliates.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
 // Which course a paid session enrolls is decided by its amount —
@@ -52,7 +52,7 @@ export default async (req) => {
     // A referral code offered on a later refresh can still attach —
     // the first valid flag wins, and it is never overwritten.
     if (!existing.affiliateCode && referralCode) {
-      const { affiliateCode } = resolveReferral(referralCode, existing);
+      const { affiliateCode } = await resolveReferralAny(referralCode, existing);
       if (affiliateCode) {
         existing.affiliateCode = affiliateCode;
         await writeCollection("codes", codes);
@@ -93,7 +93,7 @@ export default async (req) => {
 
   let code = generateCode(course.codePrefix);
   while (codes.some((c) => c.code === code)) code = generateCode(course.codePrefix);
-  const { affiliateCode } = resolveReferral(offeredReferral, { name, email });
+  const { affiliateCode } = await resolveReferralAny(offeredReferral, { name, email });
   const record = {
     code,
     course: course.id,

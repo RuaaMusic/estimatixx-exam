@@ -19,7 +19,7 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { codeCandidates, normalizeEmail, CODE_ERROR_MESSAGE, json, readJsonBody } from "./_lib/util.mjs";
-import { resolveReferral } from "./_lib/affiliates.mjs";
+import { resolveReferralAny } from "./_lib/affiliates.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
 export default async (req) => {
@@ -41,7 +41,9 @@ export default async (req) => {
     return json({ ok: true, alreadySet: true, affiliateCode: record.affiliateCode });
   }
 
-  const { affiliateCode, reason } = resolveReferral(referralCode, record);
+  // The merged registry: owner-issued codes AND website registrations
+  // are honored here, under the same self-referral guard.
+  const { affiliateCode, reason } = await resolveReferralAny(referralCode, record);
   if (reason === "self_referral") {
     return json({ error: "That is your own affiliate code — it cannot be applied to your own enrollment." }, 400);
   }
