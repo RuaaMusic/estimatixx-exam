@@ -16,3 +16,8 @@
   from = "/owner"
   to = "/owner.html"
   status = 200
+
+[[redirects]]
+  from = "/psa"
+  to = "/psa.html"
+  status = 200

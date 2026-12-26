@@ -4,7 +4,7 @@ The student-facing exam engine for the **Independent Medical Courier Training**
 course ($75, Estimatixx Claims Solutions Training). It ports the proven
 workspace exam flow to a public home at **exam.estimatixxtraining.com** so
 students can test from their own devices: access-code gate, 25 radio-button
-questions, server-side grading, locked records, full answer key at the end,
+questions, server-side grading, locked records, pass-only answer key,
 and a printable Certificate of Completion released only at 80%+.
 
 The main site (estimatixxtraining.com, GitHub Pages) is untouched — this app
@@ -22,6 +22,8 @@ netlify/functions/      Server work (Netlify Functions, ESM)
   submit-exam.mjs       Grades server-side, locks the attempt, issues certificate at 80%+
   owner.mjs             Login, issue codes, grant retakes, full records dashboard
   download.mjs          Serves the course PDFs only to a matching access code
+  materials.mjs         "Already enrolled?" door: name+email+code re-issues
+                        the Manual/Workbook any time (+ Guide/certificate on a pass)
   config.mjs            Public non-secret config (Stripe active?, links, fees)
   enroll-verify.mjs     Stripe success-return: verify payment -> issue code + downloads
   retake-verify.mjs     Stripe retake return: verify payment -> +1 attempt credit
@@ -34,7 +36,7 @@ tests/run-tests.mjs     Local end-to-end tests of the function handlers
 
 **Persistent store: Netlify Blobs** (store name `estimatixx-exam`), chosen over
 Netlify DB because the data is simple low-volume collections — `codes`,
-`attempts`, `certificates`, `enrollments`, and a `meta` document holding the
+`attempts`, `certificates`, `enrollments`, `events` (student activity, see below), and a `meta` document holding the
 certificate counter — with no schema or migrations to maintain. The store
 layer (`_lib/store.mjs`) falls back to a local JSON file when the Blobs
 environment is absent, which is how the local tests run the exact production
@@ -79,6 +81,53 @@ presenting a matching name + email + access code can download.
   **"Robert Rodriguez, Owner — Estimatixx Claims Solutions, LLC"**. When the
   cleaned signature image is ready, swap the `.sig-img` placeholder element
   for an `<img>` of the signature — the slot, size and position are final.
+
+## Owner visibility window + student return access (Dec 20, 2026)
+
+Built after a paid student could not get back into his coursework: download
+links previously existed only on the page landed on right after paying, and
+nothing recorded what a student had actually received.
+
+- **"Already enrolled? Get your course materials"** (`materials.mjs`, top of
+  the landing page): the same name + email + access code the exam requires
+  re-issues the Training Manual and Student Workbook any time, plus the
+  Business Guide and a printable certificate once passed. Gating is
+  unchanged — it hands back the same gated `/api/download` links.
+- **Forgiving sign-in, same keys.** Name matching ignores case, extra spaces,
+  accents, punctuation, suffixes (Jr/Sr) and a middle name/initial present on
+  only one side ("samuel JONES" matches an enrollment recorded as
+  "Samuel L. Jones"); codes may be typed lower-case, without the hyphen, or as
+  just the six characters. The six code characters and the email must still
+  match exactly, and the student error message still never says which field
+  was wrong.
+- **Activity tracking** (`_lib/events.mjs`, Blobs `events`, best-effort so a
+  tracking failure never blocks a student): code issued (Stripe/owner),
+  webhook payment, materials door opened/refused, each download
+  succeeded/refused with a plain reason category, exam opened/stopped,
+  attempt submitted with score, answer key shown, pass + unlocks, certificate
+  issued/shown, retake granted/paid. Refusals are logged only when the code
+  itself exists, and never with the name/email that was typed.
+- **Owner window** (`/owner`, `_lib/student-view.mjs`): search + stage filter,
+  then one large-type plain-language card per student — code, contact,
+  paid/enrolled date and source, stage (Enrolled / Downloaded / In progress /
+  Attempts used up / Passed), a documents table (Manual, Workbook, Business
+  Guide, Certificate, Answer Key: released?, unlocked when, first/most-recent
+  download or showing, count, refused tries), scores, retakes, certificate
+  number, recent activity, and flags for students who look stuck.
+  **"Re-send their access"** shows a copy-ready message (site, exact
+  name/email/code, direct download links) for Robbie to review and send
+  himself — the app sends no email.
+- **Pre-tracking students stay honest.** No events exist for students enrolled
+  before this shipped, so their stage is inferred from code/attempts/
+  certificate records and downloads read "Unknown — enrolled before tracking
+  started", never a false zero. New activity is tracked and labelled "since
+  tracking started (earlier unknown)". Certificate history is exact even for them; the
+  answer key counts a pass (or any recorded showing) only.
+- Document rules are exactly as before: Manual (Student Edition, no answer
+  key / blank certificate) + Workbook at enrollment; answer key ONLY at
+  80%+ (server sends no answers/explanations/per-question marks on a fail);
+  Business Guide + certificate only at 80%+; 3 attempts
+  included, $15 retakes.
 
 ## Environment variables (Netlify → Site settings → Environment variables)
 
@@ -140,7 +189,75 @@ passing attempt (certificate EMC-2026-0001 issued, code completed), gated
 downloads, the **attempt cap** (4th attempt blocked without a retake credit,
 allowed exactly once with an owner-granted credit), passing on attempt 3,
 Stripe fail-safe without configuration, and the owner dashboard records.
-All 13 test groups pass (Dec 14, 2026).
-<!-- redeploy 2026-12-15: Stripe environment variables set in Netlify -->
+Dec 20, 2026 additions: the materials door (forgiving name/code format, exact
+email+code, guide locked pre-pass), the owner window per-document counts and
+refusal reasons, pre-tracking records (inferred stage, unknown downloads,
+exact pass/cert/key, tracked on return), passed/exhausted stages, and mocked
+Stripe webhook + enrollment + paid retake tracking with refresh idempotency.
+All 20 test groups pass (Dec 20, 2026).
 
-<!-- redeploy 2026-12-15b: retake link corrected in Netlify -->
+## Second course: Patient Safety Associate (added Dec 26, 2026)
+
+The app now serves TWO courses from one deployment (registry:
+`netlify/functions/_lib/courses.mjs`). Records without a `course` field
+are courier records — the courier course is unchanged.
+
+| | Courier | Patient Safety Associate |
+|---|---|---|
+| Landing page | `/` (`public/index.html`) | `/psa` (`public/psa.html`, `public/psa.js`) |
+| Access code prefix | `EMC-` | `PSA-` |
+| Materials | Manual, Workbook, Business Guide (guide post-pass) | Manual, Workbook only — no guide |
+| Exam | 25 questions, 80% pass | 50 questions drawn from the designated final form, question AND option order randomized per student+attempt, 90-minute enforced timer, integrity attestation required before start, 80% pass = 40/50 |
+| Retakes | $15 link | Attempts 2+ draw from the 50 alternate questions; $15 PSA retake link beyond the 3 included attempts |
+| Failing result | Score + generic guidance | Score + up to 3 weakest modules to restudy. NO answers, NO per-question correctness — same rule as courier |
+| Certificate | `EMC-YYYY-####` | `PSA-YYYY-####` (own counter) |
+| Enrollment routing | $75.00 checkout | $95.00 checkout (amount map in `enroll-verify.mjs`) |
+
+PSA specifics: the question bank lives in
+`netlify/functions/_lib/psa_questions.json` (100 questions converted from
+`~/workspace/patient_safety_course/source/exam_questions.py`; the
+final-form/alternate split replicates the printed exam bank exactly).
+The answer key exists ONLY inside that server-side JSON — the start-exam
+response strips it, and the INSTRUCTOR_ONLY PDFs (exam bank, answer key,
+facilitator workbook) are never copied into `assets/` or `public/`.
+PSA downloads are served from `assets/psa-manual.pdf` and
+`assets/psa-workbook.pdf` behind the same code check as courier files;
+a PSA code asking for the courier Business Guide gets a 400.
+
+Owner window: the Issue Code form has a Course selector; the student
+table shows a Course column; re-send messages are course-aware.
+
+Module knowledge-check gating: NOT implemented in the portal (same as
+courier) — the manual/workbook knowledge checks are self-study in the
+printed materials; the portal gates on the proctored-style final exam
+(attestation + timer + no-key discipline). Noted limitation, Dec 26, 2026.
+
+## Affiliate program (added Dec 26, 2026)
+
+Robbie's terms: **$10.00 flat per completed sale, invite-only, paid
+monthly in arrears on sales that stuck, NO self-referral.** A
+commission exists only when the sale is flagged with the affiliate's
+code — tracking is by code only.
+
+- Registry + rules: `netlify/functions/_lib/affiliates.mjs` (the
+  server-side source of truth; first affiliate: EMC-SAMUEL, Samuel
+  Jones, issued Dec 26, 2026). The paper register and the program
+  guidelines live in `~/workspace/estimatixx_affiliate/` — update the
+  registry, the register and the guidelines in the same pass whenever
+  a code is issued or revoked.
+- Capture points (both courses): an optional referral code on the
+  Stripe return (`enroll-verify` accepts `referralCode`), an optional
+  field on the post-enrollment "Give them credit" form
+  (`POST /api/referral`, `netlify/functions/referral.mjs`), and an
+  optional field on the owner's Issue Code form (phone enrollment).
+- The flag is stored on the student record as `affiliateCode` (first
+  valid code wins, never overwritten), logged as a
+  `referral_attached` event, and shown in the owner window as
+  "Referred by: <code>" on the student card and in the codes table.
+- Guards, all server-side: unknown codes are ignored (enrollment is
+  never blocked); a code belonging to the enrolling student
+  (email OR name match with the affiliate on file) is rejected —
+  self-referral earns nothing.
+- The Stripe checkout custom field ("Affiliate code (if someone
+  referred you)") is a Dashboard step — see the PSA go-live package;
+  the portal-side capture above works with or without it.
