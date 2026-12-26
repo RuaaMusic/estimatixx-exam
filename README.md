@@ -234,17 +234,34 @@ printed materials; the portal gates on the proctored-style final exam
 
 ## Affiliate program (added Dec 26, 2026)
 
-Robbie's terms: **$10.00 flat per completed sale, invite-only, paid
+Robbie's terms: **$10.00 flat per completed sale, paid
 monthly in arrears on sales that stuck, NO self-referral.** A
 commission exists only when the sale is flagged with the affiliate's
-code — tracking is by code only.
+code — tracking is by code only. The program began invite-only
+(owner-issued codes); on Dec 26, 2026 Robbie opened registration to
+the public on the training website (see below).
 
 - Registry + rules: `netlify/functions/_lib/affiliates.mjs` (the
   server-side source of truth; first affiliate: EMC-SAMUEL, Samuel
-  Jones, issued Dec 26, 2026). The paper register and the program
-  guidelines live in `~/workspace/estimatixx_affiliate/` — update the
-  registry, the register and the guidelines in the same pass whenever
-  a code is issued or revoked.
+  Jones, issued Dec 26, 2026). Owner-issued codes live in the static
+  `AFFILIATES` list there; website registrations live in the
+  `affiliates` store collection. `loadAffiliateRegistry()` merges
+  the two, and every capture point resolves against the merged
+  registry (`resolveReferralAny`) under the same rules. The paper
+  register and the program guidelines live in
+  `~/workspace/estimatixx_affiliate/` — update the registry, the
+  register and the guidelines in the same pass whenever an
+  owner-issued code is added or a code is revoked.
+- Public registration: `POST /api/register-affiliate`
+  (`netlify/functions/register-affiliate.mjs`), called by the form
+  on `estimatixxtraining.com/affiliates.html` (CORS for that origin
+  only). It validates name/email, requires the rules acknowledgment,
+  carries a honeypot, and assigns the code on the spot —
+  `AFF-<FIRSTNAME>` (numbered on collision), stored with source
+  "Website registration". One code per person: an email already on
+  file gets its existing code back. Registrations appear in the
+  owner dashboard's affiliate register alongside owner-issued codes,
+  each with its flagged-sales count.
 - Capture points (both courses): an optional referral code on the
   Stripe return (`enroll-verify` accepts `referralCode`), an optional
   field on the post-enrollment "Give them credit" form
