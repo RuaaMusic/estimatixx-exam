@@ -1,26 +1,43 @@
-// POST /api/submit-exam  { name, email, code, answers: ["A","C",...] }
+// POST /api/submit-exam  { name, email, code, answers }
 // Grades server-side and locks the attempt into the permanent records.
-// PASS-ONLY ANSWER KEY (Robbie, Dec 20, 2026): at 80%+ the response
-// releases the full answer key, a sequential certificate and the
-// Business Guide unlock. Below 80% the server sends NO key at all —
+//
+// COURIER — PASS-ONLY ANSWER KEY (Robbie, Dec 20, 2026): at 80%+ the
+// response releases the full answer key, a sequential certificate and
+// the Business Guide unlock. Below 80% the server sends NO key at all —
 // no correct letters/text, explanations, questions, options, selected
 // answers or per-question correct/missed marks (those would leak the
 // key by elimination across attempts). A fail returns only the score,
 // attempts standing and generic study guidance. This is enforced here
-// in the payload, not merely hidden in the UI. Attempt
-// cap: a code includes 3 attempts plus one per paid retake credit —
-// submissions beyond the allowance are refused (see start-exam).
+// in the payload, not merely hidden in the UI.
+//
+// PATIENT SAFETY ASSOCIATE (Dec 26, 2026): PSA answers arrive as
+// { questionId: "A".."D" } against the randomized served form, which
+// the server recomputes from the code + attempt number. The PSA key
+// is NEVER released — not on a pass, not on a fail. A pass releases
+// the certificate only. A fail returns the score plus the student's
+// WEAKEST MODULES to restudy (module-level direction only — never
+// answers, never per-question marks). The 90-minute timer is enforced
+// against the session recorded by start-exam: a submission arriving
+// more than 5 minutes past the limit is refused and the attempt is
+// NOT recorded (the student restarts with attempts unchanged).
+//
+// Attempt cap (both courses): a code includes 3 attempts plus one per
+// paid retake credit — submissions beyond the allowance are refused.
 
 import { randomUUID } from "node:crypto";
 import { readCollection, writeCollection, nextCertificateNumber } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE } from "./_lib/exam.mjs";
-import { logEvents } from "./_lib/events.mjs";
+import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE, psaGrade, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
+import { courseOf } from "./_lib/courses.mjs";
+import { logEvent, logEvents } from "./_lib/events.mjs";
+
+const PSA_GRACE_MINUTES = 5;
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  const { name, email, code, answers } = await readJsonBody(req);
-  if (!name || !email || !code || !Array.isArray(answers)) {
+  const body = await readJsonBody(req);
+  const { name, email, code, answers } = body;
+  if (!name || !email || !code || answers == null) {
     return json({ error: "Name, email, access code and answers are all required." }, 400);
   }
   const codes = await readCollection("codes");
@@ -32,7 +49,15 @@ export default async (req) => {
       403,
     );
   }
+  const course = courseOf(record);
+  if (course.id === "psa") return submitPsa({ body, record, codes });
+  return submitCourier({ record, codes, answers });
+};
 
+async function submitCourier({ record, codes, answers }) {
+  if (!Array.isArray(answers)) {
+    return json({ error: "Name, email, access code and answers are all required." }, 400);
+  }
   // Enforce the attempt cap at submission too (defense in depth).
   const priorAttempts = (await readCollection("attempts")).filter((a) => a.code === record.code);
   const allowed = attemptsAllowed(record);
@@ -54,6 +79,7 @@ export default async (req) => {
   const attempt = {
     id: randomUUID(),
     code: record.code,
+    course: "courier",
     name: record.name,
     email: record.email,
     answers: key.map((k) => k.selected || null),
@@ -72,6 +98,7 @@ export default async (req) => {
       name: record.name,
       email: record.email,
       code: record.code,
+      course: "courier",
       score,
       total: TOTAL_QUESTIONS,
       attemptId: attempt.id,
@@ -100,6 +127,7 @@ export default async (req) => {
 
   return json({
     ok: true,
+    course: "courier",
     score,
     total: TOTAL_QUESTIONS,
     passScore: PASS_SCORE,
@@ -123,4 +151,135 @@ export default async (req) => {
     // The key exists in this response ONLY on a pass.
     key: passed ? key : null,
   });
-};
+}
+
+async function submitPsa({ body, record, codes }) {
+  const answers = body.answers;
+  if (typeof answers !== "object" || Array.isArray(answers)) {
+    return json({ error: "Name, email, access code and answers are all required." }, 400);
+  }
+  const priorAttempts = (await readCollection("attempts")).filter((a) => a.code === record.code);
+  const allowed = attemptsAllowed(record);
+  if (priorAttempts.length >= allowed) {
+    return json(
+      {
+        error:
+          "Your enrollment included 3 attempts at the final examination, and you have used them all. Each additional attempt is a $15.00 retake fee — call 1-800-641-0027 to arrange your retake.",
+        retakeRequired: true,
+        attemptsUsed: priorAttempts.length,
+        attemptsAllowed: allowed,
+      },
+      403,
+    );
+  }
+  const attemptNumber = priorAttempts.length + 1;
+
+  // Timer enforcement against the session start-exam recorded.
+  const sessions = await readCollection("examSessions");
+  const session = sessions.find((s) => s.code === record.code && s.attemptNumber === attemptNumber);
+  if (!session) {
+    return json(
+      { error: "We could not find a live examination session for this attempt. Return to the start page and begin the examination again." },
+      403,
+    );
+  }
+  const elapsedMs = Date.now() - Date.parse(session.startedAt);
+  const limitMs = (PSA_TIME_LIMIT_MINUTES + PSA_GRACE_MINUTES) * 60 * 1000;
+  if (!(elapsedMs >= 0) || elapsedMs > limitMs) {
+    await writeCollection("examSessions", sessions.filter((s) => s !== session));
+    await logEvent({ type: "exam_time_expired", code: record.code, attemptNumber, course: "psa" });
+    return json(
+      {
+        error:
+          "The 90-minute time limit for this examination has passed, so this attempt was not recorded and your included attempts are unchanged. When you are ready, start the examination again from the beginning.",
+        timeExpired: true,
+      },
+      403,
+    );
+  }
+
+  const { score, weakestModules } = psaGrade(record.code, attemptNumber, answers);
+  const passed = score >= PSA_PASS;
+  const attempt = {
+    id: randomUUID(),
+    code: record.code,
+    course: "psa",
+    name: record.name,
+    email: record.email,
+    answers,
+    score,
+    total: PSA_TOTAL,
+    passed,
+    certificateNumber: null,
+    timestamp: new Date().toISOString(),
+  };
+
+  if (passed) {
+    attempt.certificateNumber = await nextCertificateNumber("psa");
+    const certificates = await readCollection("certificates");
+    certificates.push({
+      number: attempt.certificateNumber,
+      name: record.name,
+      email: record.email,
+      code: record.code,
+      course: "psa",
+      score,
+      total: PSA_TOTAL,
+      attemptId: attempt.id,
+      issuedAt: attempt.timestamp,
+    });
+    await writeCollection("certificates", certificates);
+    record.status = "completed";
+    record.certificateNumber = attempt.certificateNumber;
+    record.passedAttemptId = attempt.id;
+    await writeCollection("codes", codes);
+  }
+
+  const attempts = await readCollection("attempts");
+  attempts.push(attempt);
+  await writeCollection("attempts", attempts);
+  await writeCollection("examSessions", sessions.filter((s) => s !== session));
+
+  await logEvents([
+    { type: "attempt_submitted", code: record.code, course: "psa", score, total: PSA_TOTAL, passed },
+    passed ? { type: "course_passed", code: record.code, course: "psa", unlocks: ["certificate"] } : null,
+    passed
+      ? { type: "certificate_issued", code: record.code, certificateNumber: attempt.certificateNumber }
+      : null,
+    passed ? { type: "certificate_shown", code: record.code, via: "results" } : null,
+  ]);
+
+  const usedNow = attempts.filter((a) => a.code === record.code).length;
+  const weakNames = weakestModules.map((m) => `Module ${m.module} — ${m.moduleName}`);
+  return json({
+    ok: true,
+    course: "psa",
+    score,
+    total: PSA_TOTAL,
+    passScore: PSA_PASS,
+    passed,
+    attemptsUsed: usedNow,
+    attemptsAllowed: allowed,
+    attemptsRemaining: Math.max(0, allowed - usedNow),
+    // The PSA answer key is never released, on a pass or a fail.
+    answerKeyReleased: false,
+    key: null,
+    weakestModules: passed ? [] : weakestModules,
+    studyGuidance: passed
+      ? null
+      : "Examination answers are not released. " +
+        (weakNames.length
+          ? `The areas that need the most work on this attempt were: ${weakNames.join("; ")}. `
+          : "") +
+        "Restudy those modules in your Training Manual and work the matching sections of your Student Workbook before trying again. The passing standard is 80% — the same standard you will be held to on the floor.",
+    certificate: passed
+      ? {
+          number: attempt.certificateNumber,
+          name: record.name,
+          date: attempt.timestamp.slice(0, 10),
+          score,
+          total: PSA_TOTAL,
+        }
+      : null,
+  });
+}

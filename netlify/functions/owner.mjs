@@ -23,6 +23,8 @@ import {
 } from "./_lib/util.mjs";
 import { logEvent } from "./_lib/events.mjs";
 import { buildStudentView } from "./_lib/student-view.mjs";
+import { COURSES } from "./_lib/courses.mjs";
+import { resolveReferral } from "./_lib/affiliates.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -46,11 +48,21 @@ export default async (req) => {
     if (!name || !email || !email.includes("@")) {
       return json({ error: "A student name and a valid email are required." }, 400);
     }
+    // Course choice (Dec 26, 2026): "psa" issues a Patient Safety
+    // Associate code (PSA- prefix); anything else is the courier
+    // course, exactly as before.
+    const course = body.course === "psa" ? COURSES.psa : COURSES.courier;
+    // Optional affiliate/referral code (Dec 26, 2026): a phone
+    // enrollment can carry the flag too. Unknown or self-referral
+    // codes are ignored — issuing the student's code never waits on
+    // the affiliate program.
+    const { affiliateCode } = resolveReferral(body.affiliateCode, { name, email });
     const codes = await readCollection("codes");
-    let code = generateCode();
-    while (codes.some((c) => c.code === code)) code = generateCode();
+    let code = generateCode(course.codePrefix);
+    while (codes.some((c) => c.code === code)) code = generateCode(course.codePrefix);
     const record = {
       code,
+      course: course.id,
       name,
       email,
       status: "active",
@@ -59,10 +71,14 @@ export default async (req) => {
       createdAt: new Date().toISOString(),
       certificateNumber: null,
       passedAttemptId: null,
+      ...(affiliateCode ? { affiliateCode } : {}),
     };
     codes.push(record);
     await writeCollection("codes", codes);
-    await logEvent({ type: "code_issued", code: record.code, source: record.source });
+    await logEvent({ type: "code_issued", code: record.code, source: record.source, course: course.id });
+    if (affiliateCode) {
+      await logEvent({ type: "referral_attached", code: record.code, affiliateCode });
+    }
     return json({ ok: true, record });
   }
 

@@ -12,7 +12,18 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { generateCode, normalizeEmail, normalizeName, json, readJsonBody } from "./_lib/util.mjs";
+import { COURSES } from "./_lib/courses.mjs";
+import { resolveReferral } from "./_lib/affiliates.mjs";
 import { logEvent } from "./_lib/events.mjs";
+
+// Which course a paid session enrolls is decided by its amount —
+// the same amount-check discipline this endpoint has always used,
+// extended to two courses (Dec 26, 2026). A $15 retake session (or
+// any other amount) is never accepted here.
+const COURSE_BY_AMOUNT = {
+  [COURSES.courier.priceCents]: COURSES.courier,
+  [COURSES.psa.priceCents]: COURSES.psa,
+};
 
 const INACTIVE = {
   error:
@@ -27,11 +38,29 @@ export default async (req) => {
   const body = await readJsonBody(req);
   const sessionId = body.sessionId || new URL(req.url).searchParams.get("session_id");
   if (!sessionId) return json({ error: "Missing checkout session ID." }, 400);
+  // Optional affiliate/referral code (Dec 26, 2026): if the student
+  // carried one through checkout, it is validated and flagged on the
+  // record — that flag is what the $10 commission is paid from. An
+  // unknown or self-referral code is ignored, never blocking payment
+  // verification.
+  const referralCode = body.referralCode;
 
   // Idempotency: a code already issued for this session is returned as-is.
   const codes = await readCollection("codes");
   const existing = codes.find((c) => c.stripeSessionId === sessionId);
-  if (existing) return success(existing);
+  if (existing) {
+    // A referral code offered on a later refresh can still attach —
+    // the first valid flag wins, and it is never overwritten.
+    if (!existing.affiliateCode && referralCode) {
+      const { affiliateCode } = resolveReferral(referralCode, existing);
+      if (affiliateCode) {
+        existing.affiliateCode = affiliateCode;
+        await writeCollection("codes", codes);
+        await logEvent({ type: "referral_attached", code: existing.code, affiliateCode });
+      }
+    }
+    return success(existing);
+  }
 
   const res = await fetch(
     `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
@@ -42,12 +71,19 @@ export default async (req) => {
   if (session.payment_status !== "paid") {
     return json({ error: "That checkout session has not been paid yet." }, 402);
   }
-  // Amount check: only the $75.00 course payment issues an
-  // enrollment. A $15 retake session (or any other amount) must
-  // never be accepted here.
-  if (session.amount_total !== 7500 || session.currency !== "usd") {
-    return json({ error: "That payment is not the $75.00 course enrollment, so no access code was issued. If you paid for the course, call 1-800-641-0027 and we will sort it out." }, 422);
+  // Amount check: only a course payment ($75.00 courier or $95.00
+  // Patient Safety Associate) issues an enrollment, in that course.
+  const course = COURSE_BY_AMOUNT[session.amount_total];
+  if (!course || session.currency !== "usd") {
+    return json({ error: "That payment is not the $75.00 course enrollment, so no access code was issued. If you paid for a course, call 1-800-641-0027 and we will sort it out." }, 422);
   }
+
+  // The Stripe checkout custom field ("Affiliate code (if someone
+  // referred you)" — a Dashboard step, go-live package Step 1c)
+  // arrives on the session itself; it counts as the offered code
+  // when the redirect call did not carry one.
+  const checkoutField = (session.custom_fields || []).find((f) => f.key === "affiliate_code");
+  const offeredReferral = referralCode || (checkoutField && checkoutField.text_value) || undefined;
 
   const name = normalizeName(session.customer_details?.name || session.metadata?.student_name || "");
   const email = normalizeEmail(session.customer_details?.email || session.customer_email || "");
@@ -55,10 +91,12 @@ export default async (req) => {
     return json({ error: "Payment verified, but Stripe did not return a student name/email. Call 1-800-641-0027 and we will issue your code by hand." }, 422);
   }
 
-  let code = generateCode();
-  while (codes.some((c) => c.code === code)) code = generateCode();
+  let code = generateCode(course.codePrefix);
+  while (codes.some((c) => c.code === code)) code = generateCode(course.codePrefix);
+  const { affiliateCode } = resolveReferral(offeredReferral, { name, email });
   const record = {
     code,
+    course: course.id,
     name,
     email,
     status: "active",
@@ -68,6 +106,7 @@ export default async (req) => {
     createdAt: new Date().toISOString(),
     certificateNumber: null,
     passedAttemptId: null,
+    ...(affiliateCode ? { affiliateCode } : {}),
   };
   codes.push(record);
   await writeCollection("codes", codes);
@@ -76,6 +115,7 @@ export default async (req) => {
   if (!enrollments.some((e) => e.stripeSessionId === sessionId)) {
     enrollments.push({
       stripeSessionId: sessionId,
+      course: course.id,
       name,
       email,
       code,
@@ -87,7 +127,10 @@ export default async (req) => {
     await writeCollection("enrollments", enrollments);
   }
 
-  await logEvent({ type: "code_issued", code: record.code, source: "stripe" });
+  await logEvent({ type: "code_issued", code: record.code, source: "stripe", course: course.id });
+  if (affiliateCode) {
+    await logEvent({ type: "referral_attached", code: record.code, affiliateCode });
+  }
   return success(record);
 };
 
@@ -96,9 +139,11 @@ function success(record) {
   return json({
     ok: true,
     stripeActive: true,
+    course: record.course === "psa" ? "psa" : "courier",
     code: record.code,
     name: record.name,
     email: record.email,
+    affiliateCode: record.affiliateCode || null,
     downloads: {
       manual: `/api/download?file=manual&${q}`,
       workbook: `/api/download?file=workbook&${q}`,

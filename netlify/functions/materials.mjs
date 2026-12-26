@@ -14,6 +14,7 @@
 
 import { readCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
+import { courseIdOf, courseOf } from "./_lib/courses.mjs";
 import { logEvents } from "./_lib/events.mjs";
 
 export default async (req) => {
@@ -46,9 +47,12 @@ export default async (req) => {
     passed ? { type: "certificate_shown", code: record.code, via: "materials" } : null,
   ]);
 
+  const course = courseOf(record);
   const q = `code=${encodeURIComponent(record.code)}&email=${encodeURIComponent(record.email)}&name=${encodeURIComponent(record.name)}`;
   return json({
     ok: true,
+    course: course.id,
+    courseTitle: course.title,
     student: { name: record.name, email: record.email, code: record.code },
     passed,
     attemptsUsed: mine.length,
@@ -57,7 +61,9 @@ export default async (req) => {
     downloads: {
       manual: `/api/download?file=manual&${q}`,
       workbook: `/api/download?file=workbook&${q}`,
-      guide: passed ? `/api/download?file=guide&${q}` : null,
+      // The Business Guide is a courier-course completion release;
+      // the PSA course has none (its release is the certificate).
+      guide: course.id === "courier" && passed ? `/api/download?file=guide&${q}` : null,
     },
     certificate: passed
       ? {
@@ -65,7 +71,7 @@ export default async (req) => {
           name: record.name,
           date: ((cert && cert.issuedAt) || (passing && passing.timestamp) || new Date().toISOString()).slice(0, 10),
           score: (cert && cert.score) ?? (passing && passing.score),
-          total: (cert && cert.total) ?? (passing && passing.total) ?? 25,
+          total: (cert && cert.total) ?? (passing && passing.total) ?? course.totalQuestions,
         }
       : null,
   });

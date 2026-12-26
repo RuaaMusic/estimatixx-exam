@@ -10,7 +10,7 @@
 // are granted by the owner from the owner view instead.
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
-import { json, readJsonBody } from "./_lib/util.mjs";
+import { json, readJsonBody, codeCandidates, attemptsAllowed } from "./_lib/util.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
 export default async (req) => {
@@ -47,8 +47,9 @@ export default async (req) => {
   }
 
   const codeValue = String(session.client_reference_id || session.metadata?.access_code || "").trim().toUpperCase();
+  const candidates = codeCandidates(codeValue);
   const codes = await readCollection("codes");
-  const record = codes.find((c) => c.code === codeValue);
+  const record = codes.find((c) => candidates.includes(c.code));
   if (!record) {
     return json({ error: "Payment verified, but it was not tied to an access code. Call 1-800-641-0027 and we will credit your retake by hand." }, 422);
   }
@@ -71,5 +72,5 @@ export default async (req) => {
   await writeCollection("enrollments", enrollments);
   await logEvent({ type: "retake_paid", code: record.code });
 
-  return json({ ok: true, code: record.code, retakeCredits: record.retakeCredits, attemptsAllowed: 3 + record.retakeCredits });
+  return json({ ok: true, code: record.code, retakeCredits: record.retakeCredits, attemptsAllowed: attemptsAllowed(record) });
 };
