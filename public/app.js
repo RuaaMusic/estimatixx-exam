@@ -74,6 +74,35 @@ async function init() {
   }
 }
 
+// --- Affiliate / referral code (optional, after enrollment) -----------
+// The flag on the student's record is what the referrer's $10
+// commission is tracked from. First valid code wins; the server
+// enforces the no-self-referral rule.
+
+$("referral-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const msg = $("referral-msg");
+  msg.hidden = true;
+  try {
+    const r = await api("/api/referral", {
+      code: $("f-code").value.trim(),
+      email: $("f-email").value.trim(),
+      referralCode: $("r-code").value.trim(),
+    });
+    msg.textContent = r.alreadySet
+      ? `This enrollment is already flagged with affiliate code ${r.affiliateCode} — thank you.`
+      : `Done — affiliate code ${r.affiliateCode} is flagged on your enrollment. Thank you!`;
+    msg.style.color = "var(--teal)";
+    msg.hidden = false;
+    $("referral-form").querySelector("button").disabled = true;
+    $("r-code").disabled = true;
+  } catch (e) {
+    msg.textContent = e.message;
+    msg.style.color = "";
+    msg.hidden = false;
+  }
+});
+
 // --- Exam -------------------------------------------------------------
 
 $("start-form").addEventListener("submit", async (ev) => {

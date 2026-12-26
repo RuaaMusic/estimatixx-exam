@@ -4,6 +4,14 @@
 const $ = (id) => document.getElementById(id);
 let token = sessionStorage.getItem("ownerToken") || "";
 
+// Three-letter course codes (Dec 26, 2026) — the same codes the
+// affiliate register's Sales Log uses, so a "Referred by" flag names
+// the course behind the $10 commission at a glance:
+// EMC = Independent Medical Courier Training, PSA = Patient Safety
+// Associate Training. (Matches each course's codePrefix server-side.)
+const COURSE_CODES = { courier: "EMC", psa: "PSA" };
+const courseCodeFor = (id) => COURSE_CODES[id] || "EMC";
+
 async function ownerApi(body) {
   const res = await fetch("/api/owner", {
     method: "POST",
@@ -38,10 +46,14 @@ $("issue-form").addEventListener("submit", async (ev) => {
       action: "issue-code",
       name: $("i-name").value.trim(),
       email: $("i-email").value.trim(),
+      course: $("i-course").value,
+      affiliateCode: $("i-affiliate").value.trim() || undefined,
     });
-    out.innerHTML = `Code issued: <strong>${data.record.code}</strong> for ${escapeHtml(data.record.name)} (${escapeHtml(data.record.email)}). Give the student this code with their downloads.`;
+    out.innerHTML = `Code issued: <strong>${data.record.code}</strong> for ${escapeHtml(data.record.name)} (${escapeHtml(data.record.email)}). Give the student this code with their downloads.` +
+      (data.record.affiliateCode ? ` Referred by: <strong>${escapeHtml(data.record.affiliateCode)}</strong> · Course: ${courseCodeFor(data.record.course)} — $10 commission flag set.` : "");
     $("i-name").value = "";
     $("i-email").value = "";
+    $("i-affiliate").value = "";
     await loadDashboard();
   } catch (e) {
     out.textContent = e.message;
@@ -72,9 +84,10 @@ async function loadDashboard() {
   renderStudents();
 
   table($("codes-table"),
-    ["Code", "Student", "Status", "Attempts used", "Retakes credited", "Attempts allowed", "Certificate", "Source", ""],
+    ["Code", "Course", "Student", "Status", "Attempts used", "Retakes credited", "Attempts allowed", "Certificate", "Source", "Referred by", ""],
     d.codes.map((c) => `<tr>
       <td><strong>${c.code}</strong></td>
+      <td>${c.course === "psa" ? "Patient Safety Associate" : "Medical Courier"}</td>
       <td>${escapeHtml(c.name)}<br><span class="muted">${escapeHtml(c.email)}</span></td>
       <td>${c.status}</td>
       <td>${c.attemptsUsed}</td>
@@ -82,6 +95,7 @@ async function loadDashboard() {
       <td>${c.attemptsAllowed}</td>
       <td>${c.certificateNumber || "—"}</td>
       <td>${c.source}</td>
+      <td>${c.affiliateCode ? `<strong>${escapeHtml(c.affiliateCode)}</strong> · ${courseCodeFor(c.course)}` : "—"}</td>
       <td class="row-actions">${c.status === "active" ? `<button data-retake="${c.code}">Grant paid retake (+1)</button>` : ""}</td>
     </tr>`));
   document.querySelectorAll("[data-retake]").forEach((b) =>
@@ -165,30 +179,41 @@ function docSeenText(doc) {
 function reissueText(st) {
   const site = location.origin;
   const q = `code=${encodeURIComponent(st.code)}&email=${encodeURIComponent(st.email)}&name=${encodeURIComponent(st.name)}`;
+  const isPsa = st.course === "psa";
+  const courseName = isPsa
+    ? "Patient Safety Associate (Patient Safety Sitter) Training"
+    : "Independent Medical Courier Training";
+  const page = isPsa ? `${site}/psa` : site;
   const lines = [
     `Hello ${st.name},`,
     ``,
-    `Here is everything you need to get back into your Independent Medical Courier Training course — any time, as many times as you need it.`,
+    `Here is everything you need to get back into your ${courseName} course — any time, as many times as you need it.`,
     ``,
-    `1. Go to ${site}`,
+    `1. Go to ${page}`,
     `2. Under "Already enrolled? Get your course materials", enter exactly this:`,
     `   Full name: ${st.name}`,
     `   Email: ${st.email}`,
     `   Access code: ${st.code}`,
     `3. Your Training Manual and Student Workbook will be there to download` +
-      (st.passed ? `, along with your Business Guide and your certificate (${st.certificateNumber || "on record"}).` : `.`),
+      (st.passed
+        ? (isPsa
+            ? `, along with your certificate (${st.certificateNumber || "on record"}).`
+            : `, along with your Business Guide and your certificate (${st.certificateNumber || "on record"}).`)
+        : `.`),
     ``,
     `Direct download links, if you prefer:`,
     `Training Manual: ${site}/api/download?file=manual&${q}`,
     `Student Workbook: ${site}/api/download?file=workbook&${q}`,
   ];
-  if (st.passed) lines.push(`Business Guide: ${site}/api/download?file=guide&${q}`);
+  if (st.passed && !isPsa) lines.push(`Business Guide: ${site}/api/download?file=guide&${q}`);
   if (!st.passed) {
     lines.push(
       ``,
       `When you are ready, the final examination is on that same page, right below your materials. ` +
         `Your enrollment includes 3 attempts (you have used ${st.attemptsUsed} of ${st.attemptsAllowed}); ` +
-        `a score of 80% or higher earns your Certificate of Completion and unlocks the Business Guide. ` +
+        (isPsa
+          ? `the examination is 50 questions, timed at 90 minutes, and a score of 80% or higher earns your Certificate of Completion. `
+          : `a score of 80% or higher earns your Certificate of Completion and unlocks the Business Guide. `) +
         `Additional attempts beyond those included are $15.00 each.`,
     );
   }
@@ -208,8 +233,10 @@ function studentCard(st) {
   <article class="student-card stage-${escapeHtml(st.stage)}">
     <h3>${escapeHtml(st.name)}</h3>
     <div>${escapeHtml(st.email)} · Access code <strong>${escapeHtml(st.code)}</strong></div>
+    <div class="muted">${escapeHtml(st.courseTitle || (st.course === "psa" ? "Patient Safety Associate Training" : "Independent Medical Courier Training"))}</div>
     <p class="stage">${escapeHtml(st.stageLabel)}</p>
     ${st.flags.map((f) => `<p class="flag">${escapeHtml(f)}</p>`).join("")}
+    ${st.affiliateCode ? `<p class="flag">Referred by: <strong>${escapeHtml(st.affiliateCode)}</strong> · Course: ${escapeHtml(st.courseCode || courseCodeFor(st.course))} — $10 affiliate commission flag on this sale</p>` : ""}
     <p>${escapeHtml(st.sourceLabel)}${st.enrolledAt ? ` · Enrolled ${fmtWhen(st.enrolledAt)}` : ""}` +
       `${st.amountTotal != null ? ` · Paid $${(st.amountTotal / 100).toFixed(2)}` : ""}` +
       `<br>Exam attempts: <strong>${st.attemptsUsed} used of ${st.attemptsAllowed}</strong>` +
@@ -245,7 +272,7 @@ function renderStudents() {
   const stage = $("student-filter").value;
   const shown = STUDENTS.filter((st) =>
     (!stage || st.stage === stage) &&
-    (!q || `${st.name} ${st.email} ${st.code}`.toLowerCase().includes(q)));
+    (!q || `${st.name} ${st.email} ${st.code} ${st.affiliateCode || ""}`.toLowerCase().includes(q)));
   const counts = {};
   for (const st of STUDENTS) counts[st.stage] = (counts[st.stage] || 0) + 1;
   $("students-summary").textContent = STUDENTS.length

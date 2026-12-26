@@ -62,6 +62,13 @@
     <form id="issue-form" class="stack">
       <label>Student full name <input id="i-name" type="text" required></label>
       <label>Student email <input id="i-email" type="email" required></label>
+      <label>Course
+        <select id="i-course">
+          <option value="courier">Independent Medical Courier Training ($75)</option>
+          <option value="psa">Patient Safety Associate Training ($95)</option>
+        </select>
+      </label>
+      <label>Affiliate / referral code (optional) <input id="i-affiliate" type="text" autocomplete="off" placeholder="e.g. EMC-SAMUEL"></label>
       <button type="submit" class="btn-primary">Issue code</button>
       <p id="issue-result" role="status"></p>
     </form>
