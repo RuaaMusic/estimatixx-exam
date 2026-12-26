@@ -1,9 +1,10 @@
 // Exam data access. The full question set INCLUDING the answer key lives
 // only in this server-side module (bundled with the functions, never
 // published to the static site). The browser receives questions without
-// answers at exam start, and the key only after a graded submission.
+// answers at exam start, and the key only after a PASSING (80%+) submit.
 
 import questions from "./exam_questions.json" with { type: "json" };
+import psaQuestions from "./psa_questions.json" with { type: "json" };
 
 export const TOTAL_QUESTIONS = questions.length;
 export const PASS_SCORE = Math.ceil(TOTAL_QUESTIONS * 0.8); // 20 of 25
@@ -34,4 +35,122 @@ export function gradeAnswers(answers) {
   });
   const score = key.filter((k) => k.correct).length;
   return { score, key };
+}
+
+// ---------------------------------------------------------------------
+// Patient Safety Associate examination (Dec 26, 2026).
+//
+// 100-question bank (psa_questions.json, generated from the course's
+// exam_questions.py with build_exam.py's own final-form selection):
+// attempt 1 serves the designated 50-question FINAL form; every
+// retake serves the 50 ALTERNATES, so a repeating student never faces
+// the identical examination twice.
+//
+// Question order AND option order are randomized per student per
+// attempt. The shuffle is seeded deterministically from the access
+// code + attempt number, so submit-exam recomputes the exact served
+// form server-side — no session state to tamper with, and the answer
+// key never leaves the server. The PSA key is NEVER released to
+// students (pass or fail): a pass releases the certificate only, and
+// a fail returns the score plus the weakest modules to restudy.
+
+export const PSA_TOTAL = 50;
+export const PSA_PASS = 40; // 80%
+export const PSA_TIME_LIMIT_MINUTES = 90;
+
+function seedFrom(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled(arr, rand) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// The served form for this code + attempt, WITH the post-shuffle
+// correct letters — server-side only.
+export function psaServedExam(code, attemptNumber) {
+  const formName = attemptNumber <= 1 ? "final" : "alternate";
+  const pool = psaQuestions.filter((q) => q.form === formName);
+  const rand = mulberry32(seedFrom(`${code}|psa|${attemptNumber}`));
+  return shuffled(pool, rand).map((q) => {
+    const opts = shuffled(
+      q.options.map((text, i) => ({ text, origIndex: i })),
+      rand,
+    );
+    const correctPos = opts.findIndex(
+      (o) => o.origIndex === "ABCD".indexOf(q.correct_letter),
+    );
+    return {
+      id: q.id,
+      module: q.module,
+      moduleName: q.moduleName,
+      question: q.question,
+      options: opts.map((o) => o.text),
+      correctLetter: "ABCD"[correctPos],
+    };
+  });
+}
+
+// What the browser receives: questions and shuffled options, no key.
+export function psaPublicQuestions(code, attemptNumber) {
+  return psaServedExam(code, attemptNumber).map((q, i) => ({
+    index: i,
+    id: q.id,
+    question: q.question,
+    options: q.options,
+  }));
+}
+
+// Grade { questionId: "A".."D" } against the recomputed served form.
+// Returns the score and per-module tallies — the raw material for the
+// fail response's weakest-module direction. No key material is in the
+// return value beyond the aggregate score.
+export function psaGrade(code, attemptNumber, answersById) {
+  const served = psaServedExam(code, attemptNumber);
+  let score = 0;
+  const perModule = new Map();
+  for (const q of served) {
+    const selected = String((answersById || {})[q.id] || "").trim().toUpperCase();
+    const correct = selected === q.correctLetter;
+    if (correct) score++;
+    const m = perModule.get(q.module) || {
+      module: q.module,
+      moduleName: q.moduleName,
+      total: 0,
+      correct: 0,
+    };
+    m.total++;
+    if (correct) m.correct++;
+    perModule.set(q.module, m);
+  }
+  const modules = [...perModule.values()].map((m) => ({
+    ...m,
+    accuracy: m.total ? m.correct / m.total : 0,
+  }));
+  const weakestModules = modules
+    .filter((m) => m.accuracy < 1)
+    .sort((a, b) => a.accuracy - b.accuracy || b.total - a.total)
+    .slice(0, 3)
+    .map(({ module, moduleName }) => ({ module, moduleName }));
+  return { score, total: served.length, weakestModules };
 }

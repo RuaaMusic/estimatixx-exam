@@ -74,11 +74,19 @@ export async function writeCollection(name, value) {
   await localWriteAll(all);
 }
 
-// Allocate the next sequential certificate number, EMC-2026-####.
-// Persisted in the "meta" document so numbers never repeat.
-export async function nextCertificateNumber() {
+// Allocate the next sequential certificate number, EMC-2026-####
+// (courier) or PSA-2026-#### (Patient Safety Associate, Dec 26, 2026 —
+// its own counter in the same "meta" document, so the two series
+// never collide). Persisted so numbers never repeat.
+export async function nextCertificateNumber(courseId = "courier") {
   const meta = await readCollection("meta");
   const year = new Date().getFullYear();
+  if (courseId === "psa") {
+    const next = (meta.psaCertCounter || 0) + 1;
+    meta.psaCertCounter = next;
+    await writeCollection("meta", meta);
+    return `PSA-${year}-${String(next).padStart(4, "0")}`;
+  }
   const next = (meta.certCounter || 0) + 1;
   meta.certCounter = next;
   await writeCollection("meta", meta);

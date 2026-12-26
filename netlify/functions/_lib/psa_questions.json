@@ -1,0 +1,1702 @@
+[
+ {
+  "id": 0,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "R",
+  "form": "final",
+  "question": "Which statement best defines the patient safety associate's role?",
+  "options": [
+   "A licensed clinician who provides direct nursing care under a provider's direction",
+   "A trained, non-clinical team member assigned to continuously observe a patient and report and respond early to risks",
+   "A security officer assigned to patients who are violent",
+   "A family liaison who manages visiting and discharge planning"
+  ],
+  "correct_letter": "B",
+  "correct_text": "A trained, non-clinical team member assigned to continuously observe a patient and report and respond early to risks",
+  "explanation": ""
+ },
+ {
+  "id": 1,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "S",
+  "form": "final",
+  "question": "On your first morning, the charge nurse assigns you to a patient 'for falls.' Ten minutes in, the patient asks you to disconnect his IV so he can walk to the bathroom alone 'like a man.' You should:",
+  "options": [
+   "Disconnect the IV — dignity matters and he seems steady",
+   "Refuse both parts kindly: you cannot disconnect equipment or let him walk unassisted, and you will help him toilet safely with assistance and notify the RN",
+   "Let him walk alone but follow two steps behind",
+   "Disconnect the IV but walk beside him holding the pole"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Refuse both parts kindly: you cannot disconnect equipment or let him walk unassisted, and you will help him toilet safely with assistance and notify the RN",
+  "explanation": ""
+ },
+ {
+  "id": 2,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Which of the following tasks is outside a sitter's scope of practice?",
+  "options": [
+   "Observing the patient and documenting behaviors",
+   "Assisting with a meal tray setup for a patient cleared to eat",
+   "Interpreting a patient's blood pressure reading for the family",
+   "Reporting restlessness to the RN"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Interpreting a patient's blood pressure reading for the family",
+  "explanation": ""
+ },
+ {
+  "id": 3,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "S",
+  "form": "final",
+  "question": "A provider you have never met stops at the door and tells you, 'We're done watching him — you can go.' The RN has not mentioned any change. You should:",
+  "options": [
+   "Leave — a provider's instruction outranks the assignment",
+   "Stay with the patient and confirm the change through the RN or charge nurse before ending observation",
+   "Leave but tell the sitter in the next room to glance in",
+   "Ask the patient whether he still wants a sitter"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stay with the patient and confirm the change through the RN or charge nurse before ending observation",
+  "explanation": ""
+ },
+ {
+  "id": 4,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Sitters are most commonly assigned for which set of risks?",
+  "options": [
+   "Infection, pain, and nausea",
+   "Fall risk, dementia or delirium, suicide or self-harm risk, and elopement risk",
+   "Wound care, medication timing, and IV monitoring",
+   "Insurance authorization and discharge planning"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Fall risk, dementia or delirium, suicide or self-harm risk, and elopement risk",
+  "explanation": ""
+ },
+ {
+  "id": 5,
+  "module": 1,
+  "moduleName": "The Role of the Patient Safety Associate",
+  "kind": "S",
+  "form": "alternate",
+  "question": "During a quiet night shift you realize you have been scrolling your phone for several minutes while your patient slept. Nothing happened. The professional course is to:",
+  "options": [
+   "Say nothing — no harm occurred",
+   "Put the phone away, re-check the patient fully, and treat it as a wake-up call: phone use on assignment is prohibited because observation is the assignment; self-report per facility policy if required",
+   "Ask the patient not to mention it",
+   "Only use the phone when the patient is asleep in future"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Put the phone away, re-check the patient fully, and treat it as a wake-up call: phone use on assignment is prohibited because observation is the assignment; self-report per facility policy if required",
+  "explanation": ""
+ },
+ {
+  "id": 6,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "final",
+  "question": "HIPAA's Privacy Rule primarily governs:",
+  "options": [
+   "Hospital staffing ratios",
+   "How individually identifiable health information may be used and disclosed",
+   "The price patients pay for care",
+   "How hospitals are built and inspected"
+  ],
+  "correct_letter": "B",
+  "correct_text": "How individually identifiable health information may be used and disclosed",
+  "explanation": ""
+ },
+ {
+  "id": 7,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "S",
+  "form": "final",
+  "question": "In the cafeteria, a friend who works in billing asks, 'Isn't that singer from the radio on your floor? I saw the name on a claim.' You should:",
+  "options": [
+   "Confirm it quietly — she works at the hospital too",
+   "Neither confirm nor deny, and remind her that patient information is shared only on a need-to-know basis for care",
+   "Confirm the floor but not the diagnosis",
+   "Tell her to check the census herself"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Neither confirm nor deny, and remind her that patient information is shared only on a need-to-know basis for care",
+  "explanation": ""
+ },
+ {
+  "id": 8,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "final",
+  "question": "Which of the following is NOT protected health information when linked to an identifiable patient?",
+  "options": [
+   "The patient's diagnosis",
+   "The patient's room number and unit",
+   "A general educational statement that heart disease is common",
+   "The dates of the patient's treatment"
+  ],
+  "correct_letter": "C",
+  "correct_text": "A general educational statement that heart disease is common",
+  "explanation": ""
+ },
+ {
+  "id": 9,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient's brother arrives, upset, and demands to know 'what's really wrong with her — I'm family.' The patient is resting and has not asked you to share anything. You should:",
+  "options": [
+   "Tell him the diagnosis since he is immediate family",
+   "Tell him you are not able to share information about her care and connect him with the RN, who can address his questions appropriately",
+   "Read him the observation notes so he hears the facts",
+   "Tell him she is 'fine' so he calms down"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Tell him you are not able to share information about her care and connect him with the RN, who can address his questions appropriately",
+  "explanation": ""
+ },
+ {
+  "id": 10,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "final",
+  "question": "The 'minimum necessary' standard requires that a sitter:",
+  "options": [
+   "Document the minimum possible",
+   "Access, use, and share only the patient information needed for the purpose at hand",
+   "Spend the minimum necessary time with each patient",
+   "Ask the minimum number of questions on shift"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Access, use, and share only the patient information needed for the purpose at hand",
+  "explanation": ""
+ },
+ {
+  "id": 11,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "S",
+  "form": "final",
+  "question": "You accidentally carry your patient's observation log into the wrong patient's room, where that patient's visitor reads the first page before you retrieve it. You should:",
+  "options": [
+   "Retrieve it and say nothing — the visitor probably didn't understand it",
+   "Report the incident immediately to the RN and through the facility's incident process; the privacy officer determines whether it is a breach",
+   "Ask the visitor to sign a confidentiality promise",
+   "Destroy the log page so there is no evidence"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Report the incident immediately to the RN and through the facility's incident process; the privacy officer determines whether it is a breach",
+  "explanation": ""
+ },
+ {
+  "id": 12,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Under HIPAA, which right belongs to the patient?",
+  "options": [
+   "The right to choose their sitter",
+   "The right to access and receive copies of their health records",
+   "The right to have staff fired on request",
+   "The right to refuse all documentation"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The right to access and receive copies of their health records",
+  "explanation": ""
+ },
+ {
+  "id": 13,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A local reporter calls the unit asking about a patient injured in a televised accident. You are the one who answers. You should:",
+  "options": [
+   "Say the patient is stable — it is already on the news",
+   "Neither confirm nor deny the person is a patient, and refer the call to the RN or the facility's designated spokesperson",
+   "Confirm admission but give no condition",
+   "Hang up without speaking"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Neither confirm nor deny the person is a patient, and refer the call to the RN or the facility's designated spokesperson",
+  "explanation": ""
+ },
+ {
+  "id": 14,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Which action is a HIPAA violation?",
+  "options": [
+   "Reporting a patient's statement of self-harm intent to the RN",
+   "Photographing a patient's wound with your phone to show the oncoming sitter",
+   "Telling the charge nurse your patient needs the interpreter",
+   "Documenting the patient's intake on the flowsheet"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Photographing a patient's wound with your phone to show the oncoming sitter",
+  "explanation": ""
+ },
+ {
+  "id": 15,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your assigned patient is a well-known pastor. A member of his congregation who works as a housekeeper on another floor asks you how he is doing 'so the church can pray specifically.' You should:",
+  "options": [
+   "Share his condition — the intent is kind and he would want prayer",
+   "Decline to share any information about his care and suggest she contact the family or the RN through proper channels",
+   "Confirm only that he is 'resting comfortably'",
+   "Let her visit so she can see for herself, outside visiting hours"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Decline to share any information about his care and suggest she contact the family or the RN through proper channels",
+  "explanation": ""
+ },
+ {
+  "id": 16,
+  "module": 2,
+  "moduleName": "HIPAA, Patient Rights and Confidentiality",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Criminal penalties under HIPAA are most severe for offenses:",
+  "options": [
+   "Committed by accident and reported promptly",
+   "Committed under false pretenses",
+   "Committed for personal gain or malicious harm",
+   "Involving fewer than ten patients"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Committed for personal gain or malicious harm",
+  "explanation": ""
+ },
+ {
+  "id": 17,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient, frightened before a procedure, keeps asking the same question every few minutes: 'When are they coming? Am I going to be okay?' The best approach is to:",
+  "options": [
+   "Answer once, then point out that she has already asked",
+   "Answer patiently each time in the same calm words, acknowledge the fear, and tell her what will happen next as far as you know — and pass her anxiety to the RN",
+   "Tell her the procedure is routine and there is nothing to worry about",
+   "Ask the family to answer her questions instead"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Answer patiently each time in the same calm words, acknowledge the fear, and tell her what will happen next as far as you know — and pass her anxiety to the RN",
+  "explanation": ""
+ },
+ {
+  "id": 18,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "R",
+  "form": "final",
+  "question": "Which of the following is a boundary violation?",
+  "options": [
+   "Introducing yourself by name and role at the start of the shift",
+   "Giving a patient your personal phone number so she can 'check in after discharge'",
+   "Declining a gift politely and explaining the rule",
+   "Telling the charge nurse your patient is a member of your congregation"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Giving a patient your personal phone number so she can 'check in after discharge'",
+  "explanation": ""
+ },
+ {
+  "id": 19,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "S",
+  "form": "final",
+  "question": "A patient's wife confides that she has not told the patient his test is tomorrow because 'he'll just panic,' and asks you to keep the secret with her. You should:",
+  "options": [
+   "Agree — family knows best",
+   "Not agree to keep clinical secrets from the patient; let her know you will pass her concern to the RN, who can talk with both of them",
+   "Tell the patient immediately yourself",
+   "Document that the wife is manipulative"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Not agree to keep clinical secrets from the patient; let her know you will pass her concern to the RN, who can talk with both of them",
+  "explanation": ""
+ },
+ {
+  "id": 20,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient speaks only Spanish and is becoming agitated, repeating a phrase you do not understand while clutching his chest. You should:",
+  "options": [
+   "Ask his bilingual roommate to interpret",
+   "Treat the chest-clutching as a red flag — notify the RN immediately and request qualified interpreter services",
+   "Use a translation app for the clinical conversation",
+   "Wait for the next interpreter round in two hours"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Treat the chest-clutching as a red flag — notify the RN immediately and request qualified interpreter services",
+  "explanation": ""
+ },
+ {
+  "id": 21,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Therapeutic communication includes all of the following EXCEPT:",
+  "options": [
+   "Listening more than you talk",
+   "Short sentences with one idea at a time",
+   "Explaining the patient's condition to visitors in simple words",
+   "Sitting at the patient's eye level when speaking"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Explaining the patient's condition to visitors in simple words",
+  "explanation": ""
+ },
+ {
+  "id": 22,
+  "module": 3,
+  "moduleName": "Communication and Professional Boundaries",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Over three nights, a lonely patient has begun asking about your family, your schedule, and whether you will be 'her sitter forever,' and she cries when your shift ends. The professional response is to:",
+  "options": [
+   "Share more about yourself to comfort her",
+   "Kindly re-set the boundary — warmth with limits — explain that sitters rotate, keep the focus on her care, and mention the attachment to the RN so the team can support her",
+   "Ask to be removed from the assignment without explanation",
+   "Promise to visit her after discharge"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Kindly re-set the boundary — warmth with limits — explain that sitters rotate, keep the focus on her care, and mention the attachment to the RN so the team can support her",
+  "explanation": ""
+ },
+ {
+  "id": 23,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "R",
+  "form": "final",
+  "question": "The WHO Five Moments for hand hygiene include all of the following EXCEPT:",
+  "options": [
+   "Before touching a patient",
+   "After touching a patient's surroundings",
+   "Before putting on a uniform",
+   "After body fluid exposure risk"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Before putting on a uniform",
+  "explanation": ""
+ },
+ {
+  "id": 24,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "S",
+  "form": "final",
+  "question": "You are sitting with a patient on contact precautions for MRSA. You need to step out to receive his meal tray from the cart in the hall. The correct practice is to:",
+  "options": [
+   "Keep your gloves and gown on to handle the tray — it is quicker",
+   "Remove gloves and gown before leaving the room, perform hand hygiene, handle the tray, and re-don PPE on return as the precautions require",
+   "Ask the dietary aide to bring the tray in and set it up",
+   "Remove only the gloves"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Remove gloves and gown before leaving the room, perform hand hygiene, handle the tray, and re-don PPE on return as the precautions require",
+  "explanation": ""
+ },
+ {
+  "id": 25,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "R",
+  "form": "final",
+  "question": "Contact precautions require which PPE on room entry?",
+  "options": [
+   "Surgical mask and eye protection",
+   "Gloves and gown",
+   "Fit-tested N95 respirator",
+   "No PPE unless touching the patient"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Gloves and gown",
+  "explanation": ""
+ },
+ {
+  "id": 26,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient vomits into an emesis basin you are holding. Some splashes onto your forearms; your gloves are intact. After settling the patient, you should:",
+  "options": [
+   "Wipe your forearms with a dry towel and continue",
+   "Remove gloves, wash your forearms and hands with soap and water, change any soiled clothing per policy, and report the exposure-risk event as facility policy requires",
+   "Apply hand sanitizer over the area and re-glove",
+   "Nothing — intact gloves mean no exposure occurred"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Remove gloves, wash your forearms and hands with soap and water, change any soiled clothing per policy, and report the exposure-risk event as facility policy requires",
+  "explanation": ""
+ },
+ {
+  "id": 27,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Droplet precautions are used for infections spread by:",
+  "options": [
+   "Tiny particles that remain suspended in air over long distances",
+   "Large respiratory droplets produced by coughing, sneezing, and talking, which fall within a few feet",
+   "Touching contaminated surfaces",
+   "Contaminated food and water"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Large respiratory droplets produced by coughing, sneezing, and talking, which fall within a few feet",
+  "explanation": ""
+ },
+ {
+  "id": 28,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You enter your patient's room and see the airborne precautions sign, but you left your fit-tested respirator at the nurses' station and the patient is calling for help with the urinal. You should:",
+  "options": [
+   "Enter with a surgical mask — it is almost as good",
+   "Hold the door, call to the patient that help is coming, and get your respirator on before entering — no entry without it",
+   "Enter quickly and stay less than a minute",
+   "Ask the patient to come to the door"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Hold the door, call to the patient that help is coming, and get your respirator on before entering — no entry without it",
+  "explanation": ""
+ },
+ {
+  "id": 29,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Standard precautions apply:",
+  "options": [
+   "Only to patients with known infections",
+   "Only in isolation rooms",
+   "To every patient, every time, regardless of diagnosis",
+   "Only when blood is visible"
+  ],
+  "correct_letter": "C",
+  "correct_text": "To every patient, every time, regardless of diagnosis",
+  "explanation": ""
+ },
+ {
+  "id": 30,
+  "module": 4,
+  "moduleName": "Infection Prevention and Control",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A visitor in your contact-precautions room removes her gown and gloves to hug the patient and says, 'I'm his mother, germs don't care about that.' You should:",
+  "options": [
+   "Allow it — family contact is therapeutic",
+   "Kindly explain that the PPE protects her and other patients, help her re-apply it, and notify the RN if she refuses",
+   "Ask her to leave the facility",
+   "Remove your own PPE in solidarity"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Kindly explain that the PPE protects her and other patients, help her re-apply it, and notify the RN if she refuses",
+  "explanation": ""
+ },
+ {
+  "id": 31,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "final",
+  "question": "29 CFR 1910.1030 applies to employees who:",
+  "options": [
+   "Work in any building owned by a hospital",
+   "Have occupational exposure — reasonably anticipated contact with blood or OPIM in the course of their duties",
+   "Hold a clinical license",
+   "Have worked at the facility for more than one year"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Have occupational exposure — reasonably anticipated contact with blood or OPIM in the course of their duties",
+  "explanation": ""
+ },
+ {
+  "id": 32,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "final",
+  "question": "While stripping the bed of a patient who has left for a procedure, you feel a sharp prick through the linen. A used lancet is in the sheet. Your finger is bleeding slightly. Your first actions are to:",
+  "options": [
+   "Squeeze the finger, apply a bandage, and finish the bed",
+   "Wash the area immediately with soap and water, then report the exposure incident right away the same shift through the facility's route and accept the post-exposure evaluation",
+   "Report it at the end of the shift if the finger still hurts",
+   "Ask the previous sitter whose lancet it was before deciding"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Wash the area immediately with soap and water, then report the exposure incident right away the same shift through the facility's route and accept the post-exposure evaluation",
+  "explanation": ""
+ },
+ {
+  "id": 33,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "final",
+  "question": "Which fluid is OPIM under the standard?",
+  "options": [
+   "Sweat",
+   "Tears without visible blood",
+   "Cerebrospinal fluid",
+   "Urine without visible blood"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Cerebrospinal fluid",
+  "explanation": ""
+ },
+ {
+  "id": 34,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "final",
+  "question": "You find a sharps container filled above its marked line, with a needle protruding from the opening. You should:",
+  "options": [
+   "Push the contents down with a gloved hand to make room",
+   "Close it if it can be closed safely without contact, do not reach into it, and notify the RN or environmental services to replace it",
+   "Carry it to the soiled utility room holding it by the opening",
+   "Empty some contents into another container"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Close it if it can be closed safely without contact, do not reach into it, and notify the RN or environmental services to replace it",
+  "explanation": ""
+ },
+ {
+  "id": 35,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "final",
+  "question": "The employer's Exposure Control Plan must be:",
+  "options": [
+   "Kept confidential from employees",
+   "Reviewed and updated at least annually, and accessible to employees",
+   "Posted on the facility's public website",
+   "Rewritten after every exposure incident"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Reviewed and updated at least annually, and accessible to employees",
+  "explanation": ""
+ },
+ {
+  "id": 36,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient knocks a full urinal off the bedside table; urine with visible blood spreads across the floor. You should:",
+  "options": [
+   "Mop it up quickly with paper towels and bare hands before someone slips",
+   "Keep people away from the area, put on gloves (and other PPE if splash is possible), and clean and disinfect the spill per facility policy and the spill procedure — or hand it to environmental services if its size or policy requires",
+   "Cover it with a towel and report it at shift change",
+   "Pour water on it to dilute the blood"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Keep people away from the area, put on gloves (and other PPE if splash is possible), and clean and disinfect the spill per facility policy and the spill procedure — or hand it to environmental services if its size or policy requires",
+  "explanation": ""
+ },
+ {
+  "id": 37,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "final",
+  "question": "Hepatitis B is of particular occupational concern because:",
+  "options": [
+   "It is spread through the air",
+   "It is highly transmissible through blood and can survive in dried blood on surfaces for at least a week — and a vaccine exists",
+   "There is no way to test for it",
+   "It only affects patients, not workers"
+  ],
+  "correct_letter": "B",
+  "correct_text": "It is highly transmissible through blood and can survive in dried blood on surfaces for at least a week — and a vaccine exists",
+  "explanation": ""
+ },
+ {
+  "id": 38,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A coworker tells you she never got the hepatitis B vaccine because she signed the declination two years ago and 'that's permanent.' You know she still works with exposure. The correct information is:",
+  "options": [
+   "She is right — a declination cannot be reversed",
+   "A declination is not permanent: she may change her mind and receive the series at no cost while she remains in a covered role",
+   "She must now pay for the vaccine herself",
+   "She can only be vaccinated after an exposure incident"
+  ],
+  "correct_letter": "B",
+  "correct_text": "A declination is not permanent: she may change her mind and receive the series at no cost while she remains in a covered role",
+  "explanation": ""
+ },
+ {
+  "id": 39,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Post-exposure evaluation and follow-up must be provided:",
+  "options": [
+   "At the employee's expense",
+   "Only if the employee requests it in writing",
+   "At no cost to the employee, including source testing with consent, employee testing with consent, and preventive treatment when indicated",
+   "Only for needlestick injuries, not splashes"
+  ],
+  "correct_letter": "C",
+  "correct_text": "At no cost to the employee, including source testing with consent, employee testing with consent, and preventive treatment when indicated",
+  "explanation": ""
+ },
+ {
+  "id": 40,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You are helping your patient back from the bathroom when he vomits blood-tinged fluid onto the floor and your shoes. He is steady and unhurt. After settling him safely, your spill response order is:",
+  "options": [
+   "Disinfect, contain, clean, protect",
+   "Protect (PPE), contain (keep others away, cover), clean (gross material to regulated waste, outside-in), disinfect (full label contact time), finish (waste, PPE off in order, hand hygiene)",
+   "Call the family, clean, then document",
+   "Clean first, then put on gloves for the disinfectant"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Protect (PPE), contain (keep others away, cover), clean (gross material to regulated waste, outside-in), disinfect (full label contact time), finish (waste, PPE off in order, hand hygiene)",
+  "explanation": ""
+ },
+ {
+  "id": 41,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Contaminated laundry should be:",
+  "options": [
+   "Sorted and rinsed at the point of use",
+   "Shaken out to remove loose items before bagging",
+   "Bagged at the location where it was used, handled as little as possible, and placed in leak-proof bags when wet",
+   "Carried against the body to the laundry chute"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Bagged at the location where it was used, handled as little as possible, and placed in leak-proof bags when wet",
+  "explanation": ""
+ },
+ {
+  "id": 42,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "S",
+  "form": "alternate",
+  "question": "After an exposure incident, the written opinion you receive from the evaluating healthcare professional will tell you:",
+  "options": [
+   "The source patient's full diagnosis and treatment plan",
+   "Whether you were informed of the evaluation results and whether hepatitis B vaccination is indicated or was received — your other medical details remain confidential",
+   "That you are cleared of all future risk",
+   "Nothing — opinions are kept from employees"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Whether you were informed of the evaluation results and whether hepatitis B vaccination is indicated or was received — your other medical details remain confidential",
+  "explanation": ""
+ },
+ {
+  "id": 43,
+  "module": 5,
+  "moduleName": "OSHA Bloodborne Pathogens",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Bloodborne pathogens training records must be kept for:",
+  "options": [
+   "One year",
+   "Three years",
+   "Thirty years",
+   "The duration of employment"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Three years",
+  "explanation": ""
+ },
+ {
+  "id": 44,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient received a new sedating pain medication 30 minutes ago and now insists on walking to the bathroom 'right now,' waving you off. He has a gait belt order and a walker. You should:",
+  "options": [
+   "Let him go — he walked fine an hour ago",
+   "Not let him go alone: assist him per the care plan with the gait belt and walker, staying within arm's reach — a first trip after a new sedative is a high-risk event — and notify the RN of the new urgency",
+   "Tell him to use the urinal in bed and refuse the trip",
+   "Ask his visitor to walk him so you can chart"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Not let him go alone: assist him per the care plan with the gait belt and walker, staying within arm's reach — a first trip after a new sedative is a high-risk event — and notify the RN of the new urgency",
+  "explanation": ""
+ },
+ {
+  "id": 45,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "R",
+  "form": "final",
+  "question": "Which factor most increases fall risk in the first hours after surgery?",
+  "options": [
+   "A private room",
+   "Residual anesthesia and new pain or blood-pressure medications causing dizziness and blood-pressure drops on standing",
+   "Daylight through the window",
+   "A bed in the lowest position"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Residual anesthesia and new pain or blood-pressure medications causing dizziness and blood-pressure drops on standing",
+  "explanation": ""
+ },
+ {
+  "id": 46,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "final",
+  "question": "You return from handing off at the door and find your fall-risk patient standing at the sink, pale and swaying, gripping the counter. Your immediate actions are to:",
+  "options": [
+   "Scold her for getting up, then walk her back",
+   "Move to her at once, support her safely to a seated position (chair or toilet) without letting her fall, and call for the RN — she is assessed before further movement, and the near-fall is reported and documented",
+   "Ask her to walk back to bed while you watch",
+   "Leave to find the RN before touching her"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Move to her at once, support her safely to a seated position (chair or toilet) without letting her fall, and call for the RN — she is assessed before further movement, and the near-fall is reported and documented",
+  "explanation": ""
+ },
+ {
+  "id": 47,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "R",
+  "form": "final",
+  "question": "A chair alarm differs from a bed alarm in that:",
+  "options": [
+   "It prevents the patient from standing",
+   "It does not — both are notification devices that sound when the patient begins to exit, and neither prevents a fall",
+   "It restrains the patient in the chair",
+   "It only sounds during the day shift"
+  ],
+  "correct_letter": "B",
+  "correct_text": "It does not — both are notification devices that sound when the patient begins to exit, and neither prevents a fall",
+  "explanation": ""
+ },
+ {
+  "id": 48,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient says he feels 'a little dizzy' as he reaches a standing position at the bedside during a dangle-and-stand assist. You should:",
+  "options": [
+   "Walk quickly so he can sit in the bathroom chair",
+   "Sit him back down on the bed at once, keep him safe, and notify the RN before any further attempt",
+   "Give him water and continue slowly",
+   "Tighten the gait belt and proceed — dizziness is normal"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Sit him back down on the bed at once, keep him safe, and notify the RN before any further attempt",
+  "explanation": ""
+ },
+ {
+  "id": 49,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Purposeful rounding reduces falls primarily by:",
+  "options": [
+   "Increasing the number of staff on the unit",
+   "Meeting needs — toileting, position, possessions in reach — proactively, before urgency drives an unassisted attempt",
+   "Keeping patients sedated",
+   "Testing the bed alarms hourly"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Meeting needs — toileting, position, possessions in reach — proactively, before urgency drives an unassisted attempt",
+  "explanation": ""
+ },
+ {
+  "id": 50,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A patient you are assisting begins to fall. He is much larger than you. The correct technique is to:",
+  "options": [
+   "Hold him upright with all your strength",
+   "Ease him to the floor, guiding his descent and protecting his head — do not try to catch or hold up a falling adult — then keep him still and call for help",
+   "Step away so you are not pulled down",
+   "Pull him toward the bed by the gait belt"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Ease him to the floor, guiding his descent and protecting his head — do not try to catch or hold up a falling adult — then keep him still and call for help",
+  "explanation": ""
+ },
+ {
+  "id": 51,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You notice your patient's call bell is on the floor, his water is on the far table, and his glasses are in the drawer. He has not yet tried to get up. The best action is to:",
+  "options": [
+   "Wait — he is resting quietly",
+   "Fix the environment now — call bell in his hand, water and glasses within reach — because out-of-reach essentials are a set-up for an unassisted attempt",
+   "Mention it at handoff",
+   "Tie the call bell cord to the bed rail so it cannot fall"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Fix the environment now — call bell in his hand, water and glasses within reach — because out-of-reach essentials are a set-up for an unassisted attempt",
+  "explanation": ""
+ },
+ {
+  "id": 52,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "R",
+  "form": "alternate",
+  "question": "After any fall, the patient's first assessment is performed by:",
+  "options": [
+   "The sitter, who then helps the patient back to bed",
+   "The RN (with provider evaluation as indicated) — the patient is not moved until assessed",
+   "The family, if present",
+   "Physical therapy the next morning"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The RN (with provider evaluation as indicated) — the patient is not moved until assessed",
+  "explanation": ""
+ },
+ {
+  "id": 53,
+  "module": 6,
+  "moduleName": "Fall Prevention and Safe Mobility",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient fell yesterday. Today his wife asks you, 'He won't fall again, will he? You're watching him.' The honest, professional answer is:",
+  "options": [
+   "'No — I won't let it happen again.'",
+   "'We're doing everything in his care plan to keep him safe — watching him constantly, helping him up every time, and keeping what he needs in reach — and I'll always tell you and the nurse right away if anything changes.'",
+   "'Falls are just part of being in a hospital.'",
+   "'Only if he cooperates this time.'"
+  ],
+  "correct_letter": "B",
+  "correct_text": "'We're doing everything in his care plan to keep him safe — watching him constantly, helping him up every time, and keeping what he needs in reach — and I'll always tell you and the nurse right away if anything changes.'",
+  "explanation": ""
+ },
+ {
+  "id": 54,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "R",
+  "form": "final",
+  "question": "Who may reduce a patient's observation level from 1:1 constant observation to intermittent checks?",
+  "options": [
+   "The sitter, if the patient has been calm for several hours",
+   "The patient, if he signs a waiver",
+   "Only the provider and RN, based on reassessment — never the sitter, patient, or family",
+   "The charge nurse alone, verbally, at any time"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Only the provider and RN, based on reassessment — never the sitter, patient, or family",
+  "explanation": ""
+ },
+ {
+  "id": 55,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "final",
+  "question": "Mid-shift, your patient on suicide precautions receives a visit from his sister, who leaves a paperback book, a hoodie with a drawstring, and a plastic takeout bag. After she leaves, you should:",
+  "options": [
+   "Put the items in his closet for later",
+   "Re-scan the room, identify the drawstring and plastic bag as hazards, and report and control them through the RN per policy before the patient has unsupervised access to them",
+   "Throw the items away without telling anyone",
+   "Leave them — they are gifts and removing them would upset him"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Re-scan the room, identify the drawstring and plastic bag as hazards, and report and control them through the RN per policy before the patient has unsupervised access to them",
+  "explanation": ""
+ },
+ {
+  "id": 56,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient has been quiet and cooperative all evening. At 2 a.m. he asks, 'What time do you get relieved? Do they come right at six, or is there a gap?' The best response is to:",
+  "options": [
+   "Tell him the exact relief time so he feels informed",
+   "Answer generally without giving the observation routine, and report the question to the RN — timing questions can be testing of the observation",
+   "Tell him there is never a gap and end the conversation",
+   "Ask him why he wants to know and document his answer only if it sounds serious"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Answer generally without giving the observation routine, and report the question to the RN — timing questions can be testing of the observation",
+  "explanation": ""
+ },
+ {
+  "id": 57,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "R",
+  "form": "final",
+  "question": "Intermittent checks (such as every 15 minutes) are performed correctly when:",
+  "options": [
+   "They occur at exactly the same minute each interval so the patient can predict them",
+   "Each check is a real observation of the patient — breathing, position, behavior — documented at the time it occurs, with timing varied within the interval",
+   "The sitter glances through the door window",
+   "All checks for the shift are documented at the end of the shift"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Each check is a real observation of the patient — breathing, position, behavior — documented at the time it occurs, with timing varied within the interval",
+  "explanation": ""
+ },
+ {
+  "id": 58,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "final",
+  "question": "You find your patient in the bathroom with the shower running, sitting on the floor, rocking and crying, fully clothed. He is unhurt and there are no hazards in reach. You should:",
+  "options": [
+   "Leave him to compose himself and check in ten minutes",
+   "Stay with him, speak calmly, keep him in sight, and notify the RN of his state — he is not left alone, and his distress is reported in his own words where possible",
+   "Turn off the shower and pull him to his feet",
+   "Ask him to come out and document 'patient fine'"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stay with him, speak calmly, keep him in sight, and notify the RN of his state — he is not left alone, and his distress is reported in his own words where possible",
+  "explanation": ""
+ },
+ {
+  "id": 59,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "R",
+  "form": "final",
+  "question": "A ligature risk is best described as:",
+  "options": [
+   "Any object made of metal",
+   "Any point or item that could be used for hanging or strangulation, such as cords, belts, tubing, or anchor points",
+   "A medication with dangerous side effects",
+   "A patient who wanders"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Any point or item that could be used for hanging or strangulation, such as cords, belts, tubing, or anchor points",
+  "explanation": ""
+ },
+ {
+  "id": 60,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient's condition visibly worsens — he is pacing, muttering about 'ending it tonight,' and has asked twice for a razor to shave. He is currently on line-of-sight observation. You should:",
+  "options": [
+   "Continue line-of-sight — that is the ordered level",
+   "Stay closer, keep him in direct view, and immediately ask the RN to reassess for a higher level of observation — escalation is always permitted",
+   "Give him an electric razor to reduce conflict",
+   "Wait for the provider's morning rounds"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stay closer, keep him in direct view, and immediately ask the RN to reassess for a higher level of observation — escalation is always permitted",
+  "explanation": ""
+ },
+ {
+  "id": 61,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "During toileting, your patient on suicide precautions becomes angry: 'You watching me is the reason I want to die.' You should:",
+  "options": [
+   "Apologize and wait outside the door",
+   "Stay composed, keep observation per the care plan with minimum intrusion, acknowledge his feeling without debating it, and report his statement to the RN in his own words",
+   "Tell him that comment will extend his hold",
+   "End the toileting and return him to bed immediately"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stay composed, keep observation per the care plan with minimum intrusion, acknowledge his feeling without debating it, and report his statement to the RN in his own words",
+  "explanation": ""
+ },
+ {
+  "id": 62,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "R",
+  "form": "alternate",
+  "question": "The relief handoff on a constant observation assignment is complete when:",
+  "options": [
+   "The relief sitter enters the unit",
+   "The relief sitter is physically present, has received the report, and has explicitly taken the observation",
+   "The outgoing sitter signs the flowsheet",
+   "The charge nurse is notified by phone"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The relief sitter is physically present, has received the report, and has explicitly taken the observation",
+  "explanation": ""
+ },
+ {
+  "id": 63,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You discover your patient has been hiding a metal spoon under his mattress, on a unit where patients eat with plastic utensils. He says he 'just likes it.' You should:",
+  "options": [
+   "Take it and say nothing — it is only a spoon",
+   "Report it to the RN at once and handle the item as directed, documenting the find and his explanation factually",
+   "Let him keep it to preserve trust",
+   "Exchange it for a plastic spoon yourself without reporting"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Report it to the RN at once and handle the item as directed, documenting the find and his explanation factually",
+  "explanation": ""
+ },
+ {
+  "id": 64,
+  "module": 7,
+  "moduleName": "Constant Observation: Suicide and Self-Harm Precautions",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Bathroom observation rules for patients on self-harm precautions exist because:",
+  "options": [
+   "Bathrooms are where patients most often fall",
+   "The bathroom combines privacy, a lockable door, water, fixtures, and anchor points — and a large share of inpatient self-harm events occur there",
+   "Facility policy requires all bathrooms to be monitored",
+   "Patients hide medications in bathrooms"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The bathroom combines privacy, a lockable door, water, fixtures, and anchor points — and a large share of inpatient self-harm events occur there",
+  "explanation": ""
+ },
+ {
+  "id": 65,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "R",
+  "form": "final",
+  "question": "Which feature most reliably distinguishes delirium from dementia?",
+  "options": [
+   "Delirium affects memory; dementia does not",
+   "Delirium begins suddenly over hours to days with impaired attention and a fluctuating course; dementia develops gradually over months to years",
+   "Dementia is reversible; delirium is not",
+   "Delirium occurs only in young patients"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Delirium begins suddenly over hours to days with impaired attention and a fluctuating course; dementia develops gradually over months to years",
+  "explanation": ""
+ },
+ {
+  "id": 66,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient with dementia has asked for the bathroom four times in an hour, each time urinating only a small amount, and is growing more restless. The most useful interpretation and action is:",
+  "options": [
+   "She is manipulating staff for attention — limit trips",
+   "Restlessness with frequent small voids can signal discomfort or a urinary problem — report the pattern to the RN; it may indicate a treatable cause of worsening confusion",
+   "She has forgotten she went — just reassure her",
+   "Restrict fluids so she needs the bathroom less"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Restlessness with frequent small voids can signal discomfort or a urinary problem — report the pattern to the RN; it may indicate a treatable cause of worsening confusion",
+  "explanation": ""
+ },
+ {
+  "id": 67,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "S",
+  "form": "final",
+  "question": "At 5 p.m. your patient with Alzheimer's becomes convinced the staff have locked her in and her husband is waiting outside. She is shouting and striking the door. The best first steps are to:",
+  "options": [
+   "Show her the locked door policy and explain she cannot leave",
+   "Lower stimulation, speak calmly at eye level, validate the fear and the wish to go home, offer a drink and a walk with you, and notify the RN of the escalation",
+   "Call her husband to tell her to stop",
+   "Move her chair facing the wall to reduce stimulation"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Lower stimulation, speak calmly at eye level, validate the fear and the wish to go home, offer a drink and a walk with you, and notify the RN of the escalation",
+  "explanation": ""
+ },
+ {
+  "id": 68,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Sundowning is best managed by:",
+  "options": [
+   "Keeping the room dark and quiet all day so the patient rests",
+   "Steady routine, lights up in the evening, and anticipating needs — toileting, food, settling — before the difficult hours",
+   "Asking the family to stay all night",
+   "Giving the patient extra caffeine in the afternoon"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Steady routine, lights up in the evening, and anticipating needs — toileting, food, settling — before the difficult hours",
+  "explanation": ""
+ },
+ {
+  "id": 69,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient refuses to eat, pushing the tray away and saying the food is poisoned. He has dementia and has eaten poorly for two days. You should:",
+  "options": [
+   "Remove the tray and document 'refused meal'",
+   "Not argue about the food; offer simple alternatives and finger foods as the care plan allows, sit with him, and report the refusal and his statement to the RN — intake and new suspiciousness both matter clinically",
+   "Ask the family to bring food from home without checking",
+   "Insist he eat three bites before you leave the tray"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Not argue about the food; offer simple alternatives and finger foods as the care plan allows, sit with him, and report the refusal and his statement to the RN — intake and new suspiciousness both matter clinically",
+  "explanation": ""
+ },
+ {
+  "id": 70,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Which is a recognized trigger that worsens agitation in dementia?",
+  "options": [
+   "Familiar music at low volume",
+   "Being quizzed — 'Don't you remember me?' — and corrected repeatedly",
+   "Glasses and hearing aids in place",
+   "A consistent daily routine"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Being quizzed — 'Don't you remember me?' — and corrected repeatedly",
+  "explanation": ""
+ },
+ {
+  "id": 71,
+  "module": 8,
+  "moduleName": "Dementia, Alzheimer's and the Confused Patient",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A patient with moderate dementia keeps trying to 'go to work' at the factory he retired from 30 years ago. He is calm when walking. The care plan allows walks. The best approach is to:",
+  "options": [
+   "Lock his shoes in the closet",
+   "Walk with him on a looping route as the plan allows, talk with him about his work, and use the walk to settle him — movement with supervision rather than a battle at the door",
+   "Tell him the factory closed and he is retired",
+   "Ask the RN to sedate him before each attempt"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Walk with him on a looping route as the plan allows, talk with him about his work, and use the walk to settle him — movement with supervision rather than a battle at the door",
+  "explanation": ""
+ },
+ {
+  "id": 72,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient is shouting, red-faced, because his discharge has been delayed again. He stands and steps toward you, jabbing a finger: 'You people are keeping me prisoner!' Your best immediate actions are to:",
+  "options": [
+   "Step toward him to show you are not intimidated",
+   "Angle your body, keep about two arm's lengths, hands visible, your exit open, and answer in a low, slow voice acknowledging the frustration and offering what you can actually do",
+   "Tell him shouting will delay the discharge further",
+   "Call his name sharply to snap him out of it"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Angle your body, keep about two arm's lengths, hands visible, your exit open, and answer in a low, slow voice acknowledging the frustration and offering what you can actually do",
+  "explanation": ""
+ },
+ {
+  "id": 73,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "R",
+  "form": "final",
+  "question": "In the escalation cycle, the stage at which verbal de-escalation is most effective is:",
+  "options": [
+   "Crisis",
+   "Recovery",
+   "Escalation",
+   "Trigger only — words never help after that"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Escalation",
+  "explanation": ""
+ },
+ {
+  "id": 74,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "S",
+  "form": "final",
+  "question": "A confused patient is screaming that staff stole her purse (it is in her drawer, where she put it). Arguing has already failed. A better approach is to:",
+  "options": [
+   "Open the drawer and prove her wrong in front of everyone",
+   "Acknowledge the fear — 'Your purse matters and you feel it's missing; let's look together' — and search with her, involving the RN if she remains distressed",
+   "Tell her nobody steals here and walk away",
+   "Document that she is paranoid and continue observing silently"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Acknowledge the fear — 'Your purse matters and you feel it's missing; let's look together' — and search with her, involving the RN if she remains distressed",
+  "explanation": ""
+ },
+ {
+  "id": 75,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient is escalating. Which offer is a proper use of choices?",
+  "options": [
+   "'You can calm down, or I can call security — your choice.'",
+   "'I can't let you leave the unit. I can walk the hall with you, or we can sit and I'll ask your nurse about your pain again. Which would help?'",
+   "'If you sit down, the doctor will probably discharge you tomorrow.'",
+   "'You can have your phone back when you behave.'"
+  ],
+  "correct_letter": "B",
+  "correct_text": "'I can't let you leave the unit. I can walk the hall with you, or we can sit and I'll ask your nurse about your pain again. Which would help?'",
+  "explanation": ""
+ },
+ {
+  "id": 76,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Which behavior by the sitter is most likely to worsen an escalation?",
+  "options": [
+   "Speaking in a low, slow voice",
+   "Offering the patient time and silence after setting a limit",
+   "Folding your arms, squaring up face-to-face, and matching the patient's volume",
+   "Acknowledging the patient's feeling before giving information"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Folding your arms, squaring up face-to-face, and matching the patient's volume",
+  "explanation": ""
+ },
+ {
+  "id": 77,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "S",
+  "form": "alternate",
+  "question": "After ten minutes of skilled de-escalation, your patient picks up a chair and throws it across the room, then advances on another patient. You should:",
+  "options": [
+   "Continue talking — he is almost calm",
+   "Move the other patient out of reach, create distance, keep your exit, and call for help — RN, charge nurse, security — words have reached their limit",
+   "Take the next chair away from him by hand",
+   "Threaten him with restraint if he does not stop"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Move the other patient out of reach, create distance, keep your exit, and call for help — RN, charge nurse, security — words have reached their limit",
+  "explanation": ""
+ },
+ {
+  "id": 78,
+  "module": 9,
+  "moduleName": "De-escalation and Aggressive Behavior",
+  "kind": "S",
+  "form": "alternate",
+  "question": "During recovery after an incident, your patient is tearful and apologizing repeatedly. The best response is to:",
+  "options": [
+   "Re-explain everything he did wrong so he learns",
+   "Stay calm and kind, accept the apology briefly without re-litigating the event, keep boundaries, and complete your reporting and documentation",
+   "Promise not to document the incident since he apologized",
+   "Ask the family to come discipline him"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stay calm and kind, accept the apology briefly without re-litigating the event, keep boundaries, and complete your reporting and documentation",
+  "explanation": ""
+ },
+ {
+  "id": 79,
+  "module": 10,
+  "moduleName": "Elopement and Missing Patient Prevention",
+  "kind": "S",
+  "form": "final",
+  "question": "Your exit-seeking patient is found missing at a check. You last saw him eight minutes ago in the day room, wearing a red jacket over his gown, carrying a plastic bag. He had said he was 'going to catch the bus on Jefferson.' Your report to the charge nurse should lead with:",
+  "options": [
+   "His diagnosis and medication list",
+   "What he is wearing (red jacket over gown, plastic bag), his direction and stated destination (the bus stop on Jefferson), and the exact time he was last seen",
+   "Your opinion that he could not have gotten far",
+   "A request to search the building yourself first"
+  ],
+  "correct_letter": "B",
+  "correct_text": "What he is wearing (red jacket over gown, plastic bag), his direction and stated destination (the bus stop on Jefferson), and the exact time he was last seen",
+  "explanation": ""
+ },
+ {
+  "id": 80,
+  "module": 10,
+  "moduleName": "Elopement and Missing Patient Prevention",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Elopement prevention depends most on:",
+  "options": [
+   "Locking every unit door at all times",
+   "Positioning and attention: seeing the patient and the door, recognizing preparation behaviors, and peaking attention when doors open",
+   "Removing patients' shoes",
+   "Sedating exit-seeking patients"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Positioning and attention: seeing the patient and the door, recognizing preparation behaviors, and peaking attention when doors open",
+  "explanation": ""
+ },
+ {
+  "id": 81,
+  "module": 10,
+  "moduleName": "Elopement and Missing Patient Prevention",
+  "kind": "S",
+  "form": "final",
+  "question": "Your patient with dementia is walking quickly toward the stairwell door, coat on, saying he will be late for work. He is not your physical match to stop by force. You should:",
+  "options": [
+   "Grab his coat from behind to hold him",
+   "Walk with him, talk and slow him, steer the conversation, and get help coming to you — notify the RN/charge nurse immediately by the fastest means available",
+   "Let him go — you are not allowed to touch him at all",
+   "Block the stairwell door with your body and refuse to move"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Walk with him, talk and slow him, steer the conversation, and get help coming to you — notify the RN/charge nurse immediately by the fastest means available",
+  "explanation": ""
+ },
+ {
+  "id": 82,
+  "module": 10,
+  "moduleName": "Elopement and Missing Patient Prevention",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A missing patient is returned to the unit unharmed after 20 minutes. The sitter's documentation should:",
+  "options": [
+   "Omit the event since the patient is fine",
+   "Record the event fully and factually — times, clothing, direction, search, return, and how it happened — and the incident report is filed per policy",
+   "Blame the delivery driver who held the door",
+   "Be written by the charge nurse alone"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Record the event fully and factually — times, clothing, direction, search, return, and how it happened — and the incident report is filed per policy",
+  "explanation": ""
+ },
+ {
+  "id": 83,
+  "module": 11,
+  "moduleName": "The Safe Room: Environmental Safety",
+  "kind": "S",
+  "form": "final",
+  "question": "During your start-of-shift room check, you find the bed brakes unlocked, the call bell behind the bed, and a puddle of water on the bathroom floor. Your patient is a high fall risk. You should:",
+  "options": [
+   "Note it for the next shift — housekeeping rounds soon",
+   "Fix what is yours to fix now (lock brakes, call bell in reach, dry the floor or get it dried), and report anything you cannot correct — before settling into observation",
+   "Ask the patient to be careful until rounds",
+   "Document the hazards and continue"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Fix what is yours to fix now (lock brakes, call bell in reach, dry the floor or get it dried), and report anything you cannot correct — before settling into observation",
+  "explanation": ""
+ },
+ {
+  "id": 84,
+  "module": 11,
+  "moduleName": "The Safe Room: Environmental Safety",
+  "kind": "R",
+  "form": "final",
+  "question": "The sitter's role regarding restraints is:",
+  "options": [
+   "Apply them when the patient is agitated",
+   "Observe and report only — circulation, skin, breathing, distress, and needs — on the required check schedule",
+   "Remove them for meals",
+   "Tighten them if the patient slips one hand free"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Observe and report only — circulation, skin, breathing, distress, and needs — on the required check schedule",
+  "explanation": ""
+ },
+ {
+  "id": 85,
+  "module": 11,
+  "moduleName": "The Safe Room: Environmental Safety",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient's cardiac monitor alarms repeatedly and the screen shows a reading the patient 'doesn't look like' — he is chatting comfortably. You should:",
+  "options": [
+   "Silence the monitor — the patient looks fine",
+   "Notify the RN of the alarms; you never silence or adjust monitors, and a mismatch between readings and appearance is exactly what the RN needs to assess",
+   "Remove the loose lead so it stops alarming",
+   "Document it and wait for rounds"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Notify the RN of the alarms; you never silence or adjust monitors, and a mismatch between readings and appearance is exactly what the RN needs to assess",
+  "explanation": ""
+ },
+ {
+  "id": 86,
+  "module": 11,
+  "moduleName": "The Safe Room: Environmental Safety",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You find an unopened bottle of alcohol-based hand sanitizer, a lighter, and loose pills in a paper bag in your suicide-precautions patient's bedside drawer, left by a visitor. You should:",
+  "options": [
+   "Throw the bag away quietly",
+   "Not search further on your own; report the items to the RN at once and handle them as policy directs — the items are hazards and the pills are unauthorized medication",
+   "Return the bag to the visitor at the next visit",
+   "Keep the bag at your chair until discharge"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Not search further on your own; report the items to the RN at once and handle them as policy directs — the items are hazards and the pills are unauthorized medication",
+  "explanation": ""
+ },
+ {
+  "id": 87,
+  "module": 11,
+  "moduleName": "The Safe Room: Environmental Safety",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Which alarm or finding requires an immediate call to the RN?",
+  "options": [
+   "The television remote has dead batteries",
+   "An IV site that is leaking and swollen, with the pump alarming",
+   "The patient's dinner tray is late",
+   "A visitor is speaking loudly in the hall"
+  ],
+  "correct_letter": "B",
+  "correct_text": "An IV site that is leaking and swollen, with the pump alarming",
+  "explanation": ""
+ },
+ {
+  "id": 88,
+  "module": 12,
+  "moduleName": "Documentation, Reporting and Handoff",
+  "kind": "S",
+  "form": "final",
+  "question": "Which flowsheet entry meets the documentation standard?",
+  "options": [
+   "'Patient resting comfortably most of the shift.'",
+   "'02:15 — Patient in chair, awake, calm. Drank 120 mL water. States, \"I just want to go home.\" RN notified of repeated exit statements at 02:20.'",
+   "'Patient was needy again tonight.'",
+   "'Same as before.'"
+  ],
+  "correct_letter": "B",
+  "correct_text": "'02:15 — Patient in chair, awake, calm. Drank 120 mL water. States, \"I just want to go home.\" RN notified of repeated exit statements at 02:20.'",
+  "explanation": ""
+ },
+ {
+  "id": 89,
+  "module": 12,
+  "moduleName": "Documentation, Reporting and Handoff",
+  "kind": "R",
+  "form": "final",
+  "question": "SBAR's four elements, in order, are:",
+  "options": [
+   "Subjective, Background, Action, Result",
+   "Situation, Background, Assessment, Recommendation",
+   "Symptoms, Behavior, Alert, Response",
+   "Summary, Baseline, Activity, Risk"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Situation, Background, Assessment, Recommendation",
+  "explanation": ""
+ },
+ {
+  "id": 90,
+  "module": 12,
+  "moduleName": "Documentation, Reporting and Handoff",
+  "kind": "S",
+  "form": "alternate",
+  "question": "At handoff, the incoming sitter asks, 'Anything happen?' Your shift included the patient hiding a spoon, two exit attempts, and a statement that 'everyone would be better off without me.' The correct handoff:",
+  "options": [
+   "'Pretty quiet — he's all yours.'",
+   "Covers the reason for observation, precautions, all three events with times and what was reported to the RN, the patient's current state, and the room state — ending with the incoming sitter's explicit confirmation before you leave",
+   "Mentions only the spoon, since the rest is in the chart",
+   "Hands over the flowsheet without conversation"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Covers the reason for observation, precautions, all three events with times and what was reported to the RN, the patient's current state, and the room state — ending with the incoming sitter's explicit confirmation before you leave",
+  "explanation": ""
+ },
+ {
+  "id": 91,
+  "module": 12,
+  "moduleName": "Documentation, Reporting and Handoff",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You reported a red flag — new confusion — to a nurse who was passing in the hall; she nodded and kept walking, and you are not sure she registered it. You should:",
+  "options": [
+   "Consider it reported — you told a nurse",
+   "Follow up until the report is received and acknowledged by the responsible RN; a message left unacknowledged is not a report",
+   "Wait until rounds to mention it again",
+   "Document 'RN notified' and move on"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Follow up until the report is received and acknowledged by the responsible RN; a message left unacknowledged is not a report",
+  "explanation": ""
+ },
+ {
+  "id": 92,
+  "module": 12,
+  "moduleName": "Documentation, Reporting and Handoff",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Incident reports should contain:",
+  "options": [
+   "Opinions about who was at fault",
+   "Facts only: what happened, in sequence, with times, who was present, what was done, and who was notified",
+   "Speculation about the cause to help the investigation",
+   "The patient's entire medical history"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Facts only: what happened, in sequence, with times, who was present, what was done, and who was notified",
+  "explanation": ""
+ },
+ {
+  "id": 93,
+  "module": 13,
+  "moduleName": "Emergency Response",
+  "kind": "R",
+  "form": "final",
+  "question": "In the PASS extinguisher technique, the letters stand for:",
+  "options": [
+   "Push, Aim, Spray, Stop",
+   "Pull, Aim, Squeeze, Sweep",
+   "Point, Activate, Sweep, Stand",
+   "Prepare, Aim, Spray, Sweep"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Pull, Aim, Squeeze, Sweep",
+  "explanation": ""
+ },
+ {
+  "id": 94,
+  "module": 13,
+  "moduleName": "Emergency Response",
+  "kind": "S",
+  "form": "final",
+  "question": "You find your patient slumped in the chair, unresponsive, with snoring, irregular respirations. Your first actions are to:",
+  "options": [
+   "Shake him firmly until he wakes",
+   "Activate the emergency call and shout for help, stay with the patient, and — if trained and certified — follow your CPR training; direct arriving responders to the patient",
+   "Run to the nurses' station to find the RN",
+   "Give him sips of water in case it is low blood sugar"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Activate the emergency call and shout for help, stay with the patient, and — if trained and certified — follow your CPR training; direct arriving responders to the patient",
+  "explanation": ""
+ },
+ {
+  "id": 95,
+  "module": 13,
+  "moduleName": "Emergency Response",
+  "kind": "S",
+  "form": "final",
+  "question": "A small fire starts in a wastebasket in the room next door; smoke is entering the corridor. Your patient is on constant observation. You should:",
+  "options": [
+   "Take your patient down the elevator to the lobby",
+   "Rescue anyone in immediate danger, activate the alarm, close doors to confine smoke — starting with your patient's room — and prepare to move horizontally through the smoke barrier doors with your patient, per direction",
+   "Open all doors to vent the smoke",
+   "Use the extinguisher on the fire while your patient waits in the hall"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Rescue anyone in immediate danger, activate the alarm, close doors to confine smoke — starting with your patient's room — and prepare to move horizontally through the smoke barrier doors with your patient, per direction",
+  "explanation": ""
+ },
+ {
+  "id": 96,
+  "module": 13,
+  "moduleName": "Emergency Response",
+  "kind": "R",
+  "form": "alternate",
+  "question": "During a seizure, the sitter must NEVER:",
+  "options": [
+   "Time the seizure",
+   "Cushion the patient's head",
+   "Put anything in the patient's mouth or restrain the patient's movements",
+   "Report the duration afterward"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Put anything in the patient's mouth or restrain the patient's movements",
+  "explanation": ""
+ },
+ {
+  "id": 97,
+  "module": 13,
+  "moduleName": "Emergency Response",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your patient clutches his chest during a walk and says, 'It feels like an elephant is sitting on me,' and he is sweating. You should:",
+  "options": [
+   "Walk him back to his room so he can lie down",
+   "Stop, sit him down where he is, call for help immediately, give him nothing by mouth, and stay with him until the clinical team takes over",
+   "Offer him his nitroglycerin from his bedside drawer",
+   "Reassure him it is probably heartburn and finish the walk"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stop, sit him down where he is, call for help immediately, give him nothing by mouth, and stay with him until the clinical team takes over",
+  "explanation": ""
+ },
+ {
+  "id": 98,
+  "module": 14,
+  "moduleName": "Workplace Safety and Sitter Self-Care",
+  "kind": "S",
+  "form": "alternate",
+  "question": "After three consecutive nights sitting with a dying patient whose family you have come to know, you notice you are dreading shifts, sleeping poorly, and feeling numb with your own family. The professional response is to:",
+  "options": [
+   "Say nothing — everyone in healthcare feels this way",
+   "Name it early: talk with your supervisor, use debriefing and employee assistance resources, and ask about rotating assignments — compassion fatigue is a safety and retention issue, not a private weakness",
+   "Request only day shifts without explanation",
+   "Quit without notice before it gets worse"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Name it early: talk with your supervisor, use debriefing and employee assistance resources, and ask about rotating assignments — compassion fatigue is a safety and retention issue, not a private weakness",
+  "explanation": ""
+ },
+ {
+  "id": 99,
+  "module": 14,
+  "moduleName": "Workplace Safety and Sitter Self-Care",
+  "kind": "R",
+  "form": "final",
+  "question": "Fitness for duty for a sitter includes all of the following EXCEPT:",
+  "options": [
+   "Arriving rested",
+   "Being free of impairment from substances or sedating medication",
+   "Working while ill to avoid burdening coworkers",
+   "Being honest with the scheduler about competencies and limits"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Working while ill to avoid burdening coworkers",
+  "explanation": ""
+ }
+]

@@ -5,11 +5,24 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 // Unambiguous alphabet (no 0/O, 1/I/L) for student-friendly codes.
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-export function generateCode() {
+export function generateCode(prefix = "EMC") {
   const bytes = randomBytes(6);
   let suffix = "";
   for (let i = 0; i < 6; i++) suffix += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
-  return `EMC-${suffix}`;
+  return `${prefix}-${suffix}`;
+}
+
+// Every code a typed value could mean (Dec 26, 2026 — two courses,
+// two prefixes). A fully-prefixed code means exactly that code; the
+// bare six characters could belong to either course, so both are
+// candidates and the record lookup decides.
+export function codeCandidates(code) {
+  const raw = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (raw.startsWith("PSA") && raw.length > 3) return [`PSA-${raw.slice(3)}`];
+  if (raw.startsWith("EMC") && raw.length > 3) return [`EMC-${raw.slice(3)}`];
+  if (raw.length === 6) return [`EMC-${raw}`, `PSA-${raw}`];
+  const trimmed = String(code || "").trim().toUpperCase();
+  return trimmed ? [trimmed] : [];
 }
 
 export function normalizeEmail(email) {
@@ -72,8 +85,8 @@ export function namesMatch(a, b) {
 // student-facing response (the student message never says which
 // field was wrong).
 export function findMatchingCode(codes, { code, name, email }) {
-  const wanted = normalizeCode(code);
-  const record = codes.find((c) => c.code === wanted);
+  const candidates = codeCandidates(code);
+  const record = codes.find((c) => candidates.includes(c.code));
   if (!record) return { error: "not_found" };
   const emailOk = normalizeEmail(record.email) === normalizeEmail(email);
   const nameOk = namesMatch(record.name, name);

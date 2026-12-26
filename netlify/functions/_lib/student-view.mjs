@@ -18,6 +18,7 @@
 //  - Business Guide + Certificate: only on an 80%+ pass.
 
 import { attemptsAllowed } from "./util.mjs";
+import { courseIdOf, COURSES } from "./courses.mjs";
 
 export const DOCUMENTS = [
   { key: "manual", label: "Training Manual (Student Edition)", kind: "download" },
@@ -26,6 +27,19 @@ export const DOCUMENTS = [
   { key: "certificate", label: "Certificate of Completion", kind: "shown" },
   { key: "answerKey", label: "Answer Key", kind: "shown" },
 ];
+
+// Patient Safety Associate (Dec 26, 2026): no Business Guide and no
+// answer key exists for that course — its documents are the manual,
+// the workbook and the certificate.
+export const PSA_DOCUMENTS = [
+  { key: "manual", label: "Training Manual", kind: "download" },
+  { key: "workbook", label: "Student Workbook", kind: "download" },
+  { key: "certificate", label: "Certificate of Completion", kind: "shown" },
+];
+
+export function documentsFor(courseId) {
+  return courseId === "psa" ? PSA_DOCUMENTS : DOCUMENTS;
+}
 
 const byTime = (a, b) => String(a.at || a.timestamp || "").localeCompare(String(b.at || b.timestamp || ""));
 
@@ -48,6 +62,7 @@ function downloadDoc({ released, unlockedAt, lockedNote, events, doc, historyKno
 }
 
 export function buildStudentView(record, { attempts = [], certificates = [], enrollments = [], events = [] }) {
+  const courseId = courseIdOf(record);
   const mine = attempts.filter((a) => a.code === record.code).sort(byTime);
   const cert =
     certificates.find((c) => c.code === record.code) ||
@@ -123,7 +138,7 @@ export function buildStudentView(record, { attempts = [], certificates = [], enr
     })(),
   };
 
-  const downloaded = docs.manual.count + docs.workbook.count + docs.guide.count > 0;
+  const downloaded = docs.manual.count + docs.workbook.count + (docs.guide ? docs.guide.count : 0) > 0;
   const startedExam = myEvents.some((e) => e.type === "exam_started");
 
   let stage, stageLabel;
@@ -176,8 +191,18 @@ export function buildStudentView(record, { attempts = [], certificates = [], enr
 
   return {
     code: record.code,
+    course: courseId,
+    courseTitle: COURSES[courseId].title,
+    // Three-letter course code (EMC / PSA) — the same code the
+    // affiliate register's Sales Log uses, so the owner window's
+    // "Referred by" flag names the course behind the commission.
+    courseCode: COURSES[courseId].codePrefix,
     name: record.name,
     email: record.email,
+    // Affiliate flag (Dec 26, 2026): the referral code this sale was
+    // flagged with, or null. This flag is what the $10 commission is
+    // tracked from in the affiliate register.
+    affiliateCode: record.affiliateCode || null,
     status: record.status,
     stage,
     stageLabel,
@@ -202,9 +227,9 @@ export function buildStudentView(record, { attempts = [], certificates = [], enr
       passed: Boolean(a.passed),
       certificateNumber: a.certificateNumber || null,
     })),
-    documents: DOCUMENTS.map((d) => ({ ...d, ...docs[d.key] })),
+    documents: documentsFor(courseId).map((d) => ({ ...d, ...docs[d.key] })),
     // Most recent first, capped so the page stays light.
-    timeline: myEvents.slice(-60).reverse().map((e) => ({ at: e.at, type: e.type, text: describeEvent(e) })),
+    timeline: myEvents.slice(-60).reverse().map((e) => ({ at: e.at, type: e.type, text: describeEvent(e, COURSES[courseId].codePrefix) })),
     lastActivityAt: myEvents.length ? myEvents[myEvents.length - 1].at : null,
   };
 }
@@ -219,7 +244,7 @@ const REASONS = {
   attempts_exhausted: "all included attempts are used up",
 };
 
-export function describeEvent(e) {
+export function describeEvent(e, courseCode) {
   const doc = DOC_LABELS[e.doc] || e.doc || "a document";
   const why = REASONS[e.reason] || e.reason || "";
   switch (e.type) {
@@ -244,7 +269,11 @@ export function describeEvent(e) {
     case "answer_key_shown":
       return "Shown the answer key (released on passing)";
     case "course_passed":
-      return "Passed the course — Answer Key, Business Guide and Certificate unlocked";
+      return e.course === "psa"
+        ? "Passed the course — Certificate unlocked"
+        : "Passed the course — Answer Key, Business Guide and Certificate unlocked";
+    case "exam_time_expired":
+      return "Examination time limit passed — attempt not recorded";
     case "certificate_issued":
       return `Certificate issued${e.certificateNumber ? ` (${e.certificateNumber})` : ""}`;
     case "certificate_shown":
@@ -253,6 +282,8 @@ export function describeEvent(e) {
       return "Paid retake granted by owner (+1 attempt)";
     case "retake_paid":
       return "Retake paid online (+1 attempt)";
+    case "referral_attached":
+      return `Referred by affiliate code ${e.affiliateCode || ""}${courseCode ? ` · Course: ${courseCode}` : ""} — $10 commission flag set`;
     default:
       return e.type;
   }
