@@ -26,3 +26,8 @@
   from = "/cts"
   to = "/cts.html"
   status = 200
+
+[[redirects]]
+  from = "/reps"
+  to = "/reps.html"
+  status = 200
