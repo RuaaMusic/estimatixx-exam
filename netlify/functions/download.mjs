@@ -27,6 +27,11 @@ const FILES = {
     manual: { path: new URL("../../assets/psa-manual.pdf", import.meta.url), name: "Estimatixx_Patient_Safety_Associate_Training_Manual.pdf" },
     workbook: { path: new URL("../../assets/psa-workbook.pdf", import.meta.url), name: "Estimatixx_Patient_Safety_Associate_Student_Workbook.pdf" },
   },
+  cts: {
+    manual: { path: new URL("../../assets/cts-manual.pdf", import.meta.url), name: "Estimatixx_Contents_Specialist_Training_Manual.pdf" },
+    workbook: { path: new URL("../../assets/cts-workbook.pdf", import.meta.url), name: "Estimatixx_Contents_Specialist_Student_Workbook.pdf" },
+    guide: { path: new URL("../../assets/cts-guide.pdf", import.meta.url), name: "Estimatixx_Contents_Specialist_Business_Start-Up_Guide.pdf", requiresPass: true },
+  },
 };
 
 export default async (req) => {
