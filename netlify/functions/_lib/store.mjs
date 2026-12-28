@@ -12,7 +12,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 
-const COLLECTIONS = ["codes", "attempts", "certificates", "enrollments", "events", "meta", "affiliates"];
+const COLLECTIONS = ["codes", "attempts", "certificates", "enrollments", "events", "meta", "affiliates", "reps", "tickets"];
 
 let blobsStorePromise = null;
 
@@ -97,4 +97,16 @@ export async function nextCertificateNumber(courseId = "courier") {
   meta.certCounter = next;
   await writeCollection("meta", meta);
   return `EMC-${year}-${String(next).padStart(4, "0")}`;
+}
+
+// Allocate the next sales-activity ticket number, EST-YYYY-####
+// (Dec 28, 2026 — the rep portal). Its own counter in the same "meta"
+// document; numbers never repeat.
+export async function nextTicketNumber() {
+  const meta = await readCollection("meta");
+  const year = new Date().getFullYear();
+  const next = (meta.ticketCounter || 0) + 1;
+  meta.ticketCounter = next;
+  await writeCollection("meta", meta);
+  return `EST-${year}-${String(next).padStart(4, "0")}`;
 }
