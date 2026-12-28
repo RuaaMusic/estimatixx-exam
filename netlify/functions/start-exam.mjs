@@ -19,15 +19,23 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { publicQuestions, TOTAL_QUESTIONS, PASS_SCORE, psaPublicQuestions, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
+import { publicQuestions, TOTAL_QUESTIONS, PASS_SCORE, psaPublicQuestions, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsPublicQuestions, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
 import { courseOf } from "./_lib/courses.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
+const BANKED = ["psa", "cts"];
+const BANKED_EXAM = {
+  psa: { questions: psaPublicQuestions, total: PSA_TOTAL, pass: PSA_PASS, minutes: PSA_TIME_LIMIT_MINUTES },
+  cts: { questions: ctsPublicQuestions, total: CTS_TOTAL, pass: CTS_PASS, minutes: CTS_TIME_LIMIT_MINUTES },
+};
+
 export function retakeMessage(course) {
-  const isPsa = course && course.id === "psa";
-  const link = isPsa
-    ? process.env.STRIPE_PSA_RETAKE_LINK_URL || ""
-    : process.env.STRIPE_RETAKE_LINK_URL || "";
+  const link =
+    course && course.id === "psa"
+      ? process.env.STRIPE_PSA_RETAKE_LINK_URL || ""
+      : course && course.id === "cts"
+        ? process.env.STRIPE_CTS_RETAKE_LINK_URL || ""
+        : process.env.STRIPE_RETAKE_LINK_URL || "";
   return (
     "Your enrollment included 3 attempts at the final examination, and you have used them all. " +
     "Each additional attempt is a $15.00 retake fee" +
@@ -50,7 +58,7 @@ export default async (req) => {
     return json({ error: CODE_ERROR_MESSAGE }, 403);
   }
   const course = courseOf(record);
-  if (course.id === "psa" && body.attested !== true) {
+  if (BANKED.includes(course.id) && body.attested !== true) {
     return json(
       { error: "Please read the examination integrity attestation and confirm it before starting." },
       400,
@@ -73,27 +81,28 @@ export default async (req) => {
     return json({ error: retakeMessage(course), retakeRequired: true, attemptsUsed: attempts.length, attemptsAllowed: allowed }, 403);
   }
 
-  if (course.id === "psa") {
+  if (BANKED.includes(course.id)) {
+    const exam = BANKED_EXAM[course.id];
     const attemptNumber = attempts.length + 1;
     const startedAt = new Date().toISOString();
     // One live session per code: a fresh start replaces any stale one.
     const sessions = (await readCollection("examSessions")).filter((s) => s.code !== record.code);
     sessions.push({ code: record.code, attemptNumber, startedAt, attestedAt: startedAt });
     await writeCollection("examSessions", sessions);
-    await logEvent({ type: "exam_started", code: record.code, attemptNumber, course: "psa", attested: true });
+    await logEvent({ type: "exam_started", code: record.code, attemptNumber, course: course.id, attested: true });
     return json({
       ok: true,
-      course: "psa",
+      course: course.id,
       courseTitle: course.title,
       student: { name: record.name, email: record.email },
-      totalQuestions: PSA_TOTAL,
-      passScore: PSA_PASS,
-      timeLimitMinutes: PSA_TIME_LIMIT_MINUTES,
+      totalQuestions: exam.total,
+      passScore: exam.pass,
+      timeLimitMinutes: exam.minutes,
       startedAt,
       attemptsUsed: attempts.length,
       attemptsAllowed: allowed,
       attemptsRemaining: allowed - attempts.length,
-      questions: psaPublicQuestions(record.code, attemptNumber),
+      questions: exam.questions(record.code, attemptNumber),
     });
   }
 

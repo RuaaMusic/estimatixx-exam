@@ -27,7 +27,7 @@
 import { randomUUID } from "node:crypto";
 import { readCollection, writeCollection, nextCertificateNumber } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE, psaGrade, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
+import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE, psaGrade, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsGrade, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
 import { courseOf } from "./_lib/courses.mjs";
 import { logEvent, logEvents } from "./_lib/events.mjs";
 
@@ -50,7 +50,7 @@ export default async (req) => {
     );
   }
   const course = courseOf(record);
-  if (course.id === "psa") return submitPsa({ body, record, codes });
+  if (course.id === "psa" || course.id === "cts") return submitBanked({ body, record, codes, course });
   return submitCourier({ record, codes, answers });
 };
 
@@ -153,7 +153,11 @@ async function submitCourier({ record, codes, answers }) {
   });
 }
 
-async function submitPsa({ body, record, codes }) {
+async function submitBanked({ body, record, codes, course }) {
+  const GRADE = course.id === "cts" ? ctsGrade : psaGrade;
+  const TOTAL = course.id === "cts" ? CTS_TOTAL : PSA_TOTAL;
+  const PASS = course.id === "cts" ? CTS_PASS : PSA_PASS;
+  const LIMIT_MINUTES = course.id === "cts" ? CTS_TIME_LIMIT_MINUTES : PSA_TIME_LIMIT_MINUTES;
   const answers = body.answers;
   if (typeof answers !== "object" || Array.isArray(answers)) {
     return json({ error: "Name, email, access code and answers are all required." }, 400);
@@ -184,10 +188,10 @@ async function submitPsa({ body, record, codes }) {
     );
   }
   const elapsedMs = Date.now() - Date.parse(session.startedAt);
-  const limitMs = (PSA_TIME_LIMIT_MINUTES + PSA_GRACE_MINUTES) * 60 * 1000;
+  const limitMs = (LIMIT_MINUTES + PSA_GRACE_MINUTES) * 60 * 1000;
   if (!(elapsedMs >= 0) || elapsedMs > limitMs) {
     await writeCollection("examSessions", sessions.filter((s) => s !== session));
-    await logEvent({ type: "exam_time_expired", code: record.code, attemptNumber, course: "psa" });
+    await logEvent({ type: "exam_time_expired", code: record.code, attemptNumber, course: course.id });
     return json(
       {
         error:
@@ -198,33 +202,33 @@ async function submitPsa({ body, record, codes }) {
     );
   }
 
-  const { score, weakestModules } = psaGrade(record.code, attemptNumber, answers);
-  const passed = score >= PSA_PASS;
+  const { score, weakestModules } = GRADE(record.code, attemptNumber, answers);
+  const passed = score >= PASS;
   const attempt = {
     id: randomUUID(),
     code: record.code,
-    course: "psa",
+    course: course.id,
     name: record.name,
     email: record.email,
     answers,
     score,
-    total: PSA_TOTAL,
+    total: TOTAL,
     passed,
     certificateNumber: null,
     timestamp: new Date().toISOString(),
   };
 
   if (passed) {
-    attempt.certificateNumber = await nextCertificateNumber("psa");
+    attempt.certificateNumber = await nextCertificateNumber(course.id);
     const certificates = await readCollection("certificates");
     certificates.push({
       number: attempt.certificateNumber,
       name: record.name,
       email: record.email,
       code: record.code,
-      course: "psa",
+      course: course.id,
       score,
-      total: PSA_TOTAL,
+      total: TOTAL,
       attemptId: attempt.id,
       issuedAt: attempt.timestamp,
     });
@@ -241,8 +245,8 @@ async function submitPsa({ body, record, codes }) {
   await writeCollection("examSessions", sessions.filter((s) => s !== session));
 
   await logEvents([
-    { type: "attempt_submitted", code: record.code, course: "psa", score, total: PSA_TOTAL, passed },
-    passed ? { type: "course_passed", code: record.code, course: "psa", unlocks: ["certificate"] } : null,
+    { type: "attempt_submitted", code: record.code, course: course.id, score, total: TOTAL, passed },
+    passed ? { type: "course_passed", code: record.code, course: course.id, unlocks: course.id === "cts" ? ["certificate", "guide"] : ["certificate"] } : null,
     passed
       ? { type: "certificate_issued", code: record.code, certificateNumber: attempt.certificateNumber }
       : null,
@@ -253,10 +257,10 @@ async function submitPsa({ body, record, codes }) {
   const weakNames = weakestModules.map((m) => `Module ${m.module} — ${m.moduleName}`);
   return json({
     ok: true,
-    course: "psa",
+    course: course.id,
     score,
-    total: PSA_TOTAL,
-    passScore: PSA_PASS,
+    total: TOTAL,
+    passScore: PASS,
     passed,
     attemptsUsed: usedNow,
     attemptsAllowed: allowed,
@@ -278,7 +282,7 @@ async function submitPsa({ body, record, codes }) {
           name: record.name,
           date: attempt.timestamp.slice(0, 10),
           score,
-          total: PSA_TOTAL,
+          total: TOTAL,
         }
       : null,
   });

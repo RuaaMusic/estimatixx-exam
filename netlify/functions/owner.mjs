@@ -51,7 +51,7 @@ export default async (req) => {
     // Course choice (Dec 26, 2026): "psa" issues a Patient Safety
     // Associate code (PSA- prefix); anything else is the courier
     // course, exactly as before.
-    const course = body.course === "psa" ? COURSES.psa : COURSES.courier;
+    const course = COURSES[body.course] || COURSES.courier;
     // Optional affiliate/referral code (Dec 26, 2026): a phone
     // enrollment can carry the flag too. Unknown or self-referral
     // codes are ignored — issuing the student's code never waits on

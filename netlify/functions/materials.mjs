@@ -53,6 +53,7 @@ export default async (req) => {
     ok: true,
     course: course.id,
     courseTitle: course.title,
+    program: record.program || null,
     student: { name: record.name, email: record.email, code: record.code },
     passed,
     attemptsUsed: mine.length,
@@ -61,9 +62,10 @@ export default async (req) => {
     downloads: {
       manual: `/api/download?file=manual&${q}`,
       workbook: `/api/download?file=workbook&${q}`,
-      // The Business Guide is a courier-course completion release;
-      // the PSA course has none (its release is the certificate).
-      guide: course.id === "courier" && passed ? `/api/download?file=guide&${q}` : null,
+      // The Business Guide is a completion release for the courier
+      // course and for CTS (its Business Start-Up Guide); the PSA
+      // course has none (its release is the certificate).
+      guide: (course.id === "courier" || course.id === "cts") && passed ? `/api/download?file=guide&${q}` : null,
     },
     certificate: passed
       ? {

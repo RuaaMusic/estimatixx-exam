@@ -23,6 +23,8 @@ import { logEvent } from "./_lib/events.mjs";
 const COURSE_BY_AMOUNT = {
   [COURSES.courier.priceCents]: COURSES.courier,
   [COURSES.psa.priceCents]: COURSES.psa,
+  [COURSES.cts.priceCents]: COURSES.cts,
+  [COURSES.cts.fullPriceCents]: COURSES.cts,
 };
 
 const INACTIVE = {
@@ -75,15 +77,27 @@ export default async (req) => {
   // Patient Safety Associate) issues an enrollment, in that course.
   const course = COURSE_BY_AMOUNT[session.amount_total];
   if (!course || session.currency !== "usd") {
-    return json({ error: "That payment is not the $75.00 course enrollment, so no access code was issued. If you paid for a course, call 1-800-641-0027 and we will sort it out." }, 422);
+    return json({ error: "That payment is not a course enrollment, so no access code was issued. If you paid for a course, call 1-800-641-0027 and we will sort it out." }, 422);
   }
 
   // The Stripe checkout custom field ("Affiliate code (if someone
   // referred you)" — a Dashboard step, go-live package Step 1c)
   // arrives on the session itself; it counts as the offered code
   // when the redirect call did not carry one.
-  const checkoutField = (session.custom_fields || []).find((f) => f.key === "affiliate_code");
-  const offeredReferral = referralCode || (checkoutField && checkoutField.text_value) || undefined;
+  // Matched by key OR label (Dec 28, 2026): the Stripe Dashboard
+  // does not expose an editable key for Payment Link custom fields
+  // (it generates one from the label), while API-created links carry
+  // the key directly. The value is read in both shapes Stripe has
+  // used: text.value (current API) and text_value (older shape).
+  const checkoutField = (session.custom_fields || []).find(
+    (f) =>
+      f.key === "affiliate_code" ||
+      String(f.label?.custom || "").toLowerCase().includes("affiliate"),
+  );
+  const offeredReferral =
+    referralCode ||
+    (checkoutField && (checkoutField.text?.value || checkoutField.text_value)) ||
+    undefined;
 
   const name = normalizeName(session.customer_details?.name || session.metadata?.student_name || "");
   const email = normalizeEmail(session.customer_details?.email || session.customer_email || "");
@@ -97,6 +111,9 @@ export default async (req) => {
   const record = {
     code,
     course: course.id,
+    ...(course.id === "cts"
+      ? { program: session.amount_total === COURSES.cts.fullPriceCents ? "full" : "online" }
+      : {}),
     name,
     email,
     status: "active",
@@ -139,7 +156,7 @@ function success(record) {
   return json({
     ok: true,
     stripeActive: true,
-    course: record.course === "psa" ? "psa" : "courier",
+    course: record.course || "courier",
     code: record.code,
     name: record.name,
     email: record.email,

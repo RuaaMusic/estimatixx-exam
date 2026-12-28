@@ -15,6 +15,10 @@ export default async () => {
   const retakeLink = process.env.STRIPE_RETAKE_LINK_URL || "";
   const psaPaymentLink = process.env.STRIPE_PSA_PAYMENT_LINK_URL || "";
   const psaRetakeLink = process.env.STRIPE_PSA_RETAKE_LINK_URL || "";
+  const ctsPaymentLink = process.env.STRIPE_CTS_PAYMENT_LINK_URL || "";
+  const ctsFullLink = process.env.STRIPE_CTS_FULL_LINK_URL || "";
+  const ctsUpgradeLink = process.env.STRIPE_CTS_UPGRADE_LINK_URL || "";
+  const ctsRetakeLink = process.env.STRIPE_CTS_RETAKE_LINK_URL || "";
   return json({
     stripeActive: Boolean(paymentLink),
     paymentLinkUrl: paymentLink || null,
@@ -34,6 +38,15 @@ export default async () => {
         paymentLinkUrl: psaPaymentLink || null,
         retakeLinkUrl: psaRetakeLink || null,
         priceUsd: 95,
+      },
+      cts: {
+        stripeActive: Boolean(ctsPaymentLink),
+        paymentLinkUrl: ctsPaymentLink || null,
+        fullLinkUrl: ctsFullLink || null,
+        upgradeLinkUrl: ctsUpgradeLink || null,
+        retakeLinkUrl: ctsRetakeLink || null,
+        priceUsd: 295,
+        fullPriceUsd: 350,
       },
     },
   });
