@@ -1,0 +1,1602 @@
+[
+ {
+  "id": 0,
+  "module": 1,
+  "moduleName": "The Role of the Contents Specialist",
+  "kind": "R",
+  "form": "final",
+  "question": "The final exam passing score for CTS is:",
+  "options": [
+   "70%",
+   "75%",
+   "80%",
+   "90%"
+  ],
+  "correct_letter": "C",
+  "correct_text": "80%"
+ },
+ {
+  "id": 1,
+  "module": 1,
+  "moduleName": "The Role of the Contents Specialist",
+  "kind": "R",
+  "form": "final",
+  "question": "The Contents Specialist's primary product is:",
+  "options": [
+   "A complete, defensible file an adjuster can settle from",
+   "A low estimate",
+   "A fast phone call",
+   "A cleaning contract"
+  ],
+  "correct_letter": "A",
+  "correct_text": "A complete, defensible file an adjuster can settle from"
+ },
+ {
+  "id": 2,
+  "module": 2,
+  "moduleName": "Policy Basics for Contents",
+  "kind": "R",
+  "form": "final",
+  "question": "The deductible applies:",
+  "options": [
+   "Per item",
+   "Per room",
+   "Per occurrence",
+   "Per category"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Per occurrence"
+ },
+ {
+  "id": 3,
+  "module": 2,
+  "moduleName": "Policy Basics for Contents",
+  "kind": "R",
+  "form": "final",
+  "question": "Which is a commonly special-limited category?",
+  "options": [
+   "Sofas",
+   "Jewelry",
+   "Lamps",
+   "Books"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Jewelry"
+ },
+ {
+  "id": 4,
+  "module": 3,
+  "moduleName": "The Assignment Workflow (SOP-2026-02)",
+  "kind": "R",
+  "form": "final",
+  "question": "The governing Estimatixx workflow document for contents is:",
+  "options": [
+   "SOP-2026-02",
+   "The sales kit",
+   "The affiliate register",
+   "The workbook"
+  ],
+  "correct_letter": "A",
+  "correct_text": "SOP-2026-02"
+ },
+ {
+  "id": 5,
+  "module": 4,
+  "moduleName": "Walking the Scope: The Field Inspection",
+  "kind": "R",
+  "form": "final",
+  "question": "The visible boundary of a loss (waterline, soot pattern) is documented:",
+  "options": [
+   "From memory after the visit",
+   "Photographed, with a tape or reference object in frame for scale",
+   "Only if the insured asks",
+   "Only on fire losses"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Photographed, with a tape or reference object in frame for scale"
+ },
+ {
+  "id": 6,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "R",
+  "form": "final",
+  "question": "Photo log discipline means:",
+  "options": [
+   "Photos are sorted at the office by timestamp",
+   "Photo numbers are noted against inventory lines live, as each set is taken",
+   "One photo per room is enough",
+   "The insured keeps the only copies"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Photo numbers are noted against inventory lines live, as each set is taken"
+ },
+ {
+  "id": 7,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "R",
+  "form": "final",
+  "question": "Under the bloodborne pathogens standard, all blood and body fluids are treated as:",
+  "options": [
+   "Harmless",
+   "Infectious",
+   "The insured's problem",
+   "Cleanable without PPE"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Infectious"
+ },
+ {
+  "id": 8,
+  "module": 7,
+  "moduleName": "The Contents Inventory Computation Form",
+  "kind": "R",
+  "form": "final",
+  "question": "The inventory computation form requires one line per:",
+  "options": [
+   "Room",
+   "Item or uniform group",
+   "Photo",
+   "Day"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Item or uniform group"
+ },
+ {
+  "id": 9,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "R",
+  "form": "final",
+  "question": "Which document presents item, replacement cost, depreciation, and ACV in finished form?",
+  "options": [
+   "The assignment sheet",
+   "The Priced Contents Estimate",
+   "The photo log",
+   "The deductible worksheet"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The Priced Contents Estimate"
+ },
+ {
+  "id": 10,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "R",
+  "form": "final",
+  "question": "LKQ stands for:",
+  "options": [
+   "Lowest Known Quote",
+   "Like Kind and Quality",
+   "Listed Kit Quantity",
+   "Loss Knowledge Quotient"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Like Kind and Quality"
+ },
+ {
+  "id": 11,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "R",
+  "form": "final",
+  "question": "Recoverable depreciation is explained to the insured in terms of:",
+  "options": [
+   "Legal statutes",
+   "What they must do, and by when",
+   "The carrier's profits",
+   "Nothing \u2014 it is not discussed"
+  ],
+  "correct_letter": "B",
+  "correct_text": "What they must do, and by when"
+ },
+ {
+  "id": 12,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "R",
+  "form": "final",
+  "question": "Useful-life figures by category are found in:",
+  "options": [
+   "The Depreciation Reference Sheet",
+   "The policy declarations",
+   "The exam bank",
+   "The sales deck"
+  ],
+  "correct_letter": "A",
+  "correct_text": "The Depreciation Reference Sheet"
+ },
+ {
+  "id": 13,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "R",
+  "form": "final",
+  "question": "Depreciation is fundamentally based on:",
+  "options": [
+   "The insured's income",
+   "Age relative to useful life, adjusted for condition",
+   "The adjuster's preference",
+   "Original retail store"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Age relative to useful life, adjusted for condition"
+ },
+ {
+  "id": 14,
+  "module": 10,
+  "moduleName": "Pack-Out and Disposition Documentation",
+  "kind": "R",
+  "form": "final",
+  "question": "The pack-out inventory functions as:",
+  "options": [
+   "A moving checklist only",
+   "The chain of custody \u2014 what went, in what condition, in which box",
+   "The vendor's invoice",
+   "A marketing document"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The chain of custody \u2014 what went, in what condition, in which box"
+ },
+ {
+  "id": 15,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "R",
+  "form": "final",
+  "question": "A determination in the Field Inspection Report must be written as:",
+  "options": [
+   "A one-word conclusion",
+   "Observation, finding, basis, recommendation",
+   "The insured's opinion",
+   "A price only"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Observation, finding, basis, recommendation"
+ },
+ {
+  "id": 16,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "R",
+  "form": "final",
+  "question": "When restoration cost meets or exceeds an item's value, the recommendation is:",
+  "options": [
+   "Restore anyway",
+   "Replacement, with both figures shown in the report",
+   "Storage",
+   "Partial cleaning"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Replacement, with both figures shown in the report"
+ },
+ {
+  "id": 17,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "R",
+  "form": "final",
+  "question": "An item whose cleaning cost meets or exceeds its value is priced as:",
+  "options": [
+   "New",
+   "A total loss",
+   "Salvage only",
+   "Excluded"
+  ],
+  "correct_letter": "B",
+  "correct_text": "A total loss"
+ },
+ {
+  "id": 18,
+  "module": 13,
+  "moduleName": "Theft and Fire Losses",
+  "kind": "R",
+  "form": "final",
+  "question": "A police report reference belongs in the file for which loss type?",
+  "options": [
+   "Water",
+   "Fire",
+   "Theft",
+   "Wind"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Theft"
+ },
+ {
+  "id": 19,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "R",
+  "form": "final",
+  "question": "Fraud concerns are raised:",
+  "options": [
+   "By accusing the insured",
+   "Through the file to the adjuster",
+   "On social media",
+   "By refusing the assignment silently"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Through the file to the adjuster"
+ },
+ {
+  "id": 20,
+  "module": 15,
+  "moduleName": "File Completion and QA",
+  "kind": "R",
+  "form": "final",
+  "question": "The QA self-check before submission verifies:",
+  "options": [
+   "Every line priced and sourced, depreciation per the reference sheet, totals footed, special limits flagged",
+   "That the report is short",
+   "That the insured is happy",
+   "That photos are deleted from the phone"
+  ],
+  "correct_letter": "A",
+  "correct_text": "Every line priced and sourced, depreciation per the reference sheet, totals footed, special limits flagged"
+ },
+ {
+  "id": 21,
+  "module": 16,
+  "moduleName": "The Career Path: Your Own Independent Contents Adjusting Service",
+  "kind": "R",
+  "form": "final",
+  "question": "Honest marketing for your own adjusting service means:",
+  "options": [
+   "Promising typical incomes",
+   "Stating only credentials, clients, and experience you actually hold",
+   "Using any carrier's logo",
+   "Guaranteeing assignment volume"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stating only credentials, clients, and experience you actually hold"
+ },
+ {
+  "id": 22,
+  "module": 2,
+  "moduleName": "Policy Basics for Contents",
+  "kind": "S",
+  "form": "final",
+  "question": "An insured on an ACV-only policy expects a check for full replacement cost. You:",
+  "options": [
+   "Promise it",
+   "Explain in plain words what ACV settlement means, document the loss fully, and refer coverage questions to the adjuster",
+   "Change the policy interpretation yourself",
+   "Price everything as new without depreciation"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Explain in plain words what ACV settlement means, document the loss fully, and refer coverage questions to the adjuster"
+ },
+ {
+  "id": 23,
+  "module": 3,
+  "moduleName": "The Assignment Workflow (SOP-2026-02)",
+  "kind": "S",
+  "form": "final",
+  "question": "The assignment shows a loss date that the insured says is wrong by a week. You:",
+  "options": [
+   "Ignore it",
+   "Verify the correct date with the carrier/TPA and document the correction in the file before proceeding",
+   "Use whichever date prices higher",
+   "Refuse the assignment"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Verify the correct date with the carrier/TPA and document the correction in the file before proceeding"
+ },
+ {
+  "id": 24,
+  "module": 4,
+  "moduleName": "Walking the Scope: The Field Inspection",
+  "kind": "S",
+  "form": "final",
+  "question": "You arrive for the inspection and no one is home, though the appointment was confirmed. You:",
+  "options": [
+   "Enter through an unlocked door and scope alone",
+   "Document the attempt, contact the insured and the assigning party, and follow instructions \u2014 never enter a home unaccompanied unless the assignment expressly directs it",
+   "Leave and close the file",
+   "Scope the exterior only and price the interior from the listing photos"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the attempt, contact the insured and the assigning party, and follow instructions \u2014 never enter a home unaccompanied unless the assignment expressly directs it"
+ },
+ {
+  "id": 25,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "S",
+  "form": "final",
+  "question": "You arrive and the insured has already thrown away all the flood-damaged clothing. Best action?",
+  "options": [
+   "Price from memory",
+   "Document what remains, work from the insured's list and any records/photos, and note the disposal in the file",
+   "Refuse the file",
+   "Add a penalty"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document what remains, work from the insured's list and any records/photos, and note the disposal in the file"
+ },
+ {
+  "id": 26,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "S",
+  "form": "final",
+  "question": "In the living room you photograph a damaged armchair from across the room only. What's missing from the photo set?",
+  "options": [
+   "Nothing",
+   "The full set: context, item, label/model close-up, and damage close-up, logged against the inventory line",
+   "A selfie for scale",
+   "Video"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The full set: context, item, label/model close-up, and damage close-up, logged against the inventory line"
+ },
+ {
+  "id": 27,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "final",
+  "question": "A flooded basement has standing water around a running furnace and exposed wiring. You:",
+  "options": [
+   "Wade in carefully",
+   "Do not enter \u2014 document it as inaccessible from a safe position and flag it in the report",
+   "Ask the insured to enter instead",
+   "Skip the basement silently"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Do not enter \u2014 document it as inaccessible from a safe position and flag it in the report"
+ },
+ {
+  "id": 28,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "final",
+  "question": "While moving debris you feel a sharp puncture through your glove from hidden broken glass. First actions?",
+  "options": [
+   "Finish the room, then mention it",
+   "Stop, wash the wound, report the exposure the same day, and seek prompt medical evaluation",
+   "Put on a second glove over it",
+   "Say nothing \u2014 small cuts don't count"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Stop, wash the wound, report the exposure the same day, and seek prompt medical evaluation"
+ },
+ {
+  "id": 29,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "final",
+  "question": "After doffing PPE from a Category 3 loss, you get in the cab and eat lunch in your work clothes. The violations?",
+  "options": [
+   "None",
+   "Hands/forearms are washed immediately after doffing, no eating in the work zone or in contaminated clothing, and contaminated gear rides sealed \u2014 never loose in the cab",
+   "Only the lunch location",
+   "Only the clothing"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Hands/forearms are washed immediately after doffing, no eating in the work zone or in contaminated clothing, and contaminated gear rides sealed \u2014 never loose in the cab"
+ },
+ {
+  "id": 30,
+  "module": 7,
+  "moduleName": "The Contents Inventory Computation Form",
+  "kind": "S",
+  "form": "final",
+  "question": "Your inventory lists \"misc. kitchen items \u2014 $500.\" The problem?",
+  "options": [
+   "None",
+   "Unpriceable line \u2014 items must be identified individually or as uniform groups",
+   "Too cheap",
+   "Too detailed"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Unpriceable line \u2014 items must be identified individually or as uniform groups"
+ },
+ {
+  "id": 31,
+  "module": 7,
+  "moduleName": "The Contents Inventory Computation Form",
+  "kind": "S",
+  "form": "final",
+  "question": "A dining set has six identical chairs in the same condition. The correct form entry is:",
+  "options": [
+   "Six separate guessed lines",
+   "One line, quantity six, as a uniform group",
+   "One line, quantity one",
+   "Omit the chairs"
+  ],
+  "correct_letter": "B",
+  "correct_text": "One line, quantity six, as a uniform group"
+ },
+ {
+  "id": 32,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "S",
+  "form": "final",
+  "question": "An heirloom quilt has no retail equivalent. Pricing basis?",
+  "options": [
+   "Fabric cost",
+   "Comparables/expert sources with the basis noted",
+   "The insured's sentimental value",
+   "$25 flat"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Comparables/expert sources with the basis noted"
+ },
+ {
+  "id": 33,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "S",
+  "form": "final",
+  "question": "A discontinued item has no current equivalent anywhere you search. You:",
+  "options": [
+   "Price it at zero",
+   "Document your search, price from the best comparable evidence available, and note the basis on the line",
+   "Let the insured name the price",
+   "Remove the line"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document your search, price from the best comparable evidence available, and note the basis on the line"
+ },
+ {
+  "id": 34,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "S",
+  "form": "final",
+  "question": "A 2-year-old coat, 5-year life, good condition, replacement $150. Depreciation?",
+  "options": [
+   "20%",
+   "40%",
+   "60%",
+   "10%"
+  ],
+  "correct_letter": "B",
+  "correct_text": "40%"
+ },
+ {
+  "id": 35,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "S",
+  "form": "final",
+  "question": "A 4-year-old washing machine, 10-year life, good condition, replacement $800. ACV?",
+  "options": [
+   "$800",
+   "$320",
+   "$480",
+   "$0"
+  ],
+  "correct_letter": "C",
+  "correct_text": "$480"
+ },
+ {
+  "id": 36,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "S",
+  "form": "final",
+  "question": "A destroyed appliance is at the very end of its scheduled useful life. Its ACV is:",
+  "options": [
+   "Full replacement cost",
+   "Small, per the reference sheet's depreciation cap and the assignment's instructions \u2014 depreciation follows the schedule, not sympathy",
+   "Whatever the insured requests",
+   "Always exactly zero in every case"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Small, per the reference sheet's depreciation cap and the assignment's instructions \u2014 depreciation follows the schedule, not sympathy"
+ },
+ {
+  "id": 37,
+  "module": 10,
+  "moduleName": "Pack-Out and Disposition Documentation",
+  "kind": "S",
+  "form": "final",
+  "question": "A returned pack-out box arrives with a lamp broken in transit. You:",
+  "options": [
+   "Say nothing",
+   "Document the damage against the chain-of-custody record and report it through the file",
+   "Bill the insured",
+   "Discard the lamp"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the damage against the chain-of-custody record and report it through the file"
+ },
+ {
+  "id": 38,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "final",
+  "question": "A child's smoke-damaged stuffed animals: cleaning quoted at more than replacement. You:",
+  "options": [
+   "Clean them",
+   "Price as loss, note the basis; the insured decides what to replace",
+   "Exclude as low value",
+   "Wash them yourself"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Price as loss, note the basis; the insured decides what to replace"
+ },
+ {
+  "id": 39,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "final",
+  "question": "A water-exposed power tool might work but has not been tested, and safety is in question. Determination?",
+  "options": [
+   "Restorable",
+   "Replace",
+   "Refer to Vendor/Further Evaluation \u2014 document the condition and the reason; do not guess",
+   "Total Loss without comment"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Refer to Vendor/Further Evaluation \u2014 document the condition and the reason; do not guess"
+ },
+ {
+  "id": 40,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "final",
+  "question": "The cleaning vendor reports a referred rug could not be cleaned. You:",
+  "options": [
+   "Leave the original determination",
+   "Revise the determination in your report with the vendor's result as its basis",
+   "Bill the cleaning anyway",
+   "Tell the insured to call the vendor"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Revise the determination in your report with the vendor's result as its basis"
+ },
+ {
+  "id": 41,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "final",
+  "question": "Your report states only \"replace \u2014 kitchen cabinet\" with nothing else. The defect?",
+  "options": [
+   "None",
+   "A determination without observation, finding, and basis is an opinion; the report must carry all four beats",
+   "Too formal",
+   "Wrong form color"
+  ],
+  "correct_letter": "B",
+  "correct_text": "A determination without observation, finding, and basis is an opinion; the report must carry all four beats"
+ },
+ {
+  "id": 42,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "S",
+  "form": "final",
+  "question": "A silverware set is claimed; the policy has a special limit for silverware theft. You:",
+  "options": [
+   "Ignore limits",
+   "Document fully and flag the special-limit category for the adjuster",
+   "Price at the limit yourself",
+   "Remove the line"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document fully and flag the special-limit category for the adjuster"
+ },
+ {
+  "id": 43,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "S",
+  "form": "final",
+  "question": "A ring claimed at $6,000 has no receipt, appraisal, or photo. You:",
+  "options": [
+   "Price at $6,000",
+   "Document the claim, request any supporting records, flag the special-limit category for the adjuster",
+   "Deny the line",
+   "Price at $100"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the claim, request any supporting records, flag the special-limit category for the adjuster"
+ },
+ {
+  "id": 44,
+  "module": 13,
+  "moduleName": "Theft and Fire Losses",
+  "kind": "S",
+  "form": "final",
+  "question": "In a fire loss, the burn room is the kitchen, but soot coats the adjoining dining room. You:",
+  "options": [
+   "Inventory only the kitchen",
+   "Inventory the full affected area, noting soot as a condition",
+   "Skip undamaged-looking rooms",
+   "Price everything as total loss"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Inventory the full affected area, noting soot as a condition"
+ },
+ {
+  "id": 45,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "final",
+  "question": "After a theft, the insured's list includes 40 designer handbags in a one-bedroom apartment. You:",
+  "options": [
+   "Price all 40 as listed",
+   "Document the claim, request supporting records, and flag the inconsistency through the file",
+   "Accuse the insured of fraud",
+   "Price 4"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the claim, request supporting records, and flag the inconsistency through the file"
+ },
+ {
+  "id": 46,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "final",
+  "question": "The insured's brother, a contractor, offers to \"help you price\" his sister's items higher. You:",
+  "options": [
+   "Accept help",
+   "Decline; pricing follows LKQ and sources, documented in the file",
+   "Let him price large items",
+   "Leave"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Decline; pricing follows LKQ and sources, documented in the file"
+ },
+ {
+  "id": 47,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "final",
+  "question": "A vendor offers you $50 to steer pack-out work their way. You:",
+  "options": [
+   "Accept quietly",
+   "Decline and document per ethics rules",
+   "Accept if the insured agrees",
+   "Ask for $100"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Decline and document per ethics rules"
+ },
+ {
+  "id": 48,
+  "module": 15,
+  "moduleName": "File Completion and QA",
+  "kind": "S",
+  "form": "final",
+  "question": "The adjuster asks for your file before pricing is finished. You:",
+  "options": [
+   "Send partial without noting it",
+   "Communicate status, send when complete or clearly mark what is outstanding",
+   "Refuse",
+   "Invent the remaining prices"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Communicate status, send when complete or clearly mark what is outstanding"
+ },
+ {
+  "id": 49,
+  "module": 15,
+  "moduleName": "File Completion and QA",
+  "kind": "S",
+  "form": "final",
+  "question": "Two days after submitting a file, the adjuster asks for one photo your set missed. You:",
+  "options": [
+   "Refuse \u2014 the file is closed",
+   "Respond promptly, supply or schedule what's needed, and note the supplement in the file",
+   "Charge a second full inspection automatically",
+   "Send a photo of a different item"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Respond promptly, supply or schedule what's needed, and note the supplement in the file"
+ },
+ {
+  "id": 50,
+  "module": 1,
+  "moduleName": "The Role of the Contents Specialist",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Estimatixx's scope for contents stops before:",
+  "options": [
+   "Photography",
+   "Pricing",
+   "Vendor cleaning and repair work",
+   "File submission"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Vendor cleaning and repair work"
+ },
+ {
+  "id": 51,
+  "module": 2,
+  "moduleName": "Policy Basics for Contents",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Personal property in a homeowners policy is covered under:",
+  "options": [
+   "Coverage A",
+   "Coverage B",
+   "Coverage C",
+   "Coverage D"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Coverage C"
+ },
+ {
+  "id": 52,
+  "module": 2,
+  "moduleName": "Policy Basics for Contents",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Scheduled property is:",
+  "options": [
+   "Any item on the inventory",
+   "High-value property listed separately in the policy for agreed value",
+   "Property in storage",
+   "Property the insured likes most"
+  ],
+  "correct_letter": "B",
+  "correct_text": "High-value property listed separately in the policy for agreed value"
+ },
+ {
+  "id": 53,
+  "module": 3,
+  "moduleName": "The Assignment Workflow (SOP-2026-02)",
+  "kind": "R",
+  "form": "alternate",
+  "question": "On receiving an assignment, the specialist's first steps are to:",
+  "options": [
+   "Verify claim details and make first contact within the SOP window",
+   "Drive to the property immediately",
+   "Set the settlement amount",
+   "Order a dumpster"
+  ],
+  "correct_letter": "A",
+  "correct_text": "Verify claim details and make first contact within the SOP window"
+ },
+ {
+  "id": 54,
+  "module": 4,
+  "moduleName": "Walking the Scope: The Field Inspection",
+  "kind": "R",
+  "form": "alternate",
+  "question": "The house walk pattern for scoping is:",
+  "options": [
+   "Wherever the insured points",
+   "Floor by floor, room by room, the same direction every time, finishing one room before the next",
+   "Largest items first",
+   "Only the room named in the assignment"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Floor by floor, room by room, the same direction every time, finishing one room before the next"
+ },
+ {
+  "id": 55,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "R",
+  "form": "alternate",
+  "question": "The governing rule of live field documentation is:",
+  "options": [
+   "Write it up at the office",
+   "If it is not captured on site, it does not exist \u2014 documentation is written live, in the room",
+   "Photos alone are enough",
+   "The insured's list replaces the inventory"
+  ],
+  "correct_letter": "B",
+  "correct_text": "If it is not captured on site, it does not exist \u2014 documentation is written live, in the room"
+ },
+ {
+  "id": 56,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Sewage backup water is classified as:",
+  "options": [
+   "Category 1",
+   "Category 2",
+   "Category 3 \u2014 grossly contaminated",
+   "Unclassified"
+  ],
+  "correct_letter": "C",
+  "correct_text": "Category 3 \u2014 grossly contaminated"
+ },
+ {
+  "id": 57,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Stop-work authority means:",
+  "options": [
+   "Only supervisors may stop work",
+   "Any representative may stop and withdraw from an unsafe condition and report it",
+   "Work stops only at lunch",
+   "The carrier decides on site"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Any representative may stop and withdraw from an unsafe condition and report it"
+ },
+ {
+  "id": 58,
+  "module": 7,
+  "moduleName": "The Contents Inventory Computation Form",
+  "kind": "R",
+  "form": "alternate",
+  "question": "On the computation form, room subtotals are:",
+  "options": [
+   "Optional",
+   "Carried to the summary and checked before the file moves",
+   "Estimated at the end",
+   "The adjuster's job"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Carried to the summary and checked before the file moves"
+ },
+ {
+  "id": 59,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Antiques should be priced from:",
+  "options": [
+   "Original purchase price",
+   "Comparables and expert sources",
+   "The insured's estimate",
+   "The nearest retail item"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Comparables and expert sources"
+ },
+ {
+  "id": 60,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "R",
+  "form": "alternate",
+  "question": "A pricing source for every priced line should be:",
+  "options": [
+   "Memorized",
+   "Saved in the file",
+   "Phoned in",
+   "Skipped for small items"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Saved in the file"
+ },
+ {
+  "id": 61,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "R",
+  "form": "alternate",
+  "question": "ACV equals:",
+  "options": [
+   "Replacement cost plus depreciation",
+   "Replacement cost minus depreciation",
+   "Original purchase price",
+   "Market resale value"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Replacement cost minus depreciation"
+ },
+ {
+  "id": 62,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "R",
+  "form": "alternate",
+  "question": "On an RCV policy, depreciation is recoverable when the insured:",
+  "options": [
+   "Requests it",
+   "Actually replaces the item and documents it within the policy deadline",
+   "Pays a second deductible",
+   "Appeals to the state"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Actually replaces the item and documents it within the policy deadline"
+ },
+ {
+  "id": 63,
+  "module": 10,
+  "moduleName": "Pack-Out and Disposition Documentation",
+  "kind": "R",
+  "form": "alternate",
+  "question": "\"Pack-out\" means:",
+  "options": [
+   "Discarding damaged goods",
+   "Removing and transporting contents off-site, tracked by inventory",
+   "Packing the insured's suitcase",
+   "Closing the file"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Removing and transporting contents off-site, tracked by inventory"
+ },
+ {
+  "id": 64,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "R",
+  "form": "alternate",
+  "question": "The four determinations for a damaged item are:",
+  "options": [
+   "Keep, toss, store, sell",
+   "Restorable, Replace, Total Loss, Refer to Vendor/Further Evaluation",
+   "New, used, broken, missing",
+   "Clean, dirty, wet, dry"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Restorable, Replace, Total Loss, Refer to Vendor/Further Evaluation"
+ },
+ {
+  "id": 65,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Porous contents exposed to sewage-contaminated water are generally:",
+  "options": [
+   "Restorable",
+   "Recommended for replacement",
+   "Stored",
+   "Ignored"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Recommended for replacement"
+ },
+ {
+  "id": 66,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Salvage belongs to:",
+  "options": [
+   "The specialist",
+   "Whomever the carrier directs",
+   "The vendor",
+   "The first finder"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Whomever the carrier directs"
+ },
+ {
+  "id": 67,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Salvage is handled:",
+  "options": [
+   "However the specialist prefers",
+   "Only as the carrier directs",
+   "By selling it locally",
+   "By the first vendor on site"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Only as the carrier directs"
+ },
+ {
+  "id": 68,
+  "module": 13,
+  "moduleName": "Theft and Fire Losses",
+  "kind": "R",
+  "form": "alternate",
+  "question": "In a fire loss, the inventory must cover:",
+  "options": [
+   "Only the burn room",
+   "The whole affected area \u2014 smoke, heat, and water reach beyond the burn room",
+   "Only items with visible charring",
+   "Only the first floor"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The whole affected area \u2014 smoke, heat, and water reach beyond the burn room"
+ },
+ {
+  "id": 69,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Claim file material, including photos of the home, is:",
+  "options": [
+   "Shareable with family",
+   "Confidential",
+   "Public record",
+   "Marketing material"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Confidential"
+ },
+ {
+  "id": 70,
+  "module": 16,
+  "moduleName": "The Career Path: Your Own Independent Contents Adjusting Service",
+  "kind": "R",
+  "form": "alternate",
+  "question": "Adjuster licensing requirements for independent work:",
+  "options": [
+   "Are identical in every state",
+   "Vary by state \u2014 verify your own state's rules before soliciting carriers",
+   "Do not exist anywhere",
+   "Are set by Estimatixx"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Vary by state \u2014 verify your own state's rules before soliciting carriers"
+ },
+ {
+  "id": 71,
+  "module": 16,
+  "moduleName": "The Career Path: Your Own Independent Contents Adjusting Service",
+  "kind": "R",
+  "form": "alternate",
+  "question": "The three buyer audiences for an independent contents adjusting service are:",
+  "options": [
+   "Homeowners, renters, and landlords",
+   "Carriers, TPAs, and mitigation/restoration companies",
+   "Banks, realtors, and movers",
+   "Courts, police, and fire departments"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Carriers, TPAs, and mitigation/restoration companies"
+ },
+ {
+  "id": 72,
+  "module": 3,
+  "moduleName": "The Assignment Workflow (SOP-2026-02)",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The assignment is your first fire loss and you are unsure about smoke-damage disposition on electronics. You:",
+  "options": [
+   "Guess",
+   "Consult the SOP/facilitator and document conservatively before pricing",
+   "Price all as total loss",
+   "Price all as cleanable"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Consult the SOP/facilitator and document conservatively before pricing"
+ },
+ {
+  "id": 73,
+  "module": 4,
+  "moduleName": "Walking the Scope: The Field Inspection",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your scope covered every room named in the assignment, but you never opened the hall closet or the under-stair storage. The risk?",
+  "options": [
+   "None",
+   "The missed-places list exists because unscoped storage areas are where reopened files are born",
+   "Closets are the carrier's job",
+   "Storage areas hold no contents"
+  ],
+  "correct_letter": "B",
+  "correct_text": "The missed-places list exists because unscoped storage areas are where reopened files are born"
+ },
+ {
+  "id": 74,
+  "module": 4,
+  "moduleName": "Walking the Scope: The Field Inspection",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Mid-inventory you find a room you already finished has a closet you missed. You:",
+  "options": [
+   "Ignore it",
+   "Return, inventory it, and note the addition in sequence",
+   "Add items from memory later",
+   "Bill a second visit without noting why"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Return, inventory it, and note the addition in sequence"
+ },
+ {
+  "id": 75,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You finish the kitchen and move to the bedroom, planning to write up the kitchen lines tonight from your photos. The violation?",
+  "options": [
+   "None",
+   "Documentation is written live, in the room \u2014 reconstruction from memory and photos is exactly what the standard forbids",
+   "You should have skipped the bedroom",
+   "Photos must be printed first"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Documentation is written live, in the room \u2014 reconstruction from memory and photos is exactly what the standard forbids"
+ },
+ {
+  "id": 76,
+  "module": 5,
+  "moduleName": "Live Field Documentation and Inventory",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A serial plate is half-corroded and only some characters are legible. You:",
+  "options": [
+   "Record the full number from a similar model online",
+   "Record exactly the legible characters, photograph the plate, and note the limitation",
+   "Skip the serial",
+   "Ask the insured to guess the rest"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Record exactly the legible characters, photograph the plate, and note the limitation"
+ },
+ {
+  "id": 77,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You arrive at a sewage loss and your vehicle has gloves and coveralls but no respirator and no rubber boots. You:",
+  "options": [
+   "Enter quickly and work fast",
+   "Do not enter \u2014 document from the threshold, flag the area and the reason in the report",
+   "Borrow the insured's boots",
+   "Skip the loss entirely without documenting"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Do not enter \u2014 document from the threshold, flag the area and the reason in the report"
+ },
+ {
+  "id": 78,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A storage room shows heavy mold growth across two walls. Your move?",
+  "options": [
+   "Scrape a sample for the file",
+   "Do not disturb it \u2014 document from a safe position, limit access, and flag it for the carrier/TPA",
+   "Spray it with bleach",
+   "Move the contents out through it quickly"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Do not disturb it \u2014 document from a safe position, limit access, and flag it for the carrier/TPA"
+ },
+ {
+  "id": 79,
+  "module": 6,
+  "moduleName": "Field Safety, PPE, and Hazardous Conditions",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Clean supply-line water has stood in a basement for five days before your visit. Your posture?",
+  "options": [
+   "Still Category 1 \u2014 it started clean",
+   "Water degrades with time and contact \u2014 treat it with elevated caution and PPE per its current condition",
+   "Drain it yourself first",
+   "No PPE is needed for water"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Water degrades with time and contact \u2014 treat it with elevated caution and PPE per its current condition"
+ },
+ {
+  "id": 80,
+  "module": 7,
+  "moduleName": "The Contents Inventory Computation Form",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Your totals on the computation form don't foot by $37. You:",
+  "options": [
+   "Adjust a line",
+   "Recheck the arithmetic until it foots; never plug a figure",
+   "Submit anyway",
+   "Round the total"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Recheck the arithmetic until it foots; never plug a figure"
+ },
+ {
+  "id": 81,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A laptop line shows replacement $900; the same model is discontinued and its closest current equivalent is $850 with better specs. You:",
+  "options": [
+   "Price $900",
+   "Price the documented equivalent and note the substitution",
+   "Price $1,200",
+   "Omit the line"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Price the documented equivalent and note the substitution"
+ },
+ {
+  "id": 82,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The insured insists their no-name TV \"was the expensive kind,\" but the model plate shows an entry-level set. You:",
+  "options": [
+   "Price the flagship",
+   "Price LKQ to the documented item and note the discrepancy",
+   "Split the difference",
+   "Let the insured price it"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Price LKQ to the documented item and note the discrepancy"
+ },
+ {
+  "id": 83,
+  "module": 8,
+  "moduleName": "Research and Pricing: Like Kind and Quality",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A discontinued stereo receiver has no current model. Best pricing basis?",
+  "options": [
+   "Original 1998 price",
+   "Current equivalent with closest specs, noted on the line",
+   "Skip the line",
+   "The insured's asking figure"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Current equivalent with closest specs, noted on the line"
+ },
+ {
+  "id": 84,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "S",
+  "form": "alternate",
+  "question": "An insured replaced a destroyed TV before your visit and kept the receipt. You:",
+  "options": [
+   "Exclude the line",
+   "Document the replacement with the receipt; it supports recovery of depreciation",
+   "Price the old TV as new",
+   "Require them to return it"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the replacement with the receipt; it supports recovery of depreciation"
+ },
+ {
+  "id": 85,
+  "module": 9,
+  "moduleName": "Depreciation and ACV",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A mattress shows heavy pre-existing wear unrelated to the water loss. You:",
+  "options": [
+   "Price as new condition",
+   "Record the actual condition; condition drives depreciation",
+   "Exclude it",
+   "Blame the loss"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Record the actual condition; condition drives depreciation"
+ },
+ {
+  "id": 86,
+  "module": 10,
+  "moduleName": "Pack-Out and Disposition Documentation",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Boxes from a pack-out come back and two items are missing against the inventory. You:",
+  "options": [
+   "Say nothing",
+   "Report against the chain-of-custody record immediately through the file",
+   "Replace them yourself",
+   "Blame the insured"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Report against the chain-of-custody record immediately through the file"
+ },
+ {
+  "id": 87,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A water-damaged rug can be cleaned for $120; its ACV is $90. Disposition?",
+  "options": [
+   "Clean it",
+   "Total loss \u2014 cleaning exceeds value",
+   "Partial payment",
+   "Storage"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Total loss \u2014 cleaning exceeds value"
+ },
+ {
+  "id": 88,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A particleboard dresser soaked overnight is swollen and its drawers no longer open. Determination?",
+  "options": [
+   "Restorable",
+   "Replace \u2014 the material cannot be restored once swollen, stated with its basis",
+   "Refer for refinishing",
+   "Clean and return"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Replace \u2014 the material cannot be restored once swollen, stated with its basis"
+ },
+ {
+  "id": 89,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "alternate",
+  "question": "Restoration of a worn sofa is quoted at $700; its ACV is $450 and replacement is $900. Your report:",
+  "options": [
+   "Recommends restoration",
+   "Recommends replacement on the economic test, showing both figures",
+   "Omits the figures",
+   "Lets the vendor decide silently"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Recommends replacement on the economic test, showing both figures"
+ },
+ {
+  "id": 90,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The insured strongly disagrees with your replace determination on a crib mattress exposed to contaminated water. You:",
+  "options": [
+   "Change it to restorable",
+   "Hold the safety-based determination and report the disagreement to the carrier through the file",
+   "Argue on site until they agree",
+   "Omit the item"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Hold the safety-based determination and report the disagreement to the carrier through the file"
+ },
+ {
+  "id": 91,
+  "module": 11,
+  "moduleName": "Replacement vs. Repairability: Determinations and Reports",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The insured asks you to steer the cleaning work to their cousin's company in your report. You:",
+  "options": [
+   "Add the recommendation",
+   "Decline \u2014 you document and recommend determinations; vendor selection belongs to the carrier/TPA, and steering invites kickback problems",
+   "Add it for a small fee",
+   "Let the cousin write the report section"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Decline \u2014 you document and recommend determinations; vendor selection belongs to the carrier/TPA, and steering invites kickback problems"
+ },
+ {
+  "id": 92,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The carrier instructs salvage to be retained for inspection. The vendor says he'll \"take it off your hands.\" You:",
+  "options": [
+   "Release it",
+   "Follow the carrier's instruction; salvage moves only as directed",
+   "Sell it to the vendor",
+   "Store it at your home"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Follow the carrier's instruction; salvage moves only as directed"
+ },
+ {
+  "id": 93,
+  "module": 12,
+  "moduleName": "Total Loss, Salvage, and Special Items",
+  "kind": "S",
+  "form": "alternate",
+  "question": "An insured reports $4,000 in cash stolen from a drawer. You:",
+  "options": [
+   "Price it like furniture",
+   "Document the claim and flag it \u2014 cash is a special-limit category the adjuster must see",
+   "Pay it from petty cash",
+   "Ignore cash claims"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the claim and flag it \u2014 cash is a special-limit category the adjuster must see"
+ },
+ {
+  "id": 94,
+  "module": 13,
+  "moduleName": "Theft and Fire Losses",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A theft claim's list grows on each call and there were no signs of forced entry. You:",
+  "options": [
+   "Accuse the insured of fraud",
+   "Document the facts exactly as they stand and flag the pattern through the file for the adjuster",
+   "Price everything as listed without notes",
+   "Withdraw and tell the neighbors"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the facts exactly as they stand and flag the pattern through the file for the adjuster"
+ },
+ {
+  "id": 95,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You photograph a bedroom and your phone uploads claim photos to your personal cloud shown to family. This is:",
+  "options": [
+   "Fine",
+   "A privacy violation \u2014 claim material never touches personal sharing",
+   "Fine if blurred",
+   "Fine after the claim closes"
+  ],
+  "correct_letter": "B",
+  "correct_text": "A privacy violation \u2014 claim material never touches personal sharing"
+ },
+ {
+  "id": 96,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "alternate",
+  "question": "You notice the insured's claimed purchase dates make a \"1-year-old\" sofa a model discontinued 6 years ago. You:",
+  "options": [
+   "Confront them",
+   "Document the model facts in the file for the adjuster",
+   "Change the date silently",
+   "Ignore it"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Document the model facts in the file for the adjuster"
+ },
+ {
+  "id": 97,
+  "module": 14,
+  "moduleName": "Fraud Indicators, Ethics, and Privacy",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The insured asks you to \"round up\" a few ages downward so depreciation is lower. You:",
+  "options": [
+   "Comply",
+   "Decline; record the ages as documented and explain depreciation honestly",
+   "Comply on small items only",
+   "End the inspection"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Decline; record the ages as documented and explain depreciation honestly"
+ },
+ {
+  "id": 98,
+  "module": 15,
+  "moduleName": "File Completion and QA",
+  "kind": "S",
+  "form": "alternate",
+  "question": "The insured asks what their check will be. You:",
+  "options": [
+   "Quote a figure",
+   "Explain your role \u2014 you document and price; the carrier settles \u2014 and what happens next",
+   "Refuse to speak",
+   "Give a range"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Explain your role \u2014 you document and price; the carrier settles \u2014 and what happens next"
+ },
+ {
+  "id": 99,
+  "module": 16,
+  "moduleName": "The Career Path: Your Own Independent Contents Adjusting Service",
+  "kind": "S",
+  "form": "alternate",
+  "question": "A TPA offers you steady files if you cut your rate far below your written rate card. The Module 16 answer is:",
+  "options": [
+   "Accept any work at any price",
+   "Hold your rate discipline \u2014 negotiate on evidence like turnaround and file quality, or decline; a business priced below its cost fails",
+   "Bill the old rate secretly",
+   "Take the work and cut corners to match the price"
+  ],
+  "correct_letter": "B",
+  "correct_text": "Hold your rate discipline \u2014 negotiate on evidence like turnaround and file quality, or decline; a business priced below its cost fails"
+ }
+]

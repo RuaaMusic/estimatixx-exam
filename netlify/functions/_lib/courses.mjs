@@ -20,6 +20,19 @@ export const COURSES = {
     examMinutes: null, // untimed
     homePath: "/",
   },
+  cts: {
+    id: "cts",
+    codePrefix: "CTS",
+    certPrefix: "CTS",
+    title: "Contents Specialist Training",
+    priceCents: 29500,
+    fullPriceCents: 35000,
+    priceLabel: "$295.00",
+    totalQuestions: 50,
+    passScore: 40,
+    examMinutes: 90, // enforced timer
+    homePath: "/cts",
+  },
   psa: {
     id: "psa",
     codePrefix: "PSA",
@@ -35,7 +48,7 @@ export const COURSES = {
 };
 
 export function courseIdOf(record) {
-  return record && record.course === "psa" ? "psa" : "courier";
+  return record && COURSES[record.course] ? record.course : "courier";
 }
 
 export function courseOf(record) {

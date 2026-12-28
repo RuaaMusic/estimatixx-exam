@@ -37,8 +37,20 @@ export const PSA_DOCUMENTS = [
   { key: "certificate", label: "Certificate of Completion", kind: "shown" },
 ];
 
+// Contents Specialist (Dec 28, 2026): manual + workbook at enrollment;
+// the Business Start-Up Guide and the certificate unlock on a pass.
+// Like PSA, its answer key is never released.
+export const CTS_DOCUMENTS = [
+  { key: "manual", label: "Training Manual", kind: "download" },
+  { key: "workbook", label: "Student Workbook", kind: "download" },
+  { key: "guide", label: "Business Start-Up Guide", kind: "download" },
+  { key: "certificate", label: "Certificate of Completion", kind: "shown" },
+];
+
 export function documentsFor(courseId) {
-  return courseId === "psa" ? PSA_DOCUMENTS : DOCUMENTS;
+  if (courseId === "psa") return PSA_DOCUMENTS;
+  if (courseId === "cts") return CTS_DOCUMENTS;
+  return DOCUMENTS;
 }
 
 const byTime = (a, b) => String(a.at || a.timestamp || "").localeCompare(String(b.at || b.timestamp || ""));
@@ -269,9 +281,10 @@ export function describeEvent(e, courseCode) {
     case "answer_key_shown":
       return "Shown the answer key (released on passing)";
     case "course_passed":
-      return e.course === "psa"
-        ? "Passed the course — Certificate unlocked"
-        : "Passed the course — Answer Key, Business Guide and Certificate unlocked";
+      if (e.course === "psa") return "Passed the course — Certificate unlocked";
+      if (e.course === "cts")
+        return "Passed the course — Business Start-Up Guide and Certificate unlocked";
+      return "Passed the course — Answer Key, Business Guide and Certificate unlocked";
     case "exam_time_expired":
       return "Examination time limit passed — attempt not recorded";
     case "certificate_issued":

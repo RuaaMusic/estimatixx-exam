@@ -5,6 +5,7 @@
 
 import questions from "./exam_questions.json" with { type: "json" };
 import psaQuestions from "./psa_questions.json" with { type: "json" };
+import ctsQuestions from "./cts_questions.json" with { type: "json" };
 
 export const TOTAL_QUESTIONS = questions.length;
 export const PASS_SCORE = Math.ceil(TOTAL_QUESTIONS * 0.8); // 20 of 25
@@ -87,11 +88,12 @@ function shuffled(arr, rand) {
 }
 
 // The served form for this code + attempt, WITH the post-shuffle
-// correct letters — server-side only.
-export function psaServedExam(code, attemptNumber) {
+// correct letters — server-side only. Generalized (Dec 28, 2026) so
+// every banked course (PSA, CTS) shares one implementation.
+export function bankedServedExam(bank, tag, code, attemptNumber) {
   const formName = attemptNumber <= 1 ? "final" : "alternate";
-  const pool = psaQuestions.filter((q) => q.form === formName);
-  const rand = mulberry32(seedFrom(`${code}|psa|${attemptNumber}`));
+  const pool = bank.filter((q) => q.form === formName);
+  const rand = mulberry32(seedFrom(`${code}|${tag}|${attemptNumber}`));
   return shuffled(pool, rand).map((q) => {
     const opts = shuffled(
       q.options.map((text, i) => ({ text, origIndex: i })),
@@ -111,9 +113,8 @@ export function psaServedExam(code, attemptNumber) {
   });
 }
 
-// What the browser receives: questions and shuffled options, no key.
-export function psaPublicQuestions(code, attemptNumber) {
-  return psaServedExam(code, attemptNumber).map((q, i) => ({
+export function bankedPublicQuestions(bank, tag, code, attemptNumber) {
+  return bankedServedExam(bank, tag, code, attemptNumber).map((q, i) => ({
     index: i,
     id: q.id,
     question: q.question,
@@ -121,12 +122,21 @@ export function psaPublicQuestions(code, attemptNumber) {
   }));
 }
 
+export function psaServedExam(code, attemptNumber) {
+  return bankedServedExam(psaQuestions, "psa", code, attemptNumber);
+}
+
+// What the browser receives: questions and shuffled options, no key.
+export function psaPublicQuestions(code, attemptNumber) {
+  return bankedPublicQuestions(psaQuestions, "psa", code, attemptNumber);
+}
+
 // Grade { questionId: "A".."D" } against the recomputed served form.
 // Returns the score and per-module tallies — the raw material for the
 // fail response's weakest-module direction. No key material is in the
 // return value beyond the aggregate score.
-export function psaGrade(code, attemptNumber, answersById) {
-  const served = psaServedExam(code, attemptNumber);
+export function bankedGrade(bank, tag, code, attemptNumber, answersById) {
+  const served = bankedServedExam(bank, tag, code, attemptNumber);
   let score = 0;
   const perModule = new Map();
   for (const q of served) {
@@ -153,4 +163,32 @@ export function psaGrade(code, attemptNumber, answersById) {
     .slice(0, 3)
     .map(({ module, moduleName }) => ({ module, moduleName }));
   return { score, total: served.length, weakestModules };
+}
+
+export function psaGrade(code, attemptNumber, answersById) {
+  return bankedGrade(psaQuestions, "psa", code, attemptNumber, answersById);
+}
+
+// ---------------------------------------------------------------------
+// Contents Specialist examination (Dec 28, 2026). Same banked-course
+// pattern as PSA: a 100-question bank (cts_questions.json) split into
+// a 50-question FINAL form (attempt 1) and a 50-question ALTERNATE
+// form (retakes), each form balanced 28 scenario / 22 recall. Timed
+// at 90 minutes; the key is NEVER released — a pass releases the
+// certificate and the Business Start-Up Guide unlock.
+
+export const CTS_TOTAL = 50;
+export const CTS_PASS = 40; // 80%
+export const CTS_TIME_LIMIT_MINUTES = 90;
+
+export function ctsServedExam(code, attemptNumber) {
+  return bankedServedExam(ctsQuestions, "cts", code, attemptNumber);
+}
+
+export function ctsPublicQuestions(code, attemptNumber) {
+  return bankedPublicQuestions(ctsQuestions, "cts", code, attemptNumber);
+}
+
+export function ctsGrade(code, attemptNumber, answersById) {
+  return bankedGrade(ctsQuestions, "cts", code, attemptNumber, answersById);
 }
