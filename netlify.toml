@@ -21,3 +21,8 @@
   from = "/psa"
   to = "/psa.html"
   status = 200
+
+[[redirects]]
+  from = "/cts"
+  to = "/cts.html"
+  status = 200
