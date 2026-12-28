@@ -29,7 +29,9 @@ const retakeVerify = (await import(`${F}/retake-verify.mjs`)).default;
 const stripeWebhook = (await import(`${F}/stripe-webhook.mjs`)).default;
 const questions = (await import(`${F}/_lib/exam_questions.json`, { with: { type: "json" } })).default;
 const psaQuestions = (await import(`${F}/_lib/psa_questions.json`, { with: { type: "json" } })).default;
-const { psaServedExam } = await import(`${F}/_lib/exam.mjs`);
+const ctsQuestions = (await import(`${F}/_lib/cts_questions.json`, { with: { type: "json" } })).default;
+const { psaServedExam, ctsServedExam } = await import(`${F}/_lib/exam.mjs`);
+const upgradeVerify = (await import(`${F}/upgrade-verify.mjs`)).default;
 
 const post = (handler, body, headers = {}) =>
   handler(new Request("http://localhost/api/x", {
@@ -381,7 +383,7 @@ ok("Stripe webhook + enrollment + paid retake all tracked, idempotent on refresh
   try {
     res = await post(enrollVerify, { sessionId: "cs_wrong_enroll_amount" });
     assert.equal(res.status, 422);
-    assert.match((await body(res)).error, /not the \$75\.00 course enrollment/);
+    assert.match((await body(res)).error, /not a course enrollment/);
     res = await post(retakeVerify, { sessionId: "cs_wrong_retake_amount" });
     assert.equal(res.status, 422);
     assert.match((await body(res)).error, /not the \$15\.00 retake fee/);
@@ -595,6 +597,168 @@ const issuePsa = async (name, email) => {
   }
 }
 
+
+// ---------------------------------------------------------------------
+// CONTENTS SPECIALIST (Dec 28, 2026): third course on the banked
+// pattern — 100-question bank, final/alternate forms of 50 (28
+// scenario / 22 recall), 90-minute timer, key never released, the
+// Business Start-Up Guide as the pass unlock, and two enrollment
+// tiers ($295 Online / $350 Full Program) joined by the $55
+// Practicum Upgrade.
+// ---------------------------------------------------------------------
+
+const ctsFinalIds = ctsQuestions.filter((q) => q.form === "final").map((q) => q.id).sort((a, b) => a - b);
+const ctsAltIds = ctsQuestions.filter((q) => q.form === "alternate").map((q) => q.id).sort((a, b) => a - b);
+assert.equal(ctsQuestions.length, 100);
+assert.equal(ctsFinalIds.length, 50);
+assert.equal(ctsAltIds.length, 50);
+assert.equal(ctsQuestions.filter((q) => q.form === "final" && q.kind === "S").length, 28);
+assert.equal(ctsQuestions.filter((q) => q.form === "final" && q.kind === "R").length, 22);
+const ctsAnswers = (code, attempt, right) => {
+  const out = {};
+  for (const q of ctsServedExam(code, attempt)) {
+    out[q.id] = right ? q.correctLetter : (q.correctLetter === "A" ? "B" : "A");
+  }
+  return out;
+};
+const issueCts = async (name, email) => {
+  const r = await post(owner, { action: "issue-code", name, email, course: "cts" }, { "x-owner-token": token });
+  assert.equal(r.status, 200);
+  return (await body(r)).record;
+};
+
+// 27. Owner issues a CTS code; the materials door serves the CTS
+//     manual/workbook, the guide stays locked, and a PSA code can
+//     never reach the CTS files.
+{
+  const rec = await issueCts("Carla Contents", "carla@example.com");
+  assert.match(rec.code, /^CTS-[A-Z0-9]{6}$/);
+  assert.equal(rec.course, "cts");
+  const carla = { name: "Carla Contents", email: "carla@example.com", code: rec.code };
+  res = await post(materials, carla);
+  const m = await body(res);
+  assert.equal(m.course, "cts");
+  assert.equal(m.downloads.guide, null); // guide unlocks only on a pass
+  const ctsManual = await (await download(new Request(`http://localhost${m.downloads.manual}`))).arrayBuffer();
+  assert.ok(ctsManual.byteLength > 10000);
+  res = await download(new Request(`http://localhost/api/download?file=guide&code=${rec.code}&email=carla@example.com&name=${encodeURIComponent("Carla Contents")}`));
+  assert.equal(res.status, 403); // guide is pass-gated
+  ok("CTS code issued (CTS- prefix); materials door serves CTS manual/workbook; guide locked pre-pass");
+}
+
+// 28. CTS start requires the attestation; serves the FINAL form
+//     (50 Qs, randomized, no key anywhere in the payload).
+{
+  const rec = await issueCts("Carl Contents", "carl@example.com");
+  const carl = { name: "Carl Contents", email: "carl@example.com", code: rec.code };
+  res = await post(startExam, { ...carl });
+  assert.equal(res.status, 400); // no attestation
+  res = await post(startExam, { ...carl, attested: true });
+  assert.equal(res.status, 200);
+  const s = await body(res);
+  assert.equal(s.course, "cts");
+  assert.equal(s.totalQuestions, 50);
+  assert.equal(s.passScore, 40);
+  assert.equal(s.timeLimitMinutes, 90);
+  assert.deepEqual(s.questions.map((q) => q.id).sort((a, b) => a - b), ctsFinalIds);
+  for (const leak of ["correctLetter", "correct_letter", "correct_text", "correctText"]) {
+    assert.ok(!JSON.stringify(s).includes(leak), `CTS start payload leaked ${leak}`);
+  }
+  ok("CTS start: attestation required; final form served (50 Qs, randomized, no key)");
+}
+
+// 29. CTS fail leaks nothing; CTS pass issues a CTS-series
+//     certificate and unlocks the Business Start-Up Guide.
+{
+  const rec = await issueCts("Cora Contents", "cora@example.com");
+  const cora = { name: "Cora Contents", email: "cora@example.com", code: rec.code };
+  res = await post(startExam, { ...cora, attested: true });
+  assert.equal(res.status, 200);
+  res = await post(submitExam, { ...cora, answers: ctsAnswers(rec.code, 1, false) });
+  assert.equal(res.status, 200);
+  let r = await body(res);
+  assert.equal(r.passed, false);
+  assert.ok(r.score < 40);
+  assert.equal(r.answerKeyReleased, false);
+  assert.equal(r.key, null);
+  assert.ok(r.weakestModules.length >= 1);
+  const raw = JSON.stringify(r);
+  for (const q of ctsQuestions) {
+    assert.ok(!raw.includes(q.question), "CTS fail payload leaked a question");
+    // Short answer texts ("Theft", "Jewelry") legitimately appear
+    // inside module names in the weakest-module list; the leak check
+    // bites on full answer strings, which is where a key would leak.
+    if (q.correct_text.length >= 25) {
+      assert.ok(!raw.includes(q.correct_text), "CTS fail payload leaked an answer");
+    }
+  }
+  res = await post(startExam, { ...cora, attested: true });
+  assert.equal(res.status, 200);
+  const s2 = await body(res);
+  assert.deepEqual(s2.questions.map((q) => q.id).sort((a, b) => a - b), ctsAltIds); // retake = alternate form
+  res = await post(submitExam, { ...cora, answers: ctsAnswers(rec.code, 2, true) });
+  r = await body(res);
+  assert.equal(r.passed, true);
+  assert.equal(r.score, 50);
+  assert.match(r.certificate.number, /^CTS-\d{4}-0001$/);
+  assert.equal(r.answerKeyReleased, false);
+  res = await post(materials, cora);
+  const m = await body(res);
+  assert.ok(m.downloads.guide, "guide must unlock after a pass");
+  const guide = await (await download(new Request(`http://localhost${m.downloads.guide}`))).arrayBuffer();
+  assert.ok(guide.byteLength > 5000);
+  const view = (await dashboard()).students.find((x) => x.code === rec.code);
+  assert.deepEqual(view.documents.map((d) => d.key), ["manual", "workbook", "guide", "certificate"]);
+  ok("CTS fail: no leakage; retake draws alternates; pass issues CTS certificate + guide unlock");
+}
+
+// 30. Stripe amounts: $295 enrolls CTS Online, $350 enrolls the
+//     Full Program, and the $55 upgrade flips Online -> Full
+//     (never a retake credit; never accepted by retake-verify).
+{
+  const realFetch = globalThis.fetch;
+  process.env.STRIPE_SECRET_KEY = "sk_test_mock";
+  const mockStripe = (amount, ref) => async () => new Response(JSON.stringify({
+    payment_status: "paid", amount_total: amount, currency: "usd",
+    client_reference_id: ref || null,
+    customer_details: { name: "Olive Online", email: "olive@example.com" },
+  }), { status: 200, headers: { "content-type": "application/json" } });
+  try {
+    globalThis.fetch = mockStripe(29500);
+    res = await post(enrollVerify, { sessionId: "cs_mock_cts295" });
+    const olive = await body(res);
+    assert.equal(olive.course, "cts");
+    assert.match(olive.code, /^CTS-[A-Z0-9]{6}$/);
+    let view = (await dashboard()).students.find((x) => x.code === olive.code);
+    assert.equal(view.amountTotal, 29500);
+
+    globalThis.fetch = mockStripe(35000);
+    res = await post(enrollVerify, { sessionId: "cs_mock_cts350" });
+    const full = await body(res);
+    assert.equal(full.course, "cts");
+    const store1 = JSON.parse(await readFile(process.env.EXAM_LOCAL_STORE, "utf8"));
+    assert.equal(store1.codes.find((c) => c.code === olive.code).program, "online");
+    assert.equal(store1.codes.find((c) => c.code === full.code).program, "full");
+
+    // The $55 session must not credit a retake...
+    globalThis.fetch = mockStripe(5500, olive.code);
+    res = await post(retakeVerify, { sessionId: "cs_mock_cts55" });
+    assert.equal(res.status, 422);
+    // ...but upgrade-verify applies it, exactly once.
+    res = await post(upgradeVerify, { sessionId: "cs_mock_cts55" });
+    assert.equal(res.status, 200);
+    assert.equal((await body(res)).program, "full");
+    res = await post(upgradeVerify, { sessionId: "cs_mock_cts55" });
+    assert.equal((await body(res)).alreadyApplied, true);
+    const store2 = JSON.parse(await readFile(process.env.EXAM_LOCAL_STORE, "utf8"));
+    assert.equal(store2.codes.find((c) => c.code === olive.code).program, "full");
+    ok("Stripe $295/$350 enroll CTS Online/Full; $55 upgrade flips the program, idempotently");
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.STRIPE_SECRET_KEY;
+  }
+}
+
 // ---------------------------------------------------------------------
 // AFFILIATE PROGRAM (Dec 26, 2026): $10 flat per completed sale,
 // invite-only, tracked by code only — no flag, no commission — and
@@ -602,7 +766,7 @@ const issuePsa = async (name, email) => {
 // Samuel Jones, samuell50@comcast.net).
 // ---------------------------------------------------------------------
 
-// 27. Valid code stored + flagged; invalid code ignored without
+// 31. Valid code stored + flagged; invalid code ignored without
 //     blocking enrollment; self-referral rejected everywhere.
 {
   // (a) Owner-issued code WITH a valid referral (typed messily).
@@ -717,7 +881,7 @@ const issuePsa = async (name, email) => {
 // same self-referral ban.
 // ---------------------------------------------------------------------
 
-// 28. Website registration: assignment, duplicates, validation,
+// 32. Website registration: assignment, duplicates, validation,
 //     honeypot, owner-window visibility, and the guard.
 {
   const dash = async () => body(await post(owner, { action: "dashboard" }, { "x-owner-token": token }));
