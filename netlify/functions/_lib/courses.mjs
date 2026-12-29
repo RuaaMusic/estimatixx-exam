@@ -45,6 +45,27 @@ export const COURSES = {
     examMinutes: 90, // enforced timer
     homePath: "/psa",
   },
+  evs: {
+    id: "evs",
+    codePrefix: "EVS",
+    certPrefix: "EVS",
+    title: "Hospital Environmental Services — Cleaning & Environmental Safety",
+    titleEs: "Servicios Ambientales Hospitalarios — Limpieza y Seguridad Ambiental",
+    priceCents: 9500,
+    priceLabel: "$95.00",
+    totalQuestions: 50,
+    passScore: 40,
+    examMinutes: 90, // enforced timer
+    homePath: "/evs",
+    // Two language tracks (Dec 29, 2026): the student selects the
+    // track at enrollment or first sign-in; the manual, workbook,
+    // exam and certificate are then served in that track's language.
+    // A track is enrollable only when its question bank exists (see
+    // EVS_ES_AVAILABLE in exam.mjs) — until the Spanish bank lands,
+    // the Spanish track is offered as "coming soon", never broken.
+    tracks: ["en", "es"],
+    defaultTrack: "en",
+  },
 };
 
 export function courseIdOf(record) {
@@ -53,4 +74,23 @@ export function courseIdOf(record) {
 
 export function courseOf(record) {
   return COURSES[courseIdOf(record)];
+}
+
+// Language track of a record (EVS only; every other course is
+// English-only and always resolves to "en"). A record with no track
+// stored has not chosen yet — callers treat that as the default
+// track for serving, and the track pickers persist the student's
+// explicit choice the first time they make one.
+export function trackOf(record) {
+  const course = COURSES[courseIdOf(record)];
+  if (!course || !course.tracks) return "en";
+  return course.tracks.includes(record && record.track)
+    ? record.track
+    : course.defaultTrack;
+}
+
+export function hasTrackSelected(record) {
+  const course = COURSES[courseIdOf(record)];
+  if (!course || !course.tracks) return true;
+  return course.tracks.includes(record && record.track);
 }

@@ -93,6 +93,12 @@ export async function nextCertificateNumber(courseId = "courier") {
     await writeCollection("meta", meta);
     return `CTS-${year}-${String(next).padStart(4, "0")}`;
   }
+  if (courseId === "evs") {
+    const next = (meta.evsCertCounter || 0) + 1;
+    meta.evsCertCounter = next;
+    await writeCollection("meta", meta);
+    return `EVS-${year}-${String(next).padStart(4, "0")}`;
+  }
   const next = (meta.certCounter || 0) + 1;
   meta.certCounter = next;
   await writeCollection("meta", meta);

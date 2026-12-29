@@ -47,9 +47,20 @@ export const CTS_DOCUMENTS = [
   { key: "certificate", label: "Certificate of Completion", kind: "shown" },
 ];
 
+// Hospital Environmental Services (Dec 29, 2026): like PSA, the
+// document set is the manual, the workbook and the certificate —
+// there is no guide and the answer key is never released. (The
+// manual/workbook served are the student's language track's files.)
+export const EVS_DOCUMENTS = [
+  { key: "manual", label: "Training Manual", kind: "download" },
+  { key: "workbook", label: "Student Workbook", kind: "download" },
+  { key: "certificate", label: "Certificate of Completion", kind: "shown" },
+];
+
 export function documentsFor(courseId) {
   if (courseId === "psa") return PSA_DOCUMENTS;
   if (courseId === "cts") return CTS_DOCUMENTS;
+  if (courseId === "evs") return EVS_DOCUMENTS;
   return DOCUMENTS;
 }
 
@@ -204,6 +215,9 @@ export function buildStudentView(record, { attempts = [], certificates = [], enr
   return {
     code: record.code,
     course: courseId,
+    // Language track (EVS only): "en" / "es" once the student has
+    // chosen, null until then. Other courses report null.
+    track: COURSES[courseId].tracks ? record.track || null : null,
     courseTitle: COURSES[courseId].title,
     // Three-letter course code (EMC / PSA) — the same code the
     // affiliate register's Sales Log uses, so the owner window's
@@ -282,6 +296,7 @@ export function describeEvent(e, courseCode) {
       return "Shown the answer key (released on passing)";
     case "course_passed":
       if (e.course === "psa") return "Passed the course — Certificate unlocked";
+      if (e.course === "evs") return "Passed the course — Certificate unlocked";
       if (e.course === "cts")
         return "Passed the course — Business Start-Up Guide and Certificate unlocked";
       return "Passed the course — Answer Key, Business Guide and Certificate unlocked";

@@ -28,7 +28,7 @@ export const OUTCOMES = [
   "enrolled",
   "no_answer",
 ];
-export const COURSE_TAGS = ["courier", "psa", "cts", "other"];
+export const COURSE_TAGS = ["courier", "psa", "cts", "evs", "other"];
 
 export function repToken(rep) {
   return createHmac("sha256", rep.id).update("estimatixx-rep-v1").digest("hex");

@@ -6,6 +6,8 @@
 import questions from "./exam_questions.json" with { type: "json" };
 import psaQuestions from "./psa_questions.json" with { type: "json" };
 import ctsQuestions from "./cts_questions.json" with { type: "json" };
+import evsQuestionsEn from "./evs_questions.json" with { type: "json" };
+import evsQuestionsEs from "./evs_questions_es.json" with { type: "json" };
 
 export const TOTAL_QUESTIONS = questions.length;
 export const PASS_SCORE = Math.ceil(TOTAL_QUESTIONS * 0.8); // 20 of 25
@@ -191,4 +193,46 @@ export function ctsPublicQuestions(code, attemptNumber) {
 
 export function ctsGrade(code, attemptNumber, answersById) {
   return bankedGrade(ctsQuestions, "cts", code, attemptNumber, answersById);
+}
+
+// ---------------------------------------------------------------------
+// Hospital Environmental Services examination (Dec 29, 2026). Same
+// banked-course pattern as PSA/CTS — a 100-question bank split into
+// a 50-question FINAL form (attempt 1) and a 50-question ALTERNATE
+// form (retakes), timed at 90 minutes, key never released — in TWO
+// language tracks. The English bank (evs_questions.json) is built
+// from the course's 03_EVS_Exam_Bank.md + facilitator key. The
+// Spanish bank (evs_questions_es.json) drops in as a second JSON in
+// the identical schema when the translation is approved — no code
+// change needed. Until then the file is an empty array and the
+// Spanish track is NOT enrollable: EVS_ES_AVAILABLE is the single
+// flag the config endpoint, the enroll path and the course page all
+// read, so the track shows as "coming soon" instead of breaking.
+
+export const EVS_TOTAL = 50;
+export const EVS_PASS = 40; // 80%
+export const EVS_TIME_LIMIT_MINUTES = 90;
+
+export const EVS_BANKS = { en: evsQuestionsEn, es: evsQuestionsEs };
+export const EVS_ES_AVAILABLE = Array.isArray(evsQuestionsEs) && evsQuestionsEs.length > 0;
+
+export function evsBankFor(track) {
+  return EVS_BANKS[track] || EVS_BANKS.en;
+}
+
+export function evsTrackAvailable(track) {
+  const bank = EVS_BANKS[track];
+  return Array.isArray(bank) && bank.length > 0;
+}
+
+export function evsServedExam(code, attemptNumber, track = "en") {
+  return bankedServedExam(evsBankFor(track), `evs-${track}`, code, attemptNumber);
+}
+
+export function evsPublicQuestions(code, attemptNumber, track = "en") {
+  return bankedPublicQuestions(evsBankFor(track), `evs-${track}`, code, attemptNumber);
+}
+
+export function evsGrade(code, attemptNumber, answersById, track = "en") {
+  return bankedGrade(evsBankFor(track), `evs-${track}`, code, attemptNumber, answersById);
 }
