@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Examination — Hospital Environmental Services | Estimatixx Claims Solutions Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .timer-bar {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--navy); color: #fff; border-radius: 8px;
+    padding: 10px 16px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.05rem;
+  }
+  .timer-bar strong { font-size: 1.3rem; letter-spacing: .04em; }
+  .timer-bar.low { background: var(--error); }
+  .attest-box { background: #fdf6e3; border: 1.5px solid var(--gold); border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+  .attest-box label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+  .attest-box input { margin-top: 4px; transform: scale(1.25); }
+  .weak-list { margin: 8px 0 8px 20px; }
+  .track-picker { background: #eef4f8; border: 1.5px solid var(--navy); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .track-picker h3 { margin: 0 0 6px; }
+  .track-picker label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; margin: 8px 0; }
+  .track-picker input { margin-top: 4px; transform: scale(1.25); }
+  .track-picker .muted { font-weight: 400; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">Estimatixx Claims Solutions <span>Training</span></div>
+    <div class="header-phone">Enroll by phone: <a href="tel:+18006410027">1-800-641-0027</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LANDING / CODE ENTRY -->
+  <section id="view-landing" class="card">
+    <h1>Hospital Environmental Services<br><small>Cleaning &amp; Environmental Safety — Final Examination</small></h1>
+    <p>The final examination is <strong>50 multiple-choice questions</strong> covering all fourteen modules of the
+       Hospital Environmental Services course — infection prevention, precautions, cleaning and disinfection,
+       terminal cleaning, OSHA bloodborne pathogens and hazard communication, waste and linen, and the rest of
+       the real knowledge base of the hospital EVS job. The examination is <strong>timed: 90 minutes</strong>.
+       A score of <strong>80% (40 of 50)</strong> or higher earns your Certificate of Completion, released the
+       moment you submit.</p>
+    <p>This course runs in <strong>two language tracks — English and Spanish</strong>. Your manual, workbook,
+       examination and certificate are all in the track you choose.</p>
+
+    <div class="track-picker" id="track-picker">
+      <h3>Choose your language / Elija su idioma</h3>
+      <label>
+        <input type="radio" name="track" value="en" checked>
+        <span>English — the full course in English.<br>
+          <span class="muted">El curso completo en inglés.</span></span>
+      </label>
+      <label>
+        <input type="radio" name="track" value="es" id="track-es">
+        <span>Español — el curso completo en español: manual, libro de ejercicios, examen y certificado.<br>
+          <span class="muted">The full course in Spanish: manual, workbook, examination and certificate.</span></span>
+      </label>
+      <p class="muted" id="track-es-note" hidden>La versión en español estará disponible muy pronto.
+         The Spanish version is coming very soon — please call <a href="tel:+18006410027"><strong>1-800-641-0027</strong></a>.</p>
+      <p class="muted">You choose once, at enrollment or the first time you sign in — your course stays in that
+         language. / Usted elige una vez, al inscribirse o la primera vez que ingresa — su curso permanece en ese idioma.</p>
+    </div>
+
+    <p>Enter the <strong>full name, email and personal access code</strong> from your enrollment.
+       Your code was issued when you enrolled — by phone or online — and is tied to your name and email.</p>
+    <p class="attempts-rule"><strong>Your enrollment includes 3 attempts at the final examination.
+       Additional attempts are $15.00 each.</strong></p>
+
+    <div id="materials-box" class="enroll-box">
+      <h2>Already enrolled? Get your course materials</h2>
+      <p>Come back here <strong>any time</strong> — you do not need the page you landed on after
+         paying. Enter the name, email and access code from your enrollment and your
+         <strong>Training Manual</strong> and <strong>Student Workbook</strong> are yours again,
+         as many times as you need them, in your chosen language. If you have already passed, your
+         <strong>certificate</strong> is here too.</p>
+      <form id="materials-form" class="stack">
+        <label>Full name
+          <input id="m-name" type="text" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input id="m-email" type="email" autocomplete="email" required>
+        </label>
+        <label>Access code
+          <input id="m-code" type="text" autocomplete="off" placeholder="EVS-XXXXXX" required>
+        </label>
+        <button type="submit" class="btn-primary">Get my course materials</button>
+        <p id="materials-error" class="error" role="alert" hidden></p>
+      </form>
+      <div id="materials-result" hidden></div>
+      <p class="muted">Lost your access code, or something still will not open?
+         Call <a href="tel:+18006410027"><strong>1-800-641-0027</strong></a> and we will get you in.</p>
+    </div>
+
+    <h2 style="margin-top:30px">Ready? Take the final examination</h2>
+    <form id="start-form" class="stack">
+      <label>Full name
+        <input id="f-name" type="text" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input id="f-email" type="email" autocomplete="email" required>
+      </label>
+      <label>Access code
+        <input id="f-code" type="text" autocomplete="off" placeholder="EVS-XXXXXX" required>
+      </label>
+      <button type="submit" class="btn-primary">Continue to the examination</button>
+      <p id="start-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <div id="enroll-box" class="enroll-box">
+      <h2>Not enrolled yet?</h2>
+      <p id="enroll-text">Online enrollment is not active yet — call
+         <a href="tel:+18006410027"><strong>1-800-641-0027</strong></a> to enroll by phone
+         ($95 — English or Spanish track).
+         You will receive the course downloads and your personal exam access code.</p>
+      <a id="enroll-btn" class="btn-secondary" href="#" hidden>Enroll online — $95</a>
+    </div>
+
+    <div id="enrolled-box" class="enroll-box" hidden>
+      <h2>Payment verified — you are enrolled</h2>
+      <p>Your personal exam access code is <strong id="issued-code"></strong>
+         (also keep the email from Stripe as your receipt). Download your course materials:</p>
+      <p>
+        <a id="dl-manual" class="btn-secondary" href="#">Training Manual (PDF)</a>
+        <a id="dl-workbook" class="btn-secondary" href="#">Student Workbook (PDF)</a>
+      </p>
+      <p>Then enter your name, email and code above to start the examination whenever you are ready.</p>
+      <form id="referral-form" class="stack">
+        <label>Were you referred by someone? Their affiliate code (optional)
+          <input id="r-code" type="text" autocomplete="off" placeholder="e.g. EMC-SAMUEL">
+        </label>
+        <button type="submit" class="btn-secondary">Give them credit for referring you</button>
+        <p id="referral-msg" class="muted" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ATTESTATION -->
+  <section id="view-attest" class="card" hidden>
+    <h1 id="attest-title">Before you begin — integrity attestation</h1>
+    <p class="muted" id="attest-student"></p>
+    <p id="attest-intro">This examination is timed at <strong>90 minutes</strong> and the clock starts when you begin.
+       Question order and answer order are randomized for every student. When time runs out, the
+       examination submits itself with the answers you have given.</p>
+    <div class="attest-box">
+      <label>
+        <input id="attest-check" type="checkbox">
+        <span id="attest-text">I attest that I am the enrolled student named above, that I will complete this examination
+          on my own without help from any other person, book, website or device, and that I understand
+          my answers are graded and locked into the training records when I submit.</span>
+      </label>
+    </div>
+    <button id="begin-exam" class="btn-primary" type="button" disabled>Begin the examination — start the clock</button>
+    <p id="attest-error" class="error" role="alert" hidden></p>
+    <p class="muted"><a href="/evs" id="attest-back">Not ready? Return to the start page</a> <span id="attest-back-note">— no attempt is used until you begin.</span></p>
+  </section>
+
+  <!-- EXAM -->
+  <section id="view-exam" class="card" hidden>
+    <h1 id="exam-title">Final Examination</h1>
+    <div class="timer-bar" id="timer-bar"><span id="timer-label">Time remaining</span><strong id="timer">90:00</strong></div>
+    <p class="muted" id="exam-student"></p>
+    <p class="muted" id="exam-intro">Choose the single best answer for each question. Your answers are graded and
+       locked into the training records when you submit — or automatically when time runs out.</p>
+    <form id="exam-form" class="stack"></form>
+    <button id="submit-exam" class="btn-primary" type="button">Submit examination</button>
+    <p id="submit-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="view-results" class="card" hidden>
+    <h1 id="result-title">Your result</h1>
+    <p id="result-summary"></p>
+    <div id="weak-box" hidden>
+      <h2 id="weak-title">Where to restudy</h2>
+      <p id="weak-intro">Examination answers are not released. Based on this attempt, the areas that need the most
+         work are the modules below — restudy them in your Training Manual and work the matching
+         sections of your Student Workbook before trying again.</p>
+      <ul id="weak-list" class="weak-list"></ul>
+    </div>
+    <div id="certificate-slot"></div>
+    <p id="study-guidance" class="muted" hidden></p>
+    <p id="retake-note" class="muted" hidden></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Estimatixx Claims Solutions Training — a division of Estimatixx Claims Solutions, LLC.
+       Estimatixx Claims Solutions LLC is not an employer. We offer training online or in person.</p>
+    <p>This course prepares you for hospital environmental services work and issues an Estimatixx
+       Certificate of Completion. It is not a license or a state certification, and it is not the
+       CHEST credential — Estimatixx is not affiliated with, sponsored by, or endorsed by AHE or
+       the American Hospital Association. Hiring requirements are set by each facility and employer.</p>
+  </div>
+</footer>
+
+<script src="/evs.js"></script>
+</body>
+</html>

@@ -68,7 +68,7 @@ async function init() {
   // Returning from Stripe enrollment checkout?
   if (params.get("session_id")) {
     try {
-      const r = await api("/api/enroll-verify", { sessionId: params.get("session_id") });
+      const r = await api("/api/enroll-verify", { sessionId: params.get("session_id"), course: "psa" });
       if (r.ok && r.course === "psa") {
         $("issued-code").textContent = r.code;
         $("dl-manual").href = r.downloads.manual;

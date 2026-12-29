@@ -9,7 +9,7 @@ let token = sessionStorage.getItem("ownerToken") || "";
 // the course behind the $10 commission at a glance:
 // EMC = Independent Medical Courier Training, PSA = Patient Safety
 // Associate Training. (Matches each course's codePrefix server-side.)
-const COURSE_CODES = { courier: "EMC", psa: "PSA", cts: "CTS" };
+const COURSE_CODES = { courier: "EMC", psa: "PSA", cts: "CTS", evs: "EVS" };
 const courseCodeFor = (id) => COURSE_CODES[id] || "EMC";
 
 async function ownerApi(body) {
@@ -87,7 +87,7 @@ async function loadDashboard() {
     ["Code", "Course", "Student", "Status", "Attempts used", "Retakes credited", "Attempts allowed", "Certificate", "Source", "Referred by", ""],
     d.codes.map((c) => `<tr>
       <td><strong>${c.code}</strong></td>
-      <td>${c.course === "psa" ? "Patient Safety Associate" : c.course === "cts" ? "Contents Specialist" : "Medical Courier"}</td>
+      <td>${c.course === "psa" ? "Patient Safety Associate" : c.course === "cts" ? "Contents Specialist" : c.course === "evs" ? "Hospital Environmental Services" : "Medical Courier"}</td>
       <td>${escapeHtml(c.name)}<br><span class="muted">${escapeHtml(c.email)}</span></td>
       <td>${c.status}</td>
       <td>${c.attemptsUsed}</td>
@@ -192,12 +192,15 @@ function reissueText(st) {
   const q = `code=${encodeURIComponent(st.code)}&email=${encodeURIComponent(st.email)}&name=${encodeURIComponent(st.name)}`;
   const isPsa = st.course === "psa";
   const isCts = st.course === "cts";
+  const isEvs = st.course === "evs";
   const courseName = isPsa
     ? "Patient Safety Associate (Patient Safety Sitter) Training"
     : isCts
       ? "Contents Specialist Training"
-      : "Independent Medical Courier Training";
-  const page = isPsa ? `${site}/psa` : isCts ? `${site}/cts` : site;
+      : isEvs
+        ? "Hospital Environmental Services — Cleaning & Environmental Safety"
+        : "Independent Medical Courier Training";
+  const page = isPsa ? `${site}/psa` : isCts ? `${site}/cts` : isEvs ? `${site}/evs` : site;
   const lines = [
     `Hello ${st.name},`,
     ``,
@@ -210,7 +213,7 @@ function reissueText(st) {
     `   Access code: ${st.code}`,
     `3. Your Training Manual and Student Workbook will be there to download` +
       (st.passed
-        ? (isPsa
+        ? (isPsa || isEvs
             ? `, along with your certificate (${st.certificateNumber || "on record"}).`
             : isCts
               ? `, along with your Business Start-Up Guide and your certificate (${st.certificateNumber || "on record"}).`
@@ -221,13 +224,13 @@ function reissueText(st) {
     `Training Manual: ${site}/api/download?file=manual&${q}`,
     `Student Workbook: ${site}/api/download?file=workbook&${q}`,
   ];
-  if (st.passed && !isPsa) lines.push(`${isCts ? "Business Start-Up Guide" : "Business Guide"}: ${site}/api/download?file=guide&${q}`);
+  if (st.passed && !isPsa && !isEvs) lines.push(`${isCts ? "Business Start-Up Guide" : "Business Guide"}: ${site}/api/download?file=guide&${q}`);
   if (!st.passed) {
     lines.push(
       ``,
       `When you are ready, the final examination is on that same page, right below your materials. ` +
         `Your enrollment includes 3 attempts (you have used ${st.attemptsUsed} of ${st.attemptsAllowed}); ` +
-        (isPsa
+        (isPsa || isEvs
           ? `the examination is 50 questions, timed at 90 minutes, and a score of 80% or higher earns your Certificate of Completion. `
           : isCts
             ? `the examination is 50 questions, timed at 90 minutes, and a score of 80% or higher earns your Certificate of Completion and unlocks the Business Start-Up Guide. `
@@ -251,7 +254,7 @@ function studentCard(st) {
   <article class="student-card stage-${escapeHtml(st.stage)}">
     <h3>${escapeHtml(st.name)}</h3>
     <div>${escapeHtml(st.email)} · Access code <strong>${escapeHtml(st.code)}</strong></div>
-    <div class="muted">${escapeHtml(st.courseTitle || (st.course === "psa" ? "Patient Safety Associate Training" : st.course === "cts" ? "Contents Specialist Training" : "Independent Medical Courier Training"))}</div>
+    <div class="muted">${escapeHtml(st.courseTitle || (st.course === "psa" ? "Patient Safety Associate Training" : st.course === "cts" ? "Contents Specialist Training" : st.course === "evs" ? "Hospital Environmental Services" : "Independent Medical Courier Training"))}${st.track ? ` · Track: ${st.track === "es" ? "Español" : "English"}` : ""}</div>
     <p class="stage">${escapeHtml(st.stageLabel)}</p>
     ${st.flags.map((f) => `<p class="flag">${escapeHtml(f)}</p>`).join("")}
     ${st.affiliateCode ? `<p class="flag">Referred by: <strong>${escapeHtml(st.affiliateCode)}</strong> · Course: ${escapeHtml(st.courseCode || courseCodeFor(st.course))} — $10 affiliate commission flag on this sale</p>` : ""}
