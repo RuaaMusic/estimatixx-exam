@@ -12,14 +12,16 @@
 // email ON RECORD so a forgivingly-matched name still downloads
 // cleanly.
 
-import { readCollection } from "./_lib/store.mjs";
+import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { courseIdOf, courseOf } from "./_lib/courses.mjs";
+import { courseIdOf, courseOf, trackOf, hasTrackSelected } from "./_lib/courses.mjs";
+import { evsTrackAvailable } from "./_lib/exam.mjs";
 import { logEvents } from "./_lib/events.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  const { name, email, code } = await readJsonBody(req);
+  const body = await readJsonBody(req);
+  const { name, email, code } = body;
   if (!name || !email || !code) {
     return json({ error: "Full name, email and access code are all required." }, 400);
   }
@@ -30,6 +32,25 @@ export default async (req) => {
     // student still gets the one generic message.
     if (record) await logEvents([{ type: "materials_failed", code: record.code, reason }]);
     return json({ error: CODE_ERROR_MESSAGE }, 403);
+  }
+
+  // EVS first-sign-in track selection (Dec 29, 2026): the materials
+  // door is where most returning students land first, so a track
+  // choice offered here is persisted on the record exactly as at
+  // enrollment. A track whose question bank is not installed yet
+  // cannot be selected — the choice is refused, never swapped.
+  if (courseIdOf(record) === "evs" && !hasTrackSelected(record) && body.track) {
+    const t = String(body.track).trim().toLowerCase();
+    if (t === "en" || t === "es") {
+      if (!evsTrackAvailable(t)) {
+        return json(
+          { error: "The Spanish track is not available yet — please call 1-800-641-0027. / La versión en español aún no está disponible — llame al 1-800-641-0027." },
+          400,
+        );
+      }
+      record.track = t;
+      await writeCollection("codes", codes);
+    }
   }
 
   const [attempts, certificates] = await Promise.all([
@@ -52,7 +73,9 @@ export default async (req) => {
   return json({
     ok: true,
     course: course.id,
-    courseTitle: course.title,
+    courseTitle: course.id === "evs" && trackOf(record) === "es" ? course.titleEs : course.title,
+    track: course.id === "evs" ? trackOf(record) : null,
+    trackSelected: course.id === "evs" ? hasTrackSelected(record) : true,
     program: record.program || null,
     student: { name: record.name, email: record.email, code: record.code },
     passed,

@@ -24,6 +24,7 @@ import {
 import { logEvent } from "./_lib/events.mjs";
 import { buildStudentView } from "./_lib/student-view.mjs";
 import { COURSES } from "./_lib/courses.mjs";
+import { evsTrackAvailable } from "./_lib/exam.mjs";
 import { resolveReferralAny, loadAffiliateRegistry, AFFILIATES } from "./_lib/affiliates.mjs";
 
 export default async (req) => {
@@ -60,6 +61,14 @@ export default async (req) => {
     const codes = await readCollection("codes");
     let code = generateCode(course.codePrefix);
     while (codes.some((c) => c.code === code)) code = generateCode(course.codePrefix);
+    // EVS language track (Dec 29, 2026): a phone enrollment can set
+    // the student's track up front. A track whose question bank is
+    // not installed yet (Spanish, until its bank lands) is left
+    // unset — the student chooses at first sign-in once it exists.
+    const evsTrack =
+      course.id === "evs" && (body.track === "en" || body.track === "es") && evsTrackAvailable(body.track)
+        ? body.track
+        : null;
     const record = {
       code,
       course: course.id,
@@ -71,6 +80,7 @@ export default async (req) => {
       createdAt: new Date().toISOString(),
       certificateNumber: null,
       passedAttemptId: null,
+      ...(course.id === "evs" ? { track: evsTrack } : {}),
       ...(affiliateCode ? { affiliateCode } : {}),
     };
     codes.push(record);

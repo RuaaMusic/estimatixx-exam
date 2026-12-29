@@ -27,8 +27,8 @@
 import { randomUUID } from "node:crypto";
 import { readCollection, writeCollection, nextCertificateNumber } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE, psaGrade, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsGrade, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
-import { courseOf } from "./_lib/courses.mjs";
+import { gradeAnswers, TOTAL_QUESTIONS, PASS_SCORE, psaGrade, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsGrade, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES, evsGrade, EVS_TOTAL, EVS_PASS, EVS_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
+import { courseOf, trackOf } from "./_lib/courses.mjs";
 import { logEvent, logEvents } from "./_lib/events.mjs";
 
 const PSA_GRACE_MINUTES = 5;
@@ -50,7 +50,7 @@ export default async (req) => {
     );
   }
   const course = courseOf(record);
-  if (course.id === "psa" || course.id === "cts") return submitBanked({ body, record, codes, course });
+  if (course.id === "psa" || course.id === "cts" || course.id === "evs") return submitBanked({ body, record, codes, course });
   return submitCourier({ record, codes, answers });
 };
 
@@ -153,11 +153,21 @@ async function submitCourier({ record, codes, answers }) {
   });
 }
 
+// Per-course exam specs for the banked courses. The grade function
+// receives the record as a fourth argument — PSA/CTS ignore it; EVS
+// grades against the student's language track (Dec 29, 2026).
+const BANKED_SPEC = {
+  psa: { grade: (code, n, a) => psaGrade(code, n, a), total: PSA_TOTAL, pass: PSA_PASS, minutes: PSA_TIME_LIMIT_MINUTES, unlocks: ["certificate"] },
+  cts: { grade: (code, n, a) => ctsGrade(code, n, a), total: CTS_TOTAL, pass: CTS_PASS, minutes: CTS_TIME_LIMIT_MINUTES, unlocks: ["certificate", "guide"] },
+  evs: { grade: (code, n, a, record) => evsGrade(code, n, a, trackOf(record)), total: EVS_TOTAL, pass: EVS_PASS, minutes: EVS_TIME_LIMIT_MINUTES, unlocks: ["certificate"] },
+};
+
 async function submitBanked({ body, record, codes, course }) {
-  const GRADE = course.id === "cts" ? ctsGrade : psaGrade;
-  const TOTAL = course.id === "cts" ? CTS_TOTAL : PSA_TOTAL;
-  const PASS = course.id === "cts" ? CTS_PASS : PSA_PASS;
-  const LIMIT_MINUTES = course.id === "cts" ? CTS_TIME_LIMIT_MINUTES : PSA_TIME_LIMIT_MINUTES;
+  const spec = BANKED_SPEC[course.id];
+  const GRADE = spec.grade;
+  const TOTAL = spec.total;
+  const PASS = spec.pass;
+  const LIMIT_MINUTES = spec.minutes;
   const answers = body.answers;
   if (typeof answers !== "object" || Array.isArray(answers)) {
     return json({ error: "Name, email, access code and answers are all required." }, 400);
@@ -202,7 +212,7 @@ async function submitBanked({ body, record, codes, course }) {
     );
   }
 
-  const { score, weakestModules } = GRADE(record.code, attemptNumber, answers);
+  const { score, weakestModules } = GRADE(record.code, attemptNumber, answers, record);
   const passed = score >= PASS;
   const attempt = {
     id: randomUUID(),
@@ -246,7 +256,7 @@ async function submitBanked({ body, record, codes, course }) {
 
   await logEvents([
     { type: "attempt_submitted", code: record.code, course: course.id, score, total: TOTAL, passed },
-    passed ? { type: "course_passed", code: record.code, course: course.id, unlocks: course.id === "cts" ? ["certificate", "guide"] : ["certificate"] } : null,
+    passed ? { type: "course_passed", code: record.code, course: course.id, unlocks: spec.unlocks } : null,
     passed
       ? { type: "certificate_issued", code: record.code, certificateNumber: attempt.certificateNumber }
       : null,
@@ -269,13 +279,20 @@ async function submitBanked({ body, record, codes, course }) {
     answerKeyReleased: false,
     key: null,
     weakestModules: passed ? [] : weakestModules,
+    track: course.id === "evs" ? trackOf(record) : null,
     studyGuidance: passed
       ? null
-      : "Examination answers are not released. " +
-        (weakNames.length
-          ? `The areas that need the most work on this attempt were: ${weakNames.join("; ")}. `
-          : "") +
-        "Restudy those modules in your Training Manual and work the matching sections of your Student Workbook before trying again. The passing standard is 80% — the same standard you will be held to on the floor.",
+      : course.id === "evs" && trackOf(record) === "es"
+        ? "Las respuestas del examen no se entregan. " +
+          (weakNames.length
+            ? `Las áreas que más debe repasar de este intento fueron: ${weakNames.join("; ")}. `
+            : "") +
+          "Vuelva a estudiar esos módulos en su Manual de Capacitación y trabaje las secciones correspondientes de su Libro de Ejercicios antes de intentarlo de nuevo. La nota para aprobar es 80% — el mismo estándar que se le exigirá en el trabajo."
+        : "Examination answers are not released. " +
+          (weakNames.length
+            ? `The areas that need the most work on this attempt were: ${weakNames.join("; ")}. `
+            : "") +
+          "Restudy those modules in your Training Manual and work the matching sections of your Student Workbook before trying again. The passing standard is 80% — the same standard you will be held to on the floor.",
     certificate: passed
       ? {
           number: attempt.certificateNumber,

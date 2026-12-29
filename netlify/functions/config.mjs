@@ -9,6 +9,7 @@
 // course's, and the courier landing page reads only those.
 
 import { json, INCLUDED_ATTEMPTS, RETAKE_FEE_USD } from "./_lib/util.mjs";
+import { EVS_ES_AVAILABLE } from "./_lib/exam.mjs";
 
 export default async () => {
   const paymentLink = process.env.STRIPE_PAYMENT_LINK_URL || "";
@@ -19,6 +20,8 @@ export default async () => {
   const ctsFullLink = process.env.STRIPE_CTS_FULL_LINK_URL || "";
   const ctsUpgradeLink = process.env.STRIPE_CTS_UPGRADE_LINK_URL || "";
   const ctsRetakeLink = process.env.STRIPE_CTS_RETAKE_LINK_URL || "";
+  const evsPaymentLink = process.env.STRIPE_EVS_PAYMENT_LINK_URL || "";
+  const evsRetakeLink = process.env.STRIPE_EVS_RETAKE_LINK_URL || "";
   return json({
     stripeActive: Boolean(paymentLink),
     paymentLinkUrl: paymentLink || null,
@@ -47,6 +50,18 @@ export default async () => {
         retakeLinkUrl: ctsRetakeLink || null,
         priceUsd: 295,
         fullPriceUsd: 350,
+      },
+      evs: {
+        stripeActive: Boolean(evsPaymentLink),
+        paymentLinkUrl: evsPaymentLink || null,
+        retakeLinkUrl: evsRetakeLink || null,
+        priceUsd: 95,
+        // Language tracks: English is live with the course; the
+        // Spanish track becomes enrollable the moment its question
+        // bank is installed (evs_questions_es.json) — until then the
+        // course page offers it as "coming soon", never broken.
+        tracks: ["en", "es"],
+        esAvailable: EVS_ES_AVAILABLE,
       },
     },
   });

@@ -19,14 +19,19 @@
 
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE, attemptsAllowed, json, readJsonBody } from "./_lib/util.mjs";
-import { publicQuestions, TOTAL_QUESTIONS, PASS_SCORE, psaPublicQuestions, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsPublicQuestions, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES } from "./_lib/exam.mjs";
-import { courseOf } from "./_lib/courses.mjs";
+import { publicQuestions, TOTAL_QUESTIONS, PASS_SCORE, psaPublicQuestions, PSA_TOTAL, PSA_PASS, PSA_TIME_LIMIT_MINUTES, ctsPublicQuestions, CTS_TOTAL, CTS_PASS, CTS_TIME_LIMIT_MINUTES, evsPublicQuestions, EVS_TOTAL, EVS_PASS, EVS_TIME_LIMIT_MINUTES, evsTrackAvailable } from "./_lib/exam.mjs";
+import { courseOf, trackOf, hasTrackSelected } from "./_lib/courses.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
-const BANKED = ["psa", "cts"];
+const BANKED = ["psa", "cts", "evs"];
 const BANKED_EXAM = {
   psa: { questions: psaPublicQuestions, total: PSA_TOTAL, pass: PSA_PASS, minutes: PSA_TIME_LIMIT_MINUTES },
   cts: { questions: ctsPublicQuestions, total: CTS_TOTAL, pass: CTS_PASS, minutes: CTS_TIME_LIMIT_MINUTES },
+  // EVS serves from the student's language track (Dec 29, 2026).
+  evs: {
+    questions: (code, attemptNumber, record) => evsPublicQuestions(code, attemptNumber, trackOf(record)),
+    total: EVS_TOTAL, pass: EVS_PASS, minutes: EVS_TIME_LIMIT_MINUTES,
+  },
 };
 
 export function retakeMessage(course) {
@@ -35,7 +40,9 @@ export function retakeMessage(course) {
       ? process.env.STRIPE_PSA_RETAKE_LINK_URL || ""
       : course && course.id === "cts"
         ? process.env.STRIPE_CTS_RETAKE_LINK_URL || ""
-        : process.env.STRIPE_RETAKE_LINK_URL || "";
+        : course && course.id === "evs"
+          ? process.env.STRIPE_EVS_RETAKE_LINK_URL || ""
+          : process.env.STRIPE_RETAKE_LINK_URL || "";
   return (
     "Your enrollment included 3 attempts at the final examination, and you have used them all. " +
     "Each additional attempt is a $15.00 retake fee" +
@@ -58,6 +65,33 @@ export default async (req) => {
     return json({ error: CODE_ERROR_MESSAGE }, 403);
   }
   const course = courseOf(record);
+  // EVS first-sign-in track selection (Dec 29, 2026): a student who
+  // did not choose a language track at enrollment chooses here, and
+  // the choice is persisted on the record. A choice whose question
+  // bank is not installed yet (Spanish, until its bank lands) is
+  // refused in plain words — never silently swapped.
+  if (course.id === "evs") {
+    if (!hasTrackSelected(record) && body.track) {
+      const t = String(body.track).trim().toLowerCase();
+      if (t === "en" || t === "es") {
+        if (!evsTrackAvailable(t)) {
+          return json(
+            { error: "The Spanish examination is not available yet — please call 1-800-641-0027. / El examen en español aún no está disponible — llame al 1-800-641-0027." },
+            400,
+          );
+        }
+        record.track = t;
+        await writeCollection("codes", codes);
+      }
+    }
+    if (trackOf(record) === "es" && !evsTrackAvailable("es")) {
+      await logEvent({ type: "exam_start_blocked", code: record.code, reason: "track_not_available" });
+      return json(
+        { error: "The Spanish examination is not available yet — please call 1-800-641-0027. / El examen en español aún no está disponible — llame al 1-800-641-0027." },
+        403,
+      );
+    }
+  }
   if (BANKED.includes(course.id) && body.attested !== true) {
     return json(
       { error: "Please read the examination integrity attestation and confirm it before starting." },
@@ -93,7 +127,8 @@ export default async (req) => {
     return json({
       ok: true,
       course: course.id,
-      courseTitle: course.title,
+      courseTitle: course.id === "evs" && trackOf(record) === "es" ? course.titleEs : course.title,
+      track: course.id === "evs" ? trackOf(record) : null,
       student: { name: record.name, email: record.email },
       totalQuestions: exam.total,
       passScore: exam.pass,
@@ -102,7 +137,7 @@ export default async (req) => {
       attemptsUsed: attempts.length,
       attemptsAllowed: allowed,
       attemptsRemaining: allowed - attempts.length,
-      questions: exam.questions(record.code, attemptNumber),
+      questions: exam.questions(record.code, attemptNumber, record),
     });
   }
 

@@ -9,7 +9,7 @@
 import { readFile } from "node:fs/promises";
 import { readCollection } from "./_lib/store.mjs";
 import { findMatchingCode, CODE_ERROR_MESSAGE } from "./_lib/util.mjs";
-import { courseIdOf } from "./_lib/courses.mjs";
+import { courseIdOf, trackOf } from "./_lib/courses.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
 // Documents are per course (Dec 26, 2026): a code only ever reaches
@@ -32,6 +32,22 @@ const FILES = {
     workbook: { path: new URL("../../assets/cts-workbook.pdf", import.meta.url), name: "Estimatixx_Contents_Specialist_Student_Workbook.pdf" },
     guide: { path: new URL("../../assets/cts-guide.pdf", import.meta.url), name: "Estimatixx_Contents_Specialist_Business_Start-Up_Guide.pdf", requiresPass: true },
   },
+  // Hospital Environmental Services (Dec 29, 2026): documents are
+  // per language track — a student only ever receives their own
+  // track's manual and workbook. There is no guide for EVS; the
+  // completion release is the certificate, issued by the exam.
+  evs: {
+    byTrack: {
+      en: {
+        manual: { path: new URL("../../assets/evs-manual-en.pdf", import.meta.url), name: "Estimatixx_Hospital_Environmental_Services_Training_Manual.pdf" },
+        workbook: { path: new URL("../../assets/evs-workbook-en.pdf", import.meta.url), name: "Estimatixx_Hospital_Environmental_Services_Student_Workbook.pdf" },
+      },
+      es: {
+        manual: { path: new URL("../../assets/evs-manual-es.pdf", import.meta.url), name: "Estimatixx_Servicios_Ambientales_Hospitalarios_Manual_de_Capacitacion.pdf" },
+        workbook: { path: new URL("../../assets/evs-workbook-es.pdf", import.meta.url), name: "Estimatixx_Servicios_Ambientales_Hospitalarios_Libro_de_Ejercicios.pdf" },
+      },
+    },
+  },
 };
 
 export default async (req) => {
@@ -48,7 +64,10 @@ export default async (req) => {
     if (record) await logEvent({ type: "download_failed", code: record.code, doc, reason });
     return new Response(CODE_ERROR_MESSAGE, { status: 403 });
   }
-  const file = (FILES[courseIdOf(record)] || {})[doc];
+  const entry = FILES[courseIdOf(record)] || {};
+  const file = entry.byTrack
+    ? (entry.byTrack[trackOf(record)] || {})[doc]
+    : entry[doc];
   if (!file) return new Response("That document is not part of this course.", { status: 400 });
   if (file.requiresPass && !(record && record.certificateNumber)) {
     await logEvent({ type: "download_failed", code: record.code, doc, reason: "not_unlocked_yet" });

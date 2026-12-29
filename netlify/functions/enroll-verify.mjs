@@ -13,19 +13,47 @@
 import { readCollection, writeCollection } from "./_lib/store.mjs";
 import { generateCode, normalizeEmail, normalizeName, json, readJsonBody } from "./_lib/util.mjs";
 import { COURSES } from "./_lib/courses.mjs";
+import { evsTrackAvailable } from "./_lib/exam.mjs";
 import { resolveReferralAny } from "./_lib/affiliates.mjs";
 import { logEvent } from "./_lib/events.mjs";
 
 // Which course a paid session enrolls is decided by its amount —
 // the same amount-check discipline this endpoint has always used,
-// extended to two courses (Dec 26, 2026). A $15 retake session (or
+// extended per course (Dec 26, 2026). A $15 retake session (or
 // any other amount) is never accepted here.
-const COURSE_BY_AMOUNT = {
-  [COURSES.courier.priceCents]: COURSES.courier,
-  [COURSES.psa.priceCents]: COURSES.psa,
-  [COURSES.cts.priceCents]: COURSES.cts,
-  [COURSES.cts.fullPriceCents]: COURSES.cts,
-};
+//
+// Dec 29, 2026: EVS also costs $95.00, so an amount alone no longer
+// names a single course. Resolution is now: every course whose price
+// matches the amount is a candidate; the course page the student
+// paid from sends its course id as a hint, and a hint that matches
+// the amount wins. With no usable hint, the FIRST candidate in the
+// legacy order below wins — for $95.00 that is PSA, exactly the
+// behavior this endpoint has always had, so existing PSA links in
+// the wild are unaffected.
+const AMOUNT_CANDIDATES = [
+  [COURSES.courier.priceCents, COURSES.courier],
+  [COURSES.psa.priceCents, COURSES.psa],
+  [COURSES.cts.priceCents, COURSES.cts],
+  [COURSES.cts.fullPriceCents, COURSES.cts],
+  [COURSES.evs.priceCents, COURSES.evs],
+];
+
+function courseForAmount(amount, hint) {
+  const matches = AMOUNT_CANDIDATES.filter(([cents]) => cents === amount).map(([, c]) => c);
+  if (!matches.length) return null;
+  return matches.find((c) => c.id === hint) || matches[0];
+}
+
+// EVS language track offered at enrollment: honored only when it is
+// a real track AND its question bank is installed — a Spanish
+// selection made before the Spanish bank exists is left unset (the
+// student chooses at first sign-in instead) rather than stranding
+// the record on a track that cannot serve an exam yet.
+function evsTrackFrom(body) {
+  const t = String((body && body.track) || "").trim().toLowerCase();
+  if (t !== "en" && t !== "es") return null;
+  return evsTrackAvailable(t) ? t : null;
+}
 
 const INACTIVE = {
   error:
@@ -51,6 +79,15 @@ export default async (req) => {
   const codes = await readCollection("codes");
   const existing = codes.find((c) => c.stripeSessionId === sessionId);
   if (existing) {
+    // An EVS language track chosen on a later refresh can still
+    // attach, the same way a referral code can — first choice wins.
+    if (existing.course === "evs" && !existing.track) {
+      const t = evsTrackFrom(body);
+      if (t) {
+        existing.track = t;
+        await writeCollection("codes", codes);
+      }
+    }
     // A referral code offered on a later refresh can still attach —
     // the first valid flag wins, and it is never overwritten.
     if (!existing.affiliateCode && referralCode) {
@@ -73,9 +110,10 @@ export default async (req) => {
   if (session.payment_status !== "paid") {
     return json({ error: "That checkout session has not been paid yet." }, 402);
   }
-  // Amount check: only a course payment ($75.00 courier or $95.00
-  // Patient Safety Associate) issues an enrollment, in that course.
-  const course = COURSE_BY_AMOUNT[session.amount_total];
+  // Amount check: only a course payment issues an enrollment, in
+  // that course. The body's course hint (sent by the landing page
+  // the student paid from) breaks the $95.00 PSA/EVS tie.
+  const course = courseForAmount(session.amount_total, body.course);
   if (!course || session.currency !== "usd") {
     return json({ error: "That payment is not a course enrollment, so no access code was issued. If you paid for a course, call 1-800-641-0027 and we will sort it out." }, 422);
   }
@@ -114,6 +152,7 @@ export default async (req) => {
     ...(course.id === "cts"
       ? { program: session.amount_total === COURSES.cts.fullPriceCents ? "full" : "online" }
       : {}),
+    ...(course.id === "evs" ? { track: evsTrackFrom(body) } : {}),
     name,
     email,
     status: "active",
@@ -157,6 +196,7 @@ function success(record) {
     ok: true,
     stripeActive: true,
     course: record.course || "courier",
+    track: record.track || null,
     code: record.code,
     name: record.name,
     email: record.email,
